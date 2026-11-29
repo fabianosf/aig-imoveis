@@ -3,6 +3,7 @@ dist
 .env
 apps/api/data
 apps/api/uploads
+backups/
 script_aig/aig_mirror
 script_aig/aig_mirror.zip
 script_aig/venv

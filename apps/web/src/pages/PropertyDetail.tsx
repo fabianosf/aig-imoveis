@@ -48,6 +48,7 @@ export default function PropertyDetail() {
           <div>
             <p className="text-xs font-bold uppercase tracking-wide text-primary">{TYPE_LABEL[p.type] ?? p.type} · {p.purpose === 'aluguel' ? 'Aluguel' : 'Venda'} · Cód. {p.ref}</p>
             <h1 className="mt-1 text-3xl font-extrabold leading-tight">{p.title}</h1>
+            {p.availability !== 'disponivel' && <p className="mt-2 font-bold text-primary">{p.availability === 'reservado' ? 'Imóvel reservado' : 'Imóvel vendido'}</p>}
             <p className="mt-1 text-muted-foreground">{[p.neighborhood, p.city, 'RJ'].filter(Boolean).join(' · ')}</p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">

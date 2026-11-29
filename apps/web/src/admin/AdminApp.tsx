@@ -49,10 +49,11 @@ function Dashboard() {
 }
 
 function PasswordCard() {
+  const qc = useQueryClient()
   const [current, setCurrent] = useState(''), [next, setNext] = useState(''), [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const m = useMutation({
     mutationFn: () => api('/api/auth/password', { method: 'POST', json: { current, next } }),
-    onSuccess: () => { setCurrent(''); setNext(''); setMsg({ ok: true, text: 'Senha alterada!' }) },
+    onSuccess: () => { setCurrent(''); setNext(''); setMsg({ ok: true, text: 'Senha alterada!' }); qc.invalidateQueries({ queryKey: ['me'] }) },
     onError: (e: Error) => setMsg({ ok: false, text: e.message }),
   })
   return (
@@ -60,7 +61,7 @@ function PasswordCard() {
       <h2 className="text-xl font-extrabold">Alterar senha</h2>
       <Card className="grid gap-4 p-5">
         <Field label="Senha atual"><Input type="password" required autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} /></Field>
-        <Field label="Nova senha (mínimo 8 caracteres)"><Input type="password" required minLength={8} autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} /></Field>
+        <Field label="Nova senha (mínimo 12 caracteres)"><Input type="password" required minLength={12} autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} /></Field>
       </Card>
       <div className="flex items-center gap-3"><Button type="submit" disabled={m.isPending}>Alterar senha</Button>{msg && <span className={cn('text-sm font-semibold', !msg.ok && 'text-destructive')}>{msg.text}</span>}</div>
     </form>
@@ -99,11 +100,21 @@ function SettingsPage() {
 export default function AdminApp() {
   const qc = useQueryClient()
   const nav = useNavigate()
-  const { data: me, isLoading } = useQuery({ queryKey: ['me'], queryFn: () => api<{ name: string }>('/api/auth/me'), retry: false })
+  const { data: me, isLoading } = useQuery({ queryKey: ['me'], queryFn: () => api<{ name: string; role: 'admin' | 'corretor'; brokerId: number | null; mustChangePassword: boolean }>('/api/auth/me'), retry: false })
   if (isLoading) return null
   if (!me) return <Login onDone={() => qc.invalidateQueries({ queryKey: ['me'] })} />
+  if (me.mustChangePassword) return <div className="mx-auto max-w-3xl p-8">
+    <p className="mb-6 font-semibold">Por segurança, altere sua senha antes de acessar o painel.</p><PasswordCard />
+    <button className="mt-6 font-semibold text-primary" onClick={async () => { await api('/api/auth/logout', { method: 'POST' }); qc.removeQueries() }}>Sair</button>
+  </div>
 
-  const links = [['/admin', 'Painel', LayoutDashboard], ['/admin/imoveis', 'Imóveis', Home], ['/admin/paginas', 'Páginas', FileText], ['/admin/contatos', 'Contatos', Inbox], ['/admin/crm', 'CRM', Users], ['/admin/configuracoes', 'Configurações', Settings]] as const
+  const isAdmin = me.role === 'admin'
+  const links = [
+    ...(isAdmin ? [['/admin', 'Painel', LayoutDashboard] as const] : []),
+    ['/admin/imoveis', 'Imóveis', Home] as const,
+    ...(isAdmin ? [['/admin/paginas', 'Páginas', FileText] as const, ['/admin/contatos', 'Contatos', Inbox] as const] : []),
+    ['/admin/crm', 'CRM', Users] as const, ['/admin/configuracoes', 'Configurações', Settings] as const,
+  ]
   return (
     <div className="min-h-screen bg-secondary md:flex">
       <aside className="bg-ink p-4 text-white md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0">
@@ -118,14 +129,15 @@ export default function AdminApp() {
       </aside>
       <main className="min-w-0 flex-1 p-4 md:p-8">
         <Routes>
-          <Route index element={<Dashboard />} />
-          <Route path="imoveis" element={<PropertiesList />} />
-          <Route path="imoveis/:id" element={<PropertyForm />} />
-          <Route path="paginas" element={<PagesList />} />
-          <Route path="paginas/:id" element={<PageEditor />} />
-          <Route path="contatos" element={<Leads />} />
-          <Route path="crm" element={<Crm />} />
-          <Route path="configuracoes" element={<SettingsPage />} />
+          <Route index element={isAdmin ? <Dashboard /> : <Navigate to="/admin/crm" replace />} />
+          <Route path="imoveis" element={<PropertiesList readOnly={!isAdmin} />} />
+          <Route path="imoveis/novo" element={isAdmin ? <PropertyForm /> : <Navigate to="/admin/imoveis" replace />} />
+          <Route path="imoveis/:id" element={<PropertyForm readOnly={!isAdmin} />} />
+          {isAdmin && <Route path="paginas" element={<PagesList />} />}
+          {isAdmin && <Route path="paginas/:id" element={<PageEditor />} />}
+          {isAdmin && <Route path="contatos" element={<Leads />} />}
+          <Route path="crm" element={<Crm user={me} />} />
+          <Route path="configuracoes" element={isAdmin ? <SettingsPage /> : <PasswordCard />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Routes>
       </main>

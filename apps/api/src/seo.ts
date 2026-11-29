@@ -31,7 +31,7 @@ export async function injectSeo(html: string, pathname: string) {
       jsonLd = {
         '@context': 'https://schema.org', '@type': 'RealEstateListing', name: p.title, description,
         url: SITE_URL + pathname, image: p.photos.map((u) => (u.startsWith('http') ? u : SITE_URL + u)),
-        ...(p.price ? { offers: { '@type': 'Offer', price: p.price, priceCurrency: 'BRL' } } : {}),
+        ...(p.price ? { offers: { '@type': 'Offer', price: p.price, priceCurrency: 'BRL', availability: `https://schema.org/${p.availability === 'vendido' ? 'SoldOut' : p.availability === 'reservado' ? 'OutOfStock' : 'InStock'}` } } : {}),
         ...(p.city ? { address: { '@type': 'PostalAddress', addressLocality: p.city, addressRegion: 'RJ', addressCountry: 'BR' } } : {}),
       }
     } else noindex = true

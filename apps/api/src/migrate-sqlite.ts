@@ -7,6 +7,18 @@ import { pool } from './db.js'
 const file = process.env.SQLITE_FILE ?? './data/aig.db'
 if (!existsSync(file)) { console.error(`SQLite não encontrado: ${file}`); process.exit(1) }
 const lite = new Database(file, { readonly: true })
+const existingCrm = await pool.query(`
+  SELECT EXISTS (
+    SELECT 1 FROM crm_clients UNION ALL SELECT 1 FROM crm_brokers UNION ALL
+    SELECT 1 FROM crm_owners UNION ALL SELECT 1 FROM crm_interactions UNION ALL
+    SELECT 1 FROM crm_tasks UNION ALL SELECT 1 FROM crm_deals
+  ) AS present
+`)
+if (existingCrm.rows[0].present) {
+  lite.close()
+  await pool.end()
+  throw new Error('Migração cancelada: o banco já contém dados de CRM que seriam removidos')
+}
 
 const TABLES: Record<string, { json?: string[]; bool?: string[] }> = {
   users: {},

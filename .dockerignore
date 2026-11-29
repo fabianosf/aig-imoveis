@@ -4,5 +4,6 @@ node_modules
 **/.env
 apps/api/data
 apps/api/uploads
+backups
 script_aig
 .git

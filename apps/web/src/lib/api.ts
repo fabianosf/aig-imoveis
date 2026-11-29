@@ -3,6 +3,7 @@ export type Property = {
   city: string | null; neighborhood: string | null; price: number | null; bedrooms: number | null; suites: number | null
   bathrooms: number | null; parking: number | null; areaBuilt: number | null; areaLand: number | null
   featured: boolean; launch: boolean; published: boolean; photos: string[]; features: string[]; createdAt: string; updatedAt: string
+  availability: 'disponivel' | 'reservado' | 'vendido'; ownerId?: number | null
 }
 export type Block = { id: string; type: string; [k: string]: any }
 export type Page = {

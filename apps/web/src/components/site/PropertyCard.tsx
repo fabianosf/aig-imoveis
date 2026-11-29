@@ -43,6 +43,7 @@ export function PropertyCard({ p }: { p: Property }) {
           : <Placeholder className="size-full" />}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent" />
         <div className="absolute left-3 top-3 flex gap-2">
+          {p.availability !== 'disponivel' && <Badge>{p.availability === 'reservado' ? 'Reservado' : 'Vendido'}</Badge>}
           {p.launch && <Badge>Lançamento</Badge>}
           {p.featured && <Badge className="bg-white text-ink">Destaque</Badge>}
         </div>

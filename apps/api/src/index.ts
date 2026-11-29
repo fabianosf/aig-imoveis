@@ -9,7 +9,7 @@ import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { extname, join, resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
-import { db, pool, first, now, users, properties, pages, leads, settings } from './db.js'
+import { db, pool, first, now, users, properties, pages, leads, settings, owners } from './db.js'
 import { currentUser, endSession, loginAllowed, loginFailed, requireAuth, startSession } from './auth.js'
 import { getSite, injectSeo } from './seo.js'
 import sharp from 'sharp'
@@ -107,8 +107,13 @@ app.get('/api/properties', async (c) => {
     q.sort === 'price_desc' ? [desc(properties.price)] : [desc(properties.createdAt), desc(properties.id)]
   const total = (await first(db.select({ n: sql<number>`count(*)::int` }).from(properties).where(where)))!.n
   const items = (await db.select().from(properties).where(where).orderBy(...order).limit(pageSize).offset((page - 1) * pageSize))
-  return c.json({ items, total, page, pages: Math.max(Math.ceil(total / pageSize), 1) })
+  return c.json({ items: items.map(publicProperty), total, page, pages: Math.max(Math.ceil(total / pageSize), 1) })
 })
+
+function publicProperty(p: typeof properties.$inferSelect) {
+  const { ownerId: _ownerId, ...visible } = p
+  return visible
+}
 
 app.get('/api/properties/:ref', async (c) => {
   const p = (await first(db.select().from(properties).where(and(eq(properties.ref, c.req.param('ref')), pub()))))
@@ -116,7 +121,7 @@ app.get('/api/properties/:ref', async (c) => {
   const similar = p.city
     ? (await db.select().from(properties).where(and(pub(), eq(properties.city, p.city), ne(properties.id, p.id))).orderBy(desc(properties.createdAt)).limit(3))
     : []
-  return c.json({ ...p, similar })
+  return c.json({ ...publicProperty(p), similar: similar.map(publicProperty) })
 })
 
 const leadSchema = z.object({
@@ -161,19 +166,21 @@ app.post('/api/auth/login', zValidator('json', z.object({ email: z.string().emai
   if (!loginAllowed(key)) return c.json({ error: 'Muitas tentativas. Aguarde 15 minutos.' }, 429)
   const { email, password } = c.req.valid('json')
   const u = (await first(db.select().from(users).where(eq(users.email, email.toLowerCase()))))
-  if (!u || !(await bcrypt.compare(password, u.passwordHash))) {
+  if (!u?.active || !(await bcrypt.compare(password, u.passwordHash))) {
     loginFailed(key)
     return c.json({ error: 'E-mail ou senha inválidos' }, 401)
   }
   await startSession(c, u)
   return c.json({ id: u.id, email: u.email, name: u.name })
 })
-app.post('/api/auth/password', requireAuth, zValidator('json', z.object({ current: z.string().min(1), next: z.string().min(8, 'A nova senha precisa ter ao menos 8 caracteres').max(200) })), async (c) => {
+app.post('/api/auth/password', requireAuth, zValidator('json', z.object({ current: z.string().min(1), next: z.string().min(12, 'A nova senha precisa ter ao menos 12 caracteres').refine((value) => Buffer.byteLength(value, 'utf8') <= 72, 'A senha deve ter no máximo 72 bytes') })), async (c) => {
   const me = (await currentUser(c))!
   const { current, next } = c.req.valid('json')
   const u = await first(db.select().from(users).where(eq(users.id, me.id)))
   if (!u || !(await bcrypt.compare(current, u.passwordHash))) return c.json({ error: 'Senha atual incorreta' }, 400)
-  await db.update(users).set({ passwordHash: await bcrypt.hash(next, 12) }).where(eq(users.id, u.id))
+  if (await bcrypt.compare(next, u.passwordHash)) return c.json({ error: 'A nova senha deve ser diferente da atual' }, 400)
+  const [updated] = await db.update(users).set({ passwordHash: await bcrypt.hash(next, 12), sessionVersion: u.sessionVersion + 1, mustChangePassword: false }).where(eq(users.id, u.id)).returning()
+  await startSession(c, updated)
   return c.json({ ok: true })
 })
 app.post('/api/auth/logout', async (c) => { endSession(c); return c.json({ ok: true }) })
@@ -185,6 +192,15 @@ app.get('/api/auth/me', async (c) => {
 /* ---------------- admin ---------------- */
 const admin = new Hono()
 admin.use('*', requireAuth)
+admin.use('*', async (c, next) => {
+  const user = await currentUser(c)
+  if (!user) return c.json({ error: 'Não autenticado' }, 401)
+  if (user.mustChangePassword) return c.json({ error: 'Troque sua senha antes de acessar o painel' }, 403)
+  const path = c.req.path
+  const permitted = path.startsWith('/api/admin/crm/') || (c.req.method === 'GET' && (path === '/api/admin/properties' || /^\/api\/admin\/properties\/\d+$/.test(path)))
+  if (user.role !== 'admin' && !permitted) return c.json({ error: 'Acesso restrito a administradores' }, 403)
+  await next()
+})
 admin.route('/crm', crm)
 
 admin.get('/stats', async (c) => {
@@ -211,6 +227,8 @@ const propertySchema = z.object({
   neighborhood: z.string().trim().max(80).nullable().optional(),
   price: num, bedrooms: int, suites: int, bathrooms: int, parking: int, areaBuilt: num, areaLand: num,
   featured: z.boolean().default(false), launch: z.boolean().default(false), published: z.boolean().default(false),
+  availability: z.enum(['disponivel', 'reservado', 'vendido']).default('disponivel'),
+  ownerId: z.number().int().positive().nullable().default(null),
   photos: z.array(z.string().max(500)).max(60).default([]),
   features: z.array(z.string().max(80)).max(40).default([]),
 })
@@ -241,11 +259,13 @@ admin.get('/properties/:id', async (c) => {
 })
 admin.post('/properties', zValidator('json', propertySchema), async (c) => {
   const b = c.req.valid('json')
+  if (b.ownerId && !await first(db.select({ id: owners.id }).from(owners).where(eq(owners.id, b.ownerId)))) return c.json({ error: 'Proprietário não encontrado' }, 400)
   const row = (await first(db.insert(properties).values({ ...b, ref: await newRef(), slug: slugify(b.slug || b.title) || 'imovel', createdAt: now(), updatedAt: now() }).returning()))
   return c.json(row, 201)
 })
 admin.put('/properties/:id', zValidator('json', propertySchema), async (c) => {
   const b = c.req.valid('json'), id = Number(c.req.param('id'))
+  if (b.ownerId && !await first(db.select({ id: owners.id }).from(owners).where(eq(owners.id, b.ownerId)))) return c.json({ error: 'Proprietário não encontrado' }, 400)
   const cur = (await first(db.select().from(properties).where(eq(properties.id, id))))
   if (!cur) return c.json({ error: 'Não encontrado' }, 404)
   // o slug só muda se o editor pedir; a URL pública continua válida pelo código (ref)

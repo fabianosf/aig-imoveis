@@ -5,17 +5,20 @@ import { Button } from '@/components/ui/button'
 import { Card, Field, Input, Select, Textarea } from '@/components/ui/form'
 import { PageTitle } from './shared'
 
-type Client = { id: number; name: string; email: string; phone: string; leadId: number | null }
-type Broker = { id: number; name: string; email: string; phone: string; creci: string }
+type Client = { id: number; name: string; email: string; phone: string; leadId: number | null; brokerId: number | null }
+type Broker = { id: number; name: string; email: string; phone: string; creci: string; userId: number | null }
+type Owner = { id: number; name: string; email: string; phone: string; notes: string }
+type Account = { brokerId: number; email: string; active: boolean }
 type Relation = { clientId: number; brokerId: number | null }
 type Interaction = Relation & { id: number; description: string; createdAt: string }
-type Task = Relation & { id: number; title: string; dueDate: string; done: boolean }
+type Task = Relation & { id: number; title: string; dueDate: string; dueTime: string; kind: 'tarefa' | 'visita'; done: boolean }
 type Deal = Relation & { id: number; title: string; status: DealStatus; notes: string; propertyRef: string }
-type DealStatus = 'aberta' | 'proposta' | 'ganha' | 'perdida'
-type Tab = 'clientes' | 'corretores' | 'atendimentos' | 'tarefas' | 'negociacoes'
+type DealStatus = 'aberta' | 'visita' | 'proposta' | 'ganha' | 'perdida'
+type Tab = 'clientes' | 'corretores' | 'proprietarios' | 'atendimentos' | 'tarefas' | 'negociacoes' | 'relatorios'
+type Report = { stages: { status: DealStatus; count: number }[]; leads: number | null; popular: { ref: string; title: string; count: number }[]; byBroker: { name: string; status: DealStatus; count: number }[] }
 
-const labels: Record<Tab, string> = { clientes: 'Clientes', corretores: 'Corretores', atendimentos: 'Atendimentos', tarefas: 'Tarefas', negociacoes: 'Negociações' }
-const statuses: Record<DealStatus, string> = { aberta: 'Aberta', proposta: 'Proposta', ganha: 'Ganha', perdida: 'Perdida' }
+const labels: Record<Tab, string> = { clientes: 'Clientes', corretores: 'Corretores', proprietarios: 'Proprietários', atendimentos: 'Atendimentos', tarefas: 'Agenda', negociacoes: 'Funil', relatorios: 'Relatórios' }
+const statuses: Record<DealStatus, string> = { aberta: 'Novo contato', visita: 'Visita', proposta: 'Proposta', ganha: 'Fechada', perdida: 'Perdida' }
 const emptyContact = { name: '', email: '', phone: '' }
 const emptyRelation = { clientId: '', brokerId: '' }
 const localDate = () => {
@@ -29,7 +32,7 @@ function Relations({ value, onChange, clients, brokers }: {
   clients: Client[]; brokers: Broker[]
 }) {
   return <>
-    <Field label="Cliente *"><Select required value={value.clientId} onChange={(e) => onChange({ ...value, clientId: e.target.value })}>
+    <Field label="Cliente *"><Select required value={value.clientId} onChange={(e) => { const client = clients.find((c) => c.id === Number(e.target.value)); onChange({ clientId: e.target.value, brokerId: client?.brokerId ? String(client.brokerId) : '' }) }}>
       <option value="">Selecione</option>{clients.map((c) => <option key={c.id} value={c.id}>{c.name} (#{c.id})</option>)}
     </Select></Field>
     <Field label="Corretor"><Select value={value.brokerId} onChange={(e) => onChange({ ...value, brokerId: e.target.value })}>
@@ -46,12 +49,17 @@ function ContactFields({ value, onChange }: { value: typeof emptyContact; onChan
   </>
 }
 
-export default function Crm() {
+export default function Crm({ user }: { user: { role: 'admin' | 'corretor'; brokerId: number | null } }) {
+  const isAdmin = user.role === 'admin'
   const [tab, setTab] = useState<Tab>('clientes')
-  const [client, setClient] = useState({ id: 0, ...emptyContact })
+  const [client, setClient] = useState({ id: 0, ...emptyContact, brokerId: '' })
+  const [clientSearch, setClientSearch] = useState('')
+  const [historyClient, setHistoryClient] = useState('')
   const [broker, setBroker] = useState({ id: 0, ...emptyContact, creci: '' })
+  const [owner, setOwner] = useState({ id: 0, ...emptyContact, notes: '' })
+  const [account, setAccount] = useState({ brokerId: '', email: '', password: '' })
   const [interaction, setInteraction] = useState({ ...emptyRelation, description: '' })
-  const [task, setTask] = useState({ id: 0, ...emptyRelation, title: '', dueDate: '', done: false })
+  const [task, setTask] = useState<{ id: number; clientId: string; brokerId: string; title: string; dueDate: string; dueTime: string; kind: 'tarefa' | 'visita'; done: boolean }>({ id: 0, ...emptyRelation, title: '', dueDate: '', dueTime: '', kind: 'tarefa', done: false })
   const [deal, setDeal] = useState<{ id: number; clientId: string; brokerId: string; title: string; propertyRef: string; status: DealStatus; notes: string }>({
     id: 0, ...emptyRelation, title: '', propertyRef: '', status: 'aberta', notes: '',
   })
@@ -62,20 +70,30 @@ export default function Crm() {
   const interactionQuery = useQuery({ queryKey: ['crm', 'interactions'], queryFn: () => api<Interaction[]>('/api/admin/crm/interactions') })
   const taskQuery = useQuery({ queryKey: ['crm', 'tasks'], queryFn: () => api<Task[]>('/api/admin/crm/tasks') })
   const dealQuery = useQuery({ queryKey: ['crm', 'deals'], queryFn: () => api<Deal[]>('/api/admin/crm/deals') })
+  const ownerQuery = useQuery({ queryKey: ['crm', 'owners'], enabled: isAdmin, queryFn: () => api<Owner[]>('/api/admin/crm/owners') })
+  const accountQuery = useQuery({ queryKey: ['crm', 'accounts'], enabled: isAdmin, queryFn: () => api<Account[]>('/api/admin/crm/accounts') })
+  const reportQuery = useQuery({ queryKey: ['crm', 'reports'], queryFn: () => api<Report>('/api/admin/crm/reports') })
   const clients = clientQuery.data ?? [], brokers = brokerQuery.data ?? []
-  const queries = [clientQuery, brokerQuery, interactionQuery, taskQuery, dealQuery]
+  const queries = [clientQuery, brokerQuery, interactionQuery, taskQuery, dealQuery, reportQuery, ...(isAdmin ? [ownerQuery, accountQuery] : [])]
   const save = useMutation({
     mutationFn: ({ resource, id, body }: { resource: string; id: number; body: object }) =>
       api(`/api/admin/crm/${resource}${id ? `/${id}` : ''}`, { method: id ? 'PUT' : 'POST', json: body }),
     onSuccess: (_, vars) => {
       qc.invalidateQueries({ queryKey: ['crm', vars.resource] })
-      if (vars.resource === 'clients') setClient({ id: 0, ...emptyContact })
+      if (vars.resource === 'clients') setClient({ id: 0, ...emptyContact, brokerId: '' })
       if (vars.resource === 'brokers') setBroker({ id: 0, ...emptyContact, creci: '' })
+      if (vars.resource === 'owners') setOwner({ id: 0, ...emptyContact, notes: '' })
       if (vars.resource === 'interactions') setInteraction({ ...emptyRelation, description: '' })
-      if (vars.resource === 'tasks') setTask({ id: 0, ...emptyRelation, title: '', dueDate: '', done: false })
+      if (vars.resource === 'tasks') setTask({ id: 0, ...emptyRelation, title: '', dueDate: '', dueTime: '', kind: 'tarefa', done: false })
       if (vars.resource === 'deals') setDeal({ id: 0, ...emptyRelation, title: '', propertyRef: '', status: 'aberta', notes: '' })
       setMessage('Salvo!')
+      qc.invalidateQueries({ queryKey: ['crm', 'reports'] })
     },
+    onError: (error: Error) => setMessage(error.message),
+  })
+  const accountMutation = useMutation({
+    mutationFn: ({ path, method, body }: { path: string; method: 'POST' | 'PATCH' | 'PUT'; body: object }) => api(`/api/admin/crm/brokers/${path}`, { method, json: body }),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['crm', 'accounts'] }); qc.invalidateQueries({ queryKey: ['crm', 'brokers'] }); setAccount({ brokerId: '', email: '', password: '' }); setMessage('Acesso atualizado!') },
     onError: (error: Error) => setMessage(error.message),
   })
   const submit = (resource: string, id: number, body: object) => (e: FormEvent) => {
@@ -92,19 +110,25 @@ export default function Crm() {
   return <>
     <PageTitle>CRM</PageTitle>
     <nav className="mb-6 flex flex-wrap gap-2" aria-label="Áreas do CRM">
-      {(Object.keys(labels) as Tab[]).map((t) => <Button key={t} type="button" variant={tab === t ? 'default' : 'outline'} onClick={() => resetMessage(t)}>{labels[t]}</Button>)}
+      {(Object.keys(labels) as Tab[]).filter((t) => isAdmin || (t !== 'corretores' && t !== 'proprietarios')).map((t) => <Button key={t} type="button" variant={tab === t ? 'default' : 'outline'} onClick={() => resetMessage(t)}>{labels[t]}</Button>)}
     </nav>
+    {!!taskQuery.data?.filter((t) => !t.done && t.dueDate <= localDate()).length && <button type="button" className="mb-4 rounded-xl bg-secondary px-4 py-3 text-left font-semibold text-primary" onClick={() => resetMessage('tarefas')}>
+      {taskQuery.data.filter((t) => !t.done && t.dueDate <= localDate()).length} lembrete(s) para hoje ou atrasado(s). Abrir agenda.
+    </button>}
     {queries.some((q) => q.isError) && <p role="alert" className="mb-4 text-destructive">Não foi possível carregar os dados do CRM. Atualize a página para tentar novamente.</p>}
     {queries.some((q) => q.isLoading) ? <p>Carregando CRM…</p> : <>
       {tab === 'clientes' && <>
-        <form className="mb-6 grid max-w-3xl gap-4" onSubmit={submit('clients', client.id, { name: client.name, email: client.email, phone: client.phone })}>
+        <form className="mb-6 grid max-w-3xl gap-4" onSubmit={submit('clients', client.id, { name: client.name, email: client.email, phone: client.phone, brokerId: isAdmin ? (client.brokerId ? Number(client.brokerId) : null) : user.brokerId })}>
           <h2 className="text-lg font-bold">{client.id ? 'Editar cliente' : 'Novo cliente'}</h2>
-          <Card className="grid gap-4 p-5 sm:grid-cols-2"><ContactFields value={client} onChange={(v) => setClient({ ...client, ...v })} /></Card>
-          {actions(!!client.id, () => setClient({ id: 0, ...emptyContact }))}
+          <Card className="grid gap-4 p-5 sm:grid-cols-2"><ContactFields value={client} onChange={(v) => setClient({ ...client, ...v })} />
+            {isAdmin && <Field label="Corretor responsável"><Select value={client.brokerId} onChange={(e) => setClient({ ...client, brokerId: e.target.value })}><option value="">Não atribuído</option>{brokers.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</Select></Field>}
+          </Card>
+          {actions(!!client.id, () => setClient({ id: 0, ...emptyContact, brokerId: '' }))}
         </form>
-        <div className="grid gap-3">{clients.map((c) => <Card key={c.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
-          <div><p className="font-bold">{c.name} <span className="text-xs text-muted-foreground">#{c.id}</span></p><p className="text-sm">{[c.email, c.phone].filter(Boolean).join(' · ') || 'Sem contato informado'}</p>{c.leadId && <p className="text-xs text-muted-foreground">Originado do contato #{c.leadId}</p>}</div>
-          <Button type="button" variant="outline" onClick={() => { setClient(c); setMessage('') }}>Editar</Button>
+        <Input className="mb-4 max-w-md" placeholder="Buscar por nome, e-mail ou telefone" value={clientSearch} onChange={(e) => setClientSearch(e.target.value)} />
+        <div className="grid gap-3">{clients.filter((c) => [c.name, c.email, c.phone].some((v) => v.toLocaleLowerCase('pt-BR').includes(clientSearch.toLocaleLowerCase('pt-BR')))).map((c) => <Card key={c.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
+          <div><p className="font-bold">{c.name} <span className="text-xs text-muted-foreground">#{c.id}</span></p><p className="text-sm">{[c.email, c.phone].filter(Boolean).join(' · ') || 'Sem contato informado'}</p><p className="text-xs text-muted-foreground">{c.leadId ? `Originado do contato #${c.leadId} · ` : ''}{brokers.find((b) => b.id === c.brokerId)?.name ?? 'Sem corretor atribuído'}</p></div>
+          <div className="flex gap-2"><Button type="button" variant="outline" onClick={() => { setHistoryClient(String(c.id)); setTab('atendimentos'); setMessage('') }}>Histórico</Button><Button type="button" variant="outline" onClick={() => { setClient({ ...c, brokerId: c.brokerId ? String(c.brokerId) : '' }); setMessage('') }}>Editar</Button></div>
         </Card>)}</div>
       </>}
       {tab === 'corretores' && <>
@@ -118,6 +142,36 @@ export default function Crm() {
           <div><p className="font-bold">{b.name}</p><p className="text-sm">{[b.creci, b.email, b.phone].filter(Boolean).join(' · ')}</p></div>
           <Button type="button" variant="outline" onClick={() => { setBroker(b); setMessage('') }}>Editar</Button>
         </Card>)}</div>
+        <form className="mt-8 grid max-w-3xl gap-4" onSubmit={(e) => {
+          e.preventDefault(); setMessage('')
+          const current = accountQuery.data?.find((a) => a.brokerId === Number(account.brokerId))
+          accountMutation.mutate(current
+            ? { path: `${account.brokerId}/password`, method: 'PUT', body: { password: account.password } }
+            : { path: `${account.brokerId}/account`, method: 'POST', body: { email: account.email, password: account.password } })
+        }}>
+          <h2 className="text-lg font-bold">Acesso individual</h2>
+          <Card className="grid gap-4 p-5 sm:grid-cols-2">
+            <Field label="Corretor"><Select required value={account.brokerId} onChange={(e) => setAccount({ brokerId: e.target.value, email: '', password: '' })}><option value="">Selecione</option>{brokers.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</Select></Field>
+            {!accountQuery.data?.some((a) => a.brokerId === Number(account.brokerId)) && <Field label="E-mail de acesso"><Input type="email" required value={account.email} onChange={(e) => setAccount({ ...account, email: e.target.value })} /></Field>}
+            <Field label="Senha (mínimo 12 caracteres)"><Input type="password" required minLength={12} maxLength={72} autoComplete="new-password" value={account.password} onChange={(e) => setAccount({ ...account, password: e.target.value })} /></Field>
+          </Card><div className="flex items-center gap-3"><Button disabled={accountMutation.isPending}>Criar acesso ou trocar senha</Button>{message && <span role="status">{message}</span>}</div>
+        </form>
+        <div className="mt-4 grid gap-3">{accountQuery.data?.map((a) => <Card key={a.brokerId} className="flex flex-wrap items-center justify-between gap-3 p-4">
+          <p>{brokers.find((b) => b.id === a.brokerId)?.name} · {a.email} · {a.active ? 'Ativo' : 'Desativado'}</p>
+          <Button type="button" variant="outline" disabled={accountMutation.isPending} onClick={() => { setMessage(''); accountMutation.mutate({ path: `${a.brokerId}/account`, method: 'PATCH', body: { active: !a.active } }) }}>{a.active ? 'Desativar acesso' : 'Ativar acesso'}</Button>
+        </Card>)}</div>
+      </>}
+      {tab === 'proprietarios' && <>
+        <form className="mb-6 grid max-w-3xl gap-4" onSubmit={submit('owners', owner.id, { name: owner.name, email: owner.email, phone: owner.phone, notes: owner.notes })}>
+          <h2 className="text-lg font-bold">{owner.id ? 'Editar proprietário' : 'Novo proprietário'}</h2>
+          <Card className="grid gap-4 p-5 sm:grid-cols-2"><ContactFields value={owner} onChange={(v) => setOwner({ ...owner, ...v })} />
+            <Field label="Anotações" className="sm:col-span-2"><Textarea maxLength={4000} value={owner.notes} onChange={(e) => setOwner({ ...owner, notes: e.target.value })} /></Field>
+          </Card>{actions(!!owner.id, () => setOwner({ id: 0, ...emptyContact, notes: '' }))}
+        </form>
+        <div className="grid gap-3">{ownerQuery.data?.map((o) => <Card key={o.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
+          <div><p className="font-bold">{o.name}</p><p className="text-sm">{[o.email, o.phone].filter(Boolean).join(' · ')}</p>{o.notes && <p className="whitespace-pre-line text-sm">{o.notes}</p>}</div>
+          <Button type="button" variant="outline" onClick={() => { setOwner(o); setMessage('') }}>Editar</Button>
+        </Card>)}</div>
       </>}
       {tab === 'atendimentos' && <>
         <form className="mb-6 grid max-w-3xl gap-4" onSubmit={submit('interactions', 0, { ...relationBody(interaction), description: interaction.description })}>
@@ -126,21 +180,24 @@ export default function Crm() {
             <Field label="Descrição *" className="sm:col-span-2"><Textarea required maxLength={4000} value={interaction.description} onChange={(e) => setInteraction({ ...interaction, description: e.target.value })} /></Field>
           </Card>{actions(false, () => {})}
         </form>
-        <div className="grid gap-3">{interactionQuery.data?.map((i) => <Card key={i.id} className="p-4"><p className="font-bold">{relationLabel(i)}</p>
+        <Field label="Filtrar histórico por cliente"><Select className="mb-4 max-w-md" value={historyClient} onChange={(e) => setHistoryClient(e.target.value)}><option value="">Todos</option>{clients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select></Field>
+        <div className="grid gap-3">{interactionQuery.data?.filter((i) => !historyClient || String(i.clientId) === historyClient).map((i) => <Card key={i.id} className="p-4"><p className="font-bold">{relationLabel(i)}</p>
           <p className="text-xs text-muted-foreground">{new Date(i.createdAt).toLocaleString('pt-BR')}</p><p className="mt-2 whitespace-pre-line">{i.description}</p></Card>)}</div>
       </>}
       {tab === 'tarefas' && <>
-        <form className="mb-6 grid max-w-3xl gap-4" onSubmit={submit('tasks', task.id, { ...relationBody(task), title: task.title, dueDate: task.dueDate, done: task.done })}>
+        <form className="mb-6 grid max-w-3xl gap-4" onSubmit={submit('tasks', task.id, { ...relationBody(task), title: task.title, dueDate: task.dueDate, dueTime: task.dueTime, kind: task.kind, done: task.done })}>
           <h2 className="text-lg font-bold">{task.id ? 'Editar tarefa' : 'Nova tarefa'}</h2>
           <Card className="grid gap-4 p-5 sm:grid-cols-2"><Relations value={task} onChange={(v) => setTask({ ...task, ...v })} clients={clients} brokers={brokers} />
             <Field label="Tarefa *"><Input required maxLength={200} value={task.title} onChange={(e) => setTask({ ...task, title: e.target.value })} /></Field>
             <Field label="Data do lembrete *"><Input required type="date" value={task.dueDate} onChange={(e) => setTask({ ...task, dueDate: e.target.value })} /></Field>
+            <Field label="Horário"><Input type="time" value={task.dueTime} onChange={(e) => setTask({ ...task, dueTime: e.target.value })} /></Field>
+            <Field label="Tipo"><Select value={task.kind} onChange={(e) => setTask({ ...task, kind: e.target.value as 'tarefa' | 'visita' })}><option value="tarefa">Tarefa</option><option value="visita">Visita</option></Select></Field>
             <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={task.done} onChange={(e) => setTask({ ...task, done: e.target.checked })} />Concluída</label>
-          </Card>{actions(!!task.id, () => setTask({ id: 0, ...emptyRelation, title: '', dueDate: '', done: false }))}
+          </Card>{actions(!!task.id, () => setTask({ id: 0, ...emptyRelation, title: '', dueDate: '', dueTime: '', kind: 'tarefa', done: false }))}
         </form>
         <p className="mb-3 text-sm text-muted-foreground">Os lembretes aparecem nesta lista; não são enviados por e-mail ou notificação.</p>
         <div className="grid gap-3">{taskQuery.data?.map((t) => <Card key={t.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
-          <div><p className="font-bold">{t.title}</p><p className="text-sm">{relationLabel(t)} · {t.dueDate.split('-').reverse().join('/')} · {t.done ? 'Concluída' : t.dueDate < localDate() ? 'Atrasada' : t.dueDate === localDate() ? 'Hoje' : 'Pendente'}</p></div>
+          <div><p className="font-bold">{t.kind === 'visita' ? 'Visita: ' : ''}{t.title}</p><p className="text-sm">{relationLabel(t)} · {t.dueDate.split('-').reverse().join('/')}{t.dueTime && ` às ${t.dueTime}`} · {t.done ? 'Concluída' : t.dueDate < localDate() ? 'Atrasada' : t.dueDate === localDate() ? 'Hoje' : 'Pendente'}</p></div>
           <Button type="button" variant="outline" onClick={() => { setTask({ ...t, clientId: String(t.clientId), brokerId: t.brokerId ? String(t.brokerId) : '' }); setMessage('') }}>Editar</Button>
         </Card>)}</div>
       </>}
@@ -154,10 +211,20 @@ export default function Crm() {
             <Field label="Anotações" className="sm:col-span-2"><Textarea maxLength={4000} value={deal.notes} onChange={(e) => setDeal({ ...deal, notes: e.target.value })} /></Field>
           </Card>{actions(!!deal.id, () => setDeal({ id: 0, ...emptyRelation, title: '', propertyRef: '', status: 'aberta', notes: '' }))}
         </form>
-        <div className="grid gap-3">{dealQuery.data?.map((d) => <Card key={d.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
+        <div className="grid gap-3 lg:grid-cols-5">{(Object.keys(statuses) as DealStatus[]).map((status) => <section key={status} className="rounded-2xl bg-secondary p-3"><h3 className="mb-3 font-bold">{statuses[status]} ({dealQuery.data?.filter((d) => d.status === status).length ?? 0})</h3><div className="grid gap-3">{dealQuery.data?.filter((d) => d.status === status).map((d) => <Card key={d.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
           <div><p className="font-bold">{d.title} · {statuses[d.status]}</p><p className="text-sm">{relationLabel(d)}{d.propertyRef && ` · Imóvel ${d.propertyRef}`}</p>{d.notes && <p className="mt-2 whitespace-pre-line text-sm">{d.notes}</p>}</div>
           <Button type="button" variant="outline" onClick={() => { setDeal({ ...d, clientId: String(d.clientId), brokerId: d.brokerId ? String(d.brokerId) : '' }); setMessage('') }}>Editar</Button>
-        </Card>)}</div>
+        </Card>)}</div></section>)}</div>
+      </>}
+      {tab === 'relatorios' && reportQuery.data && <>
+        <h2 className="mb-3 text-lg font-bold">Negociações por etapa</h2>
+        <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{(Object.keys(statuses) as DealStatus[]).map((s) => <Card key={s} className="p-4"><p className="text-2xl font-bold">{reportQuery.data.stages.find((v) => v.status === s)?.count ?? 0}</p><p>{statuses[s]}</p></Card>)}</div>
+        {isAdmin && <><p className="mb-4">Contatos recebidos: <strong>{reportQuery.data.leads}</strong></p><h2 className="text-lg font-bold">Imóveis com mais contatos de interesse</h2>
+          <p className="mb-3 text-sm text-muted-foreground">Contagem de formulários enviados, não de visualizações.</p>
+          <div className="grid gap-2">{reportQuery.data.popular.map((p) => <Card key={p.ref} className="p-4">{p.title} · cód. {p.ref} · {p.count} contato(s)</Card>)}</div>
+          <h2 className="mb-3 mt-6 text-lg font-bold">Negociações por corretor</h2>
+          <div className="grid gap-2">{reportQuery.data.byBroker.map((b) => <Card key={`${b.name}-${b.status}`} className="p-4">{b.name} · {statuses[b.status]} · {b.count}</Card>)}</div>
+        </>}
       </>}
     </>}
   </>

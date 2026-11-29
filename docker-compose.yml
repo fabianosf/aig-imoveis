@@ -38,5 +38,20 @@ services:
     volumes:
       - ./apps/api/uploads:/data/uploads
 
+  backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    profiles: ["app"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:-aig@2026}
+    entrypoint: ["/bin/sh", "-c", "while true; do /bin/sh /backup.sh || exit 1; sleep 86400; done"]
+    volumes:
+      - ./scripts/backup.sh:/backup.sh:ro
+      - ./apps/api/uploads:/data/uploads:ro
+      - ./backups:/backups
+
 volumes:
   pgdata:

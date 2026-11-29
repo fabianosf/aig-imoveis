@@ -9,6 +9,10 @@ export const users = pgTable('users', {
   email: text('email').notNull().unique(),
   name: text('name').notNull(),
   passwordHash: text('password_hash').notNull(),
+  role: text('role').notNull().default('admin'),
+  active: boolean('active').notNull().default(true),
+  sessionVersion: integer('session_version').notNull().default(0),
+  mustChangePassword: boolean('must_change_password').notNull().default(true),
 })
 
 export const properties = pgTable('properties', {
@@ -31,6 +35,8 @@ export const properties = pgTable('properties', {
   featured: boolean('featured').notNull().default(false),
   launch: boolean('launch').notNull().default(false),
   published: boolean('published').notNull().default(false),
+  availability: text('availability').notNull().default('disponivel'),
+  ownerId: integer('owner_id'),
   photos: jsonb('photos').$type<string[]>().notNull().default([]),
   features: jsonb('features').$type<string[]>().notNull().default([]),
   createdAt: text('created_at').notNull(),
@@ -71,6 +77,7 @@ export const clients = pgTable('crm_clients', {
   email: text('email').notNull().default(''),
   phone: text('phone').notNull().default(''),
   leadId: integer('lead_id').unique().references(() => leads.id, { onDelete: 'set null' }),
+  brokerId: integer('broker_id'),
   createdAt: text('created_at').notNull(),
 })
 
@@ -80,6 +87,15 @@ export const brokers = pgTable('crm_brokers', {
   email: text('email').notNull().default(''),
   phone: text('phone').notNull().default(''),
   creci: text('creci').notNull().default(''),
+  userId: integer('user_id').unique().references(() => users.id),
+})
+
+export const owners = pgTable('crm_owners', {
+  id: serial('id').primaryKey(),
+  name: text('name').notNull(),
+  email: text('email').notNull().default(''),
+  phone: text('phone').notNull().default(''),
+  notes: text('notes').notNull().default(''),
 })
 
 export const interactions = pgTable('crm_interactions', {
@@ -96,6 +112,8 @@ export const tasks = pgTable('crm_tasks', {
   brokerId: integer('broker_id').references(() => brokers.id),
   title: text('title').notNull(),
   dueDate: text('due_date').notNull(),
+  dueTime: text('due_time').notNull().default(''),
+  kind: text('kind').notNull().default('tarefa'),
   done: boolean('done').notNull().default(false),
   createdAt: text('created_at').notNull(),
 })
@@ -151,6 +169,9 @@ CREATE TABLE IF NOT EXISTS crm_clients (
 CREATE TABLE IF NOT EXISTS crm_brokers (
   id SERIAL PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '', creci TEXT NOT NULL DEFAULT ''
 );
+CREATE TABLE IF NOT EXISTS crm_owners (
+  id SERIAL PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT ''
+);
 CREATE TABLE IF NOT EXISTS crm_interactions (
   id SERIAL PRIMARY KEY, client_id INTEGER NOT NULL REFERENCES crm_clients(id),
   broker_id INTEGER REFERENCES crm_brokers(id), description TEXT NOT NULL, created_at TEXT NOT NULL
@@ -166,6 +187,16 @@ CREATE TABLE IF NOT EXISTS crm_deals (
   title TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'aberta', notes TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS role TEXT NOT NULL DEFAULT 'admin';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS active BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS session_version INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS must_change_password BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE crm_brokers ADD COLUMN IF NOT EXISTS user_id INTEGER UNIQUE REFERENCES users(id);
+ALTER TABLE crm_clients ADD COLUMN IF NOT EXISTS broker_id INTEGER REFERENCES crm_brokers(id);
+ALTER TABLE properties ADD COLUMN IF NOT EXISTS availability TEXT NOT NULL DEFAULT 'disponivel';
+ALTER TABLE properties ADD COLUMN IF NOT EXISTS owner_id INTEGER REFERENCES crm_owners(id) ON DELETE SET NULL;
+ALTER TABLE crm_tasks ADD COLUMN IF NOT EXISTS due_time TEXT NOT NULL DEFAULT '';
+ALTER TABLE crm_tasks ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'tarefa';
 `)
 
 export const now = () => new Date().toISOString()

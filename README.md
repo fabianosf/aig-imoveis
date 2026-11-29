@@ -29,7 +29,8 @@ docker compose --profile app run --rm app npx tsx src/seed.ts   # só em banco n
 ```
 
 - Banco: volume Docker `pgdata`. Fotos: pasta `apps/api/uploads` (montada no contêiner).
-- Backup do banco: `docker compose exec -T db pg_dump -U aig aig > backup.sql` (agende no cron e guarde também `apps/api/uploads`).
+- O serviço `backup` faz diariamente um dump do banco e um arquivo das fotos em `./backups`, com retenção de 7 dias. Ele sobe com `docker compose --profile app up -d --build`; confira falhas com `docker compose logs backup`.
+- Os backups ficam no próprio servidor e não protegem contra sua perda. Copie-os também para um armazenamento externo seguro. Para restaurar, pare o app, restaure o dump em um banco vazio com `pg_restore` e recupere o arquivo de fotos em `apps/api/uploads`.
 - Coloque um proxy com HTTPS (Caddy, Nginx ou o da hospedagem) na frente da porta 3000.
 - `/api/health` serve para monitoramento.
 - Avisos de contato por e-mail: preencha `SMTP_*` e `LEAD_NOTIFY_EMAIL` no `.env` (opcional).
@@ -48,15 +49,24 @@ O acesso ao painel é pelo link "Área restrita" no rodapé (ou `/admin`). A sen
 | Imóveis | criar, editar, publicar/despublicar, fotos (upload e ordem), destaque e lançamento |
 | Páginas | criar páginas novas (ex.: Nova São Pedro) **duplicando** outra, editar blocos (banner, texto e imagem, lista de imóveis, formulário, chamada), SEO e menu |
 | Contatos | todos os formulários do site viram leads, com status, anotações e botão de WhatsApp |
-| CRM | clientes, corretores, histórico de atendimentos, tarefas com lembretes no painel e negociações |
+| CRM | clientes, corretores, proprietários, histórico de atendimentos, agenda, funil e relatórios |
 | Configurações | telefone, WhatsApp, endereço, horário, mapa, redes sociais |
 
-No CRM, clientes e corretores são cadastrados pelo administrador; os corretores não recebem acesso próprio.
+No CRM, o administrador cadastra corretores e cria seus acessos individuais. Corretores só veem clientes
+atribuídos a eles e negociações e tarefas que também estejam atribuídas a eles; podem consultar, mas não
+editar ou publicar imóveis. Clientes sem corretor ficam visíveis somente para administradores. Ao transferir
+um cliente, o administrador também deve atualizar o corretor responsável pelas tarefas e negociações existentes.
+Contas existentes precisam trocar a senha no primeiro acesso após a atualização; corretores também precisam
+trocar a senha provisória criada ou redefinida pelo administrador. Senhas têm no mínimo 12 caracteres e
+no máximo 72 bytes. Sessões antigas deixam de funcionar após a atualização ou redefinição da senha.
 Na área de Contatos, use **Cadastrar no CRM** para vincular um contato existente a um cliente sem duplicá-lo
 ao repetir a ação. Os dados originais do contato continuam disponíveis na área de Contatos.
-Atendimentos e tarefas são vinculados a um cliente e, opcionalmente, a um corretor. As tarefas indicam
-as datas e os atrasos no painel, mas não enviam notificações. Negociações podem ser vinculadas a um imóvel
-pelo código exibido no painel de imóveis. Os cadastros do CRM não são sincronizados com outros sistemas.
+O cadastro de clientes verifica duplicidades por e-mail ou telefone normalizado. Atendimentos, tarefas e
+negociações são vinculados a um cliente; ao escolher um corretor, ele deve ser o responsável pelo cliente.
+As tarefas e visitas indicam datas e atrasos no painel, mas não enviam notificações. Negociações podem ser
+vinculadas a um imóvel pelo código exibido no painel de imóveis. Imóveis reservados ou vendidos continuam
+publicados quando essa opção está marcada, com indicação de disponibilidade no site. Os cadastros do CRM
+não são sincronizados com outros sistemas. A migração SQLite é bloqueada se já houver dados no CRM.
 
 Para testar a API do CRM, crie um banco PostgreSQL vazio e dedicado com nome iniciado por `aig_crm_test_`,
 configure `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` e `PGDATABASE` para esse banco e execute:
