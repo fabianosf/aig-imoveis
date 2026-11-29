@@ -34,7 +34,7 @@ services:
       PGDATABASE: aig
       UPLOAD_DIR: /data/uploads
     ports:
-      - "${APP_PORT:-3000}:3000"
+      - "127.0.0.1:${APP_PORT:-3000}:3000" # só o proxy (Nginx) acessa
     volumes:
       - ./apps/api/uploads:/data/uploads
 
