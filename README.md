@@ -48,7 +48,24 @@ O acesso ao painel é pelo link "Área restrita" no rodapé (ou `/admin`). A sen
 | Imóveis | criar, editar, publicar/despublicar, fotos (upload e ordem), destaque e lançamento |
 | Páginas | criar páginas novas (ex.: Nova São Pedro) **duplicando** outra, editar blocos (banner, texto e imagem, lista de imóveis, formulário, chamada), SEO e menu |
 | Contatos | todos os formulários do site viram leads, com status, anotações e botão de WhatsApp |
+| CRM | clientes, corretores, histórico de atendimentos, tarefas com lembretes no painel e negociações |
 | Configurações | telefone, WhatsApp, endereço, horário, mapa, redes sociais |
+
+No CRM, clientes e corretores são cadastrados pelo administrador; os corretores não recebem acesso próprio.
+Na área de Contatos, use **Cadastrar no CRM** para vincular um contato existente a um cliente sem duplicá-lo
+ao repetir a ação. Os dados originais do contato continuam disponíveis na área de Contatos.
+Atendimentos e tarefas são vinculados a um cliente e, opcionalmente, a um corretor. As tarefas indicam
+as datas e os atrasos no painel, mas não enviam notificações. Negociações podem ser vinculadas a um imóvel
+pelo código exibido no painel de imóveis. Os cadastros do CRM não são sincronizados com outros sistemas.
+
+Para testar a API do CRM, crie um banco PostgreSQL vazio e dedicado com nome iniciado por `aig_crm_test_`,
+configure `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` e `PGDATABASE` para esse banco e execute:
+
+```bash
+DATABASE_URL='' NODE_ENV=test JWT_SECRET=dev-secret-change-me npx tsx --test apps/api/tests/crm.test.ts
+```
+
+O teste grava dados no banco informado; não use o banco da aplicação.
 
 ## URLs preservadas do site antigo
 

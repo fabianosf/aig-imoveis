@@ -15,6 +15,7 @@ import { getSite, injectSeo } from './seo.js'
 import sharp from 'sharp'
 import { secureHeaders } from 'hono/secure-headers'
 import { notifyLead } from './mail.js'
+import { crm } from './crm.js'
 
 const app = new Hono()
 app.use('*', secureHeaders({ xFrameOptions: 'SAMEORIGIN', referrerPolicy: 'strict-origin-when-cross-origin', crossOriginResourcePolicy: false, crossOriginOpenerPolicy: false, crossOriginEmbedderPolicy: false }))
@@ -184,6 +185,7 @@ app.get('/api/auth/me', async (c) => {
 /* ---------------- admin ---------------- */
 const admin = new Hono()
 admin.use('*', requireAuth)
+admin.route('/crm', crm)
 
 admin.get('/stats', async (c) => {
   const n = async (cond: SQL | undefined, t: typeof properties | typeof leads) => (await first(db.select({ n: sql<number>`count(*)::int` }).from(t as any).where(cond)))!.n

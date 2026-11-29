@@ -28,7 +28,7 @@ export async function api<T>(path: string, init?: RequestInit & { json?: unknown
     body: json !== undefined ? JSON.stringify(json) : rest.body,
   })
   const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error((data as any).error ?? (res.status === 400 ? 'Verifique os campos informados' : 'Erro inesperado'))
+  if (!res.ok) throw new Error(typeof data.error === 'string' ? data.error : (res.status === 400 ? 'Verifique os campos informados' : 'Erro inesperado'))
   return data as T
 }
 

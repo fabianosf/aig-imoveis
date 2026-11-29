@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, FileText, Home, Inbox, LayoutDashboard, LogOut, Settings } from 'lucide-react'
+import { ArrowLeft, FileText, Home, Inbox, LayoutDashboard, LogOut, Settings, Users } from 'lucide-react'
 import { api, type SiteSettings } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -10,6 +10,7 @@ import { PageTitle } from './shared'
 import { PropertiesList, PropertyForm } from './Properties'
 import { PageEditor, PagesList } from './Pages'
 import Leads from './Leads'
+import Crm from './Crm'
 
 function Login({ onDone }: { onDone: () => void }) {
   const [email, setEmail] = useState(''), [password, setPassword] = useState(''), [err, setErr] = useState('')
@@ -102,7 +103,7 @@ export default function AdminApp() {
   if (isLoading) return null
   if (!me) return <Login onDone={() => qc.invalidateQueries({ queryKey: ['me'] })} />
 
-  const links = [['/admin', 'Painel', LayoutDashboard], ['/admin/imoveis', 'Imóveis', Home], ['/admin/paginas', 'Páginas', FileText], ['/admin/contatos', 'Contatos', Inbox], ['/admin/configuracoes', 'Configurações', Settings]] as const
+  const links = [['/admin', 'Painel', LayoutDashboard], ['/admin/imoveis', 'Imóveis', Home], ['/admin/paginas', 'Páginas', FileText], ['/admin/contatos', 'Contatos', Inbox], ['/admin/crm', 'CRM', Users], ['/admin/configuracoes', 'Configurações', Settings]] as const
   return (
     <div className="min-h-screen bg-secondary md:flex">
       <aside className="bg-ink p-4 text-white md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0">
@@ -123,6 +124,7 @@ export default function AdminApp() {
           <Route path="paginas" element={<PagesList />} />
           <Route path="paginas/:id" element={<PageEditor />} />
           <Route path="contatos" element={<Leads />} />
+          <Route path="crm" element={<Crm />} />
           <Route path="configuracoes" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Routes>

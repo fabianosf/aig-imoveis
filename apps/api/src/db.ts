@@ -65,6 +65,52 @@ export const leads = pgTable('leads', {
   createdAt: text('created_at').notNull(),
 })
 
+export const clients = pgTable('crm_clients', {
+  id: serial('id').primaryKey(),
+  name: text('name').notNull(),
+  email: text('email').notNull().default(''),
+  phone: text('phone').notNull().default(''),
+  leadId: integer('lead_id').unique().references(() => leads.id, { onDelete: 'set null' }),
+  createdAt: text('created_at').notNull(),
+})
+
+export const brokers = pgTable('crm_brokers', {
+  id: serial('id').primaryKey(),
+  name: text('name').notNull(),
+  email: text('email').notNull().default(''),
+  phone: text('phone').notNull().default(''),
+  creci: text('creci').notNull().default(''),
+})
+
+export const interactions = pgTable('crm_interactions', {
+  id: serial('id').primaryKey(),
+  clientId: integer('client_id').notNull().references(() => clients.id),
+  brokerId: integer('broker_id').references(() => brokers.id),
+  description: text('description').notNull(),
+  createdAt: text('created_at').notNull(),
+})
+
+export const tasks = pgTable('crm_tasks', {
+  id: serial('id').primaryKey(),
+  clientId: integer('client_id').notNull().references(() => clients.id),
+  brokerId: integer('broker_id').references(() => brokers.id),
+  title: text('title').notNull(),
+  dueDate: text('due_date').notNull(),
+  done: boolean('done').notNull().default(false),
+  createdAt: text('created_at').notNull(),
+})
+
+export const deals = pgTable('crm_deals', {
+  id: serial('id').primaryKey(),
+  clientId: integer('client_id').notNull().references(() => clients.id),
+  brokerId: integer('broker_id').references(() => brokers.id),
+  propertyId: integer('property_id').references(() => properties.id, { onDelete: 'set null' }),
+  title: text('title').notNull(),
+  status: text('status').notNull().default('aberta'),
+  notes: text('notes').notNull().default(''),
+  createdAt: text('created_at').notNull(),
+})
+
 export const settings = pgTable('settings', {
   key: text('key').primaryKey(),
   value: jsonb('value').$type<Record<string, unknown>>().notNull(),
@@ -97,6 +143,27 @@ CREATE TABLE IF NOT EXISTS leads (
   id SERIAL PRIMARY KEY, type TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', email TEXT, phone TEXT,
   message TEXT, data JSONB NOT NULL DEFAULT '{}', property_id INTEGER, status TEXT NOT NULL DEFAULT 'novo',
   notes TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS crm_clients (
+  id SERIAL PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '',
+  lead_id INTEGER UNIQUE REFERENCES leads(id) ON DELETE SET NULL, created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS crm_brokers (
+  id SERIAL PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '', creci TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS crm_interactions (
+  id SERIAL PRIMARY KEY, client_id INTEGER NOT NULL REFERENCES crm_clients(id),
+  broker_id INTEGER REFERENCES crm_brokers(id), description TEXT NOT NULL, created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS crm_tasks (
+  id SERIAL PRIMARY KEY, client_id INTEGER NOT NULL REFERENCES crm_clients(id),
+  broker_id INTEGER REFERENCES crm_brokers(id), title TEXT NOT NULL, due_date TEXT NOT NULL,
+  done BOOLEAN NOT NULL DEFAULT FALSE, created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS crm_deals (
+  id SERIAL PRIMARY KEY, client_id INTEGER NOT NULL REFERENCES crm_clients(id),
+  broker_id INTEGER REFERENCES crm_brokers(id), property_id INTEGER REFERENCES properties(id) ON DELETE SET NULL,
+  title TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'aberta', notes TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
 `)
