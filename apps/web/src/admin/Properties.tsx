@@ -1,0 +1,119 @@
+import { useEffect, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { ArrowLeft, ArrowRight, Plus, Trash2 } from 'lucide-react'
+import { api, qs, type Paged, type Property } from '@/lib/api'
+import { brl, TYPE_LABEL } from '@/lib/utils'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { Badge, Card, Field, Input, Select, Textarea } from '@/components/ui/form'
+import { PageTitle, Pager, UploadButton } from './shared'
+
+export function PropertiesList() {
+  const [q, setQ] = useState(''), [status, setStatus] = useState(''), [incomplete, setIncomplete] = useState(false), [page, setPage] = useState(1)
+  const { data } = useQuery({ queryKey: ['a-props', q, status, incomplete, page], queryFn: () => api<Paged<Property>>('/api/admin/properties' + qs({ q, status, incomplete: incomplete ? 1 : undefined, page })), placeholderData: (p) => p })
+  return (
+    <>
+      <PageTitle action={<Link to="/admin/imoveis/novo" className={buttonVariants()}><Plus className="size-4" /> Novo imóvel</Link>}>Imóveis</PageTitle>
+      <div className="mb-4 flex flex-wrap gap-3">
+        <Input className="w-64" placeholder="Buscar por título, código ou bairro" value={q} onChange={(e) => { setQ(e.target.value); setPage(1) }} />
+        <Select className="w-44" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1) }}>
+          <option value="">Todos</option><option value="publicado">Publicados</option><option value="rascunho">Rascunhos</option>
+        </Select>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={incomplete} onChange={(e) => { setIncomplete(e.target.checked); setPage(1) }} /> Sem foto ou preço</label>
+      </div>
+      <Card className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead className="border-b bg-secondary text-left text-xs uppercase text-muted-foreground"><tr><th className="p-3">Imóvel</th><th className="p-3">Cidade</th><th className="p-3">Preço</th><th className="p-3">Fotos</th><th className="p-3">Status</th></tr></thead>
+          <tbody>
+            {data?.items.map((p) => (
+              <tr key={p.id} className="border-b last:border-0 hover:bg-secondary/50">
+                <td className="p-3"><Link to={`/admin/imoveis/${p.id}`} className="font-semibold hover:text-primary">{p.title}</Link><div className="text-xs text-muted-foreground">cód. {p.ref} · {TYPE_LABEL[p.type] ?? p.type}</div></td>
+                <td className="p-3">{p.city ?? '—'}</td>
+                <td className="p-3">{p.price ? brl(p.price) : <span className="text-destructive">sem preço</span>}</td>
+                <td className="p-3">{p.photos.length || <span className="text-destructive">0</span>}</td>
+                <td className="p-3">{p.published ? <Badge>Publicado</Badge> : <Badge className="bg-muted-foreground">Rascunho</Badge>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Card>
+      <p className="mt-3 text-sm text-muted-foreground">{data?.total ?? 0} imóveis</p>
+      {data && <Pager page={data.page} pages={data.pages} onPage={setPage} />}
+    </>
+  )
+}
+
+const empty = { title: '', slug: '', description: '', purpose: 'venda', type: 'casa', city: '', neighborhood: '', price: null, bedrooms: null, suites: null, bathrooms: null, parking: null, areaBuilt: null, areaLand: null, featured: false, launch: false, published: false, photos: [], features: [] } as unknown as Property
+
+export function PropertyForm() {
+  const { id } = useParams()
+  const isNew = id === 'novo'
+  const nav = useNavigate(), qc = useQueryClient()
+  const { data } = useQuery({ queryKey: ['a-prop', id], enabled: !isNew, queryFn: () => api<Property>(`/api/admin/properties/${id}`) })
+  const [p, setP] = useState<Property>(empty)
+  const [msg, setMsg] = useState('')
+  useEffect(() => { if (data) setP(data) }, [data])
+  const set = <K extends keyof Property>(k: K, v: Property[K]) => setP((s) => ({ ...s, [k]: v }))
+  const num = (k: keyof Property) => ({ type: 'number', min: 0, value: (p[k] as number | null) ?? '', onChange: (e: any) => set(k, (e.target.value === '' ? null : Number(e.target.value)) as never) })
+
+  const save = useMutation({
+    mutationFn: () => {
+      const { id: _i, ref: _r, createdAt: _c, updatedAt: _u, ...body } = p
+      return isNew ? api<Property>('/api/admin/properties', { method: 'POST', json: body }) : api<Property>(`/api/admin/properties/${id}`, { method: 'PUT', json: body })
+    },
+    onSuccess: (r) => { qc.invalidateQueries({ queryKey: ['a-props'] }); qc.invalidateQueries({ queryKey: ['a-stats'] }); if (isNew) nav(`/admin/imoveis/${r.id}`); else setMsg('Salvo!') },
+    onError: (e: Error) => setMsg(e.message),
+  })
+  const del = useMutation({ mutationFn: () => api(`/api/admin/properties/${id}`, { method: 'DELETE' }), onSuccess: () => { qc.invalidateQueries({ queryKey: ['a-props'] }); nav('/admin/imoveis') } })
+  const move = (i: number, d: number) => { const a = [...p.photos]; const j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; set('photos', a) }
+
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); setMsg(''); save.mutate() }} className="grid max-w-4xl gap-6">
+      <PageTitle action={!isNew && <a className="text-sm font-bold text-primary" target="_blank" rel="noreferrer" href={`/detalhes-do-imovel/${p.slug}/${p.ref}`}>Ver no site ↗</a>}>{isNew ? 'Novo imóvel' : 'Editar imóvel'}</PageTitle>
+      <Card className="grid gap-4 p-5 sm:grid-cols-2">
+        <Field label="Título *" className="sm:col-span-2"><Input required minLength={3} value={p.title} onChange={(e) => set('title', e.target.value)} /></Field>
+        <Field label="Negócio"><Select value={p.purpose} onChange={(e) => set('purpose', e.target.value as any)}><option value="venda">Venda</option><option value="aluguel">Aluguel</option></Select></Field>
+        <Field label="Tipo"><Select value={p.type} onChange={(e) => set('type', e.target.value)}>{Object.entries(TYPE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select></Field>
+        <Field label="Cidade"><Input list="cidades" value={p.city ?? ''} onChange={(e) => set('city', e.target.value)} /></Field>
+        <datalist id="cidades">{['Iguaba Grande', 'São Pedro da Aldeia', 'Araruama', 'Armação de Búzios', 'Cabo Frio', 'Arraial do Cabo', 'Saquarema'].map((c) => <option key={c} value={c} />)}</datalist>
+        <Field label="Bairro"><Input value={p.neighborhood ?? ''} onChange={(e) => set('neighborhood', e.target.value)} /></Field>
+        <Field label="Preço (R$)"><Input {...num('price')} step="0.01" /></Field>
+        <Field label="Quartos"><Input {...num('bedrooms')} /></Field>
+        <Field label="Suítes"><Input {...num('suites')} /></Field>
+        <Field label="Banheiros"><Input {...num('bathrooms')} /></Field>
+        <Field label="Vagas"><Input {...num('parking')} /></Field>
+        <Field label="Área construída (m²)"><Input {...num('areaBuilt')} /></Field>
+        <Field label="Área do terreno (m²)"><Input {...num('areaLand')} /></Field>
+        <Field label="Descrição" className="sm:col-span-2"><Textarea rows={7} value={p.description} onChange={(e) => set('description', e.target.value)} placeholder="Separe os parágrafos com uma linha em branco." /></Field>
+        <Field label="Características (uma por linha)" className="sm:col-span-2"><Textarea rows={4} value={p.features.join('\n')} onChange={(e) => set('features', e.target.value.split('\n').map((s) => s.trim()).filter(Boolean))} placeholder={'Piscina\nChurrasqueira\nVista para a lagoa'} /></Field>
+      </Card>
+      <Card className="grid gap-4 p-5">
+        <p className="font-bold">Fotos <span className="font-normal text-muted-foreground">(a primeira é a capa)</span></p>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {p.photos.map((u, i) => (
+            <div key={u} className="overflow-hidden rounded-lg border">
+              <img src={u} alt="" className="aspect-[4/3] w-full object-cover" />
+              <div className="flex justify-between p-1">
+                <Button type="button" size="icon" variant="ghost" onClick={() => move(i, -1)}><ArrowLeft className="size-4" /></Button>
+                <Button type="button" size="icon" variant="ghost" onClick={() => set('photos', p.photos.filter((x) => x !== u))}><Trash2 className="size-4 text-destructive" /></Button>
+                <Button type="button" size="icon" variant="ghost" onClick={() => move(i, 1)}><ArrowRight className="size-4" /></Button>
+              </div>
+            </div>
+          ))}
+        </div>
+        <UploadButton multiple label="Enviar fotos" onUploaded={(urls) => set('photos', [...p.photos, ...urls])} />
+      </Card>
+      <Card className="flex flex-wrap gap-6 p-5">
+        {([['published', 'Publicado no site'], ['featured', 'Destaque'], ['launch', 'Lançamento']] as const).map(([k, l]) => (
+          <label key={k} className="flex items-center gap-2 font-semibold"><input type="checkbox" className="size-4 accent-primary" checked={p[k]} onChange={(e) => set(k, e.target.checked)} />{l}</label>
+        ))}
+      </Card>
+      <div className="flex items-center gap-3">
+        <Button type="submit" disabled={save.isPending}>{save.isPending ? 'Salvando…' : 'Salvar'}</Button>
+        <Link to="/admin/imoveis" className={buttonVariants({ variant: 'outline' })}>Voltar</Link>
+        {!isNew && <Button type="button" variant="destructive" className="ml-auto" onClick={() => confirm('Excluir este imóvel definitivamente?') && del.mutate()}>Excluir</Button>}
+        {msg && <span className="text-sm font-semibold">{msg}</span>}
+      </div>
+    </form>
+  )
+}

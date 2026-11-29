@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+apps/api/data
+apps/api/uploads
+script_aig/aig_mirror
+script_aig/aig_mirror.zip
+script_aig/venv
+*.log

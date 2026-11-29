@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: aig
+      POSTGRES_USER: aig
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aig@2026}
+    ports:
+      - "127.0.0.1:5434:5432" # 5434 no host para não colidir com outro Postgres local
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aig -d aig"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    profiles: ["app"] # produção: docker compose --profile app up -d --build
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: apps/api/.env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: "" # a conexão vem das variáveis PG* (a senha tem @)
+      PGHOST: db
+      PGUSER: aig
+      PGPASSWORD: ${POSTGRES_PASSWORD:-aig@2026}
+      PGDATABASE: aig
+      UPLOAD_DIR: /data/uploads
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      - ./apps/api/uploads:/data/uploads
+
+volumes:
+  pgdata:

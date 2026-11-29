@@ -1,0 +1,5074 @@
+[
+ {
+  "ref": "19911743",
+  "slug": "casa-duplex-3-quartos-suite-piscina-bosque-espaco-gourmet",
+  "title": "Casa duplex 3 quartos suíte piscina bosque espaço gourmet",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "21447908",
+  "slug": "casa-4-quartos-piscina-iguaba-grande",
+  "title": "Casa 4 quartos piscina",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 4
+ },
+ {
+  "ref": "21464853",
+  "slug": "lote-de-terreno-348-metros-quadrados-iguaba-grande",
+  "title": "Lote de terreno 348 metros quadrados",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "8534541",
+  "slug": "duplex-3-quartos-sendo-2-suites-150-m-da-lagoa",
+  "title": "Duplex 3 quartos sendo 2 suites 150 m² da lagoa",
+  "type": "outro",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "21159933",
+  "slug": "cobertura-triplex",
+  "title": "Cobertura triplex",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "21017386",
+  "slug": "casa-3-quartos-condominio-em-iguabinha-araruama",
+  "title": "Casa 3 quartos condomínio em iguabinha",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 3
+ },
+ {
+  "ref": "22705980",
+  "slug": "casa-2-quartos-suite-150-metros-da-praia",
+  "title": "Casa 2 quartos suíte 150 metros da praia",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "21153527",
+  "slug": "cobertura-duplex-4-quartos-vista-praia-em-cabo-frio",
+  "title": "Cobertura duplex 4 quartos vista praia em",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 4
+ },
+ {
+  "ref": "21514494",
+  "slug": "casa-3-quartos-190-metros-orla-da-praia-ubas-iguaba-grande",
+  "title": "Casa 3 quartos 190 metros orla da praia ubas",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "23069548",
+  "slug": "casa-2-quartos-1-locacao-espaco-para-piscina-e-churrasqueira",
+  "title": "Casa 2 quartos 1 locação espaço para piscina e churrasqueira",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "22164809",
+  "slug": "casa-5-quartos-suites-em-condominio-fechado",
+  "title": "Casa 5 quartos suites em condomínio fechado",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 5
+ },
+ {
+  "ref": "23076358",
+  "slug": "casa-9-suites-lazer-completo-iguaba",
+  "title": "Casa 9 suites lazer completo iguaba",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "22852317",
+  "slug": "casa-2-quartos-suite-nova-120-metros-da-lagoa-e-rodovia-amaral-peixoto",
+  "title": "Casa 2 quartos suíte nova 120 metros da lagoa e rodovia amaral peixoto",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "23682766",
+  "slug": "casa-3-quartos-amplo-quintal",
+  "title": "Casa 3 quartos amplo quintal",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "23098521",
+  "slug": "casa-3-quartos-suite-100-metros-da-praia-do-popeye",
+  "title": "Casa 3 quartos suíte 100 metros da praia do popeye",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "21230811",
+  "slug": "lote-de-terreno-450-m2-bairro-dos-deuses",
+  "title": "Lote de terreno 450 m2 bairro dos deuses",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "23781604",
+  "slug": "terreno-em-condominio-sao-pedro-da-aldeia-regiao-dos-lagos",
+  "title": "Terreno em condomínio são pedro da aldeia regiao dos lagos",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "23726498",
+  "slug": "apartamento-3-quartos-suite-vista-mar-cabo-frio",
+  "title": "Apartamento 3 quartos suíte vista mar",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "23835171",
+  "slug": "lojas-para-locacao-em-bairro-nobre-de-sao-pedro-da-aldeia",
+  "title": "Lojas para locação em bairro nobre de",
+  "type": "outro",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "23808808",
+  "slug": "cobertura-triplex-3-quartos-suite-vila-nova-cabo-frio",
+  "title": "Cobertura triplex 3 quartos suíte vila nova",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "23768432",
+  "slug": "casa-3-quartos-closet-suite-condominio-campo-redondo-sao-pedro",
+  "title": "Casa 3 quartos closet suíte condomínio campo redondo são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "24033518",
+  "slug": "flat-2-quartos-passagem-cabo-frio-regiao-dos-lagos",
+  "title": "Flat 2 quartos passagem cabo frio regiao dos lagos",
+  "type": "outro",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "24034257",
+  "slug": "cobertura-4-quartos-3-suites-2-salas-bairro-passagem-cabo-frio-regiao-dos-lagos",
+  "title": "Cobertura 4 quartos 3 suites 2 salas bairro passagem cabo frio regiao dos lagos",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 4
+ },
+ {
+  "ref": "24018162",
+  "slug": "apartamento-2-quartos-suite-cabo-frio-regiao-dos-lagos",
+  "title": "Apartamento 2 quartos suíte cabo frio regiao dos lagos",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "23693682",
+  "slug": "apartamento-2-quartos-suite-150m-da-praia-do-forte",
+  "title": "Apartamento 2 quartos suíte 150m da praia do forte",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "23694858",
+  "slug": "apartamento-3-quartos-suite-praia-forte-cabo-frio",
+  "title": "Apartamento 3 quartos suíte praia forte",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "23693989",
+  "slug": "apartamento-3-quartos-suite-vila-nova-cabo-frio",
+  "title": "Apartamento 3 quartos suíte vila nova",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "23852836",
+  "slug": "casa-3-quartos-suite-churrasqueira-centro-cidade-iguaba-grande",
+  "title": "Casa 3 quartos suíte churrasqueira centro cidade",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24087348",
+  "slug": "terreno-frente-rodovia-amaral-peixoto-coqueiral-araruama-12185-m",
+  "title": "Terreno frente rodovia amaral peixoto coqueiral araruama 12185 m²",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24089863",
+  "slug": "terreno-esquina-plano-limpo-baixo-grande-sao-pedro",
+  "title": "Terreno esquina plano limpo baixo grande são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24015767",
+  "slug": "sala-comercial-passagem-cabo-frio-regiao-dos-lagos",
+  "title": "Sala comercial passagem cabo frio regiao dos lagos",
+  "type": "comercial",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24448134",
+  "slug": "galpao-armazem-estacao-sao-pedro",
+  "title": "Galpao armazem estacao são pedro",
+  "type": "comercial",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "23854812",
+  "slug": "casa-2-quartos-suite-piscina-iguaba-grande",
+  "title": "Casa 2 quartos suíte piscina",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24457402",
+  "slug": "apartamento-1-andar-praia-vila-nova-cabo-frio",
+  "title": "Apartamento 1 andar praia vila nova",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "24456948",
+  "slug": "apartamento-2-andar-praia-algodoal-cabo-frio",
+  "title": "Apartamento 2 andar praia algodoal",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "24472227",
+  "slug": "cobertura-vista-mar-3-quartos-terraco-vila-nova-cabo-frio",
+  "title": "Cobertura vista mar 3 quartos terraco vila nova",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "23069449",
+  "slug": "lote-de-terreno-medindo-225-metros-iguaba-grande",
+  "title": "Lote de terreno medindo 225 metros",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "24474999",
+  "slug": "terreno-vista-lagoa-plano-parque-estoril-sao-pedro",
+  "title": "Terreno vista lagoa plano parque estoril são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24512691",
+  "slug": "apartamento-praia-3-quartos-centro-cabo-frio",
+  "title": "Apartamento praia 3 quartos centro",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24511853",
+  "slug": "pousada-em-funcionamento-18-quartos-beira-estrada-baixo-grande-sao-pedro",
+  "title": "Pousada em funcionamento 18 quartos beira estrada baixo grande são pedro",
+  "type": "outro",
+  "city": null,
+  "bedrooms": 18
+ },
+ {
+  "ref": "24522923",
+  "slug": "area-frente-orla-praia-laguna-rodovia-amaral-peixoto-iguaba-grande",
+  "title": "Area frente orla praia laguna rodovia amaral peixoto",
+  "type": "outro",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "24543125",
+  "slug": "casa-duplex-8-quartos-3-suites-piscina-espaco-gourmet-sao-pedro-da-aldeia",
+  "title": "Casa duplex 8 quartos 3 suites piscina espaço gourmet",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 8
+ },
+ {
+  "ref": "24541610",
+  "slug": "casa-linear-3-quartos-suite-praia-sudoeste-sao-pedro-da-aldeia",
+  "title": "Casa linear 3 quartos suíte praia sudoeste",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24581036",
+  "slug": "lote-terreno-esquina-700-m-vila-nova-iguaba-grande",
+  "title": "Lote terreno esquina 700 m² vila nova",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "23737334",
+  "slug": "casa-02-quartos-area-gourmet-primeira-locacao-recanto-do-sol-sao-pedro",
+  "title": "Casa 02 quartos area gourmet primeira locação recanto do sol são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "23460421",
+  "slug": "casa-4-quartos-area-gourmet-piscina-sao-pedro-da-aldeia",
+  "title": "Casa 4 quartos area gourmet piscina",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "24318823",
+  "slug": "casa-2-quartos-suite-moderna-iguaba-grande",
+  "title": "Casa 2 quartos suíte moderna",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24598036",
+  "slug": "casa-duplex-5-quartos-suite-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa duplex 5 quartos suíte piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 5
+ },
+ {
+  "ref": "24505620",
+  "slug": "terreno-225-metros-iguaba-grande",
+  "title": "Terreno 225 metros",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "24440542",
+  "slug": "casa-condominio-villa-moura-praia-do-foguete-cabo-frio",
+  "title": "Casa condomínio villa moura praia do foguete",
+  "type": "casa",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "24550222",
+  "slug": "casa-condominio-residencial-dolce-vitta-daldeia-piscina-5-quartos-quintal-boqueirao-sao-pedro",
+  "title": "Casa condomínio residencial dolce vitta daldeia piscina 5 quartos quintal boqueirao são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 5
+ },
+ {
+  "ref": "24609234",
+  "slug": "terreno-721-metros-vista-livre-para-lagoa-iguaba-grande",
+  "title": "Terreno 721 metros vista livre para lagoa",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "24609771",
+  "slug": "casa-duplex-4-quartos-suites-boqueirao-sao-pedro-da-aldeia",
+  "title": "Casa duplex 4 quartos suites boqueirao",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "24597671",
+  "slug": "casa-condominio-parque-das-brisas-5-quartos-braga-cabo-frio",
+  "title": "Casa condomínio parque das brisas 5 quartos braga",
+  "type": "casa",
+  "city": "Cabo Frio",
+  "bedrooms": 5
+ },
+ {
+  "ref": "24522132",
+  "slug": "kitnet-beira-lagoa-iguabinha-araruama",
+  "title": "Kitnet beira lagoa iguabinha",
+  "type": "apartamento",
+  "city": "Araruama",
+  "bedrooms": null
+ },
+ {
+  "ref": "24649674",
+  "slug": "terreno-4-lotes-plano-limpo-jardim-morada-da-aldeia-sao-pedro",
+  "title": "Terreno 4 lotes plano limpo jardim morada da aldeia são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24632635",
+  "slug": "casa-alto-padrao-4-quartos-suite-piscina-churrasqueira-araruama",
+  "title": "Casa alto padrao 4 quartos suíte piscina churrasqueira",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 4
+ },
+ {
+  "ref": "24542368",
+  "slug": "apartamento-2-quartos-condominio-residencia-figueredo-frente-lagoa-boqueirao-sao-pedro",
+  "title": "Apartamento 2 quartos condomínio residencia figueredo frente lagoa boqueirao são pedro",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "24505834",
+  "slug": "casa-18-quartos-14-suites-piscina-sauna-e-churrasqueira",
+  "title": "Casa 18 quartos 14 suites piscina sauna e churrasqueira",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 18
+ },
+ {
+  "ref": "21592174",
+  "slug": "casa-2-quartos-suite-terreno-de-2000-metros-iguaba-grande",
+  "title": "Casa 2 quartos suíte terreno de 2000 metros",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23027755",
+  "slug": "casa-2-quartos-suite-amplo-quintal-iguaba-grande",
+  "title": "Casa 2 quartos suíte amplo quintal",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "20896018",
+  "slug": "casa-5-quartos-piscina-condominio-iguaba-grande",
+  "title": "Casa 5 quartos piscina condomínio",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 5
+ },
+ {
+  "ref": "23456783",
+  "slug": "casa-2-quartos-suite-churrasqueira-terraco-iguaba-grande",
+  "title": "Casa 2 quartos suíte churrasqueira terraco",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24699131",
+  "slug": "casa-condominio-das-palmeiras-3-quartos-frente-lagoa-palmeiras-cabo-frio",
+  "title": "Casa condomínio das palmeiras 3 quartos frente lagoa palmeiras",
+  "type": "casa",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "22961395",
+  "slug": "terreno-600-metros-quadrados-iguaba-grande",
+  "title": "Terreno 600 metros quadrados",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "23668643",
+  "slug": "casa-duplex-2-quartos-churrasqueira-condominio-iguaba-grande",
+  "title": "Casa duplex 2 quartos churrasqueira condomínio",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23819939",
+  "slug": "terreno-360-metros-iguaba-grande",
+  "title": "Terreno 360 metros",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "23246682",
+  "slug": "casa-2-quartos-suite-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos suíte piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23438352",
+  "slug": "casa-4-quartos-churrasqueira-studio-sao-pedro-da-aldeia",
+  "title": "Casa 4 quartos churrasqueira studio",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "22689943",
+  "slug": "terreno-beira-mar-800-metros-quadrados-araruama",
+  "title": "Terreno beira mar 800 metros quadrados",
+  "type": "terreno",
+  "city": "Araruama",
+  "bedrooms": null
+ },
+ {
+  "ref": "23720818",
+  "slug": "sala-comercial-centro-cabo-frio-40m",
+  "title": "Sala comercial centro cabo frio 40m",
+  "type": "comercial",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24025127",
+  "slug": "lote-terreno-plano-pertinho-rodovia-fluminense-sao-pedro",
+  "title": "Lote terreno plano pertinho rodovia fluminense são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24025128",
+  "slug": "area-frente-rodovia-amaral-peixoto-fluminense-sao-pedro-da-aldeia",
+  "title": "Area frente rodovia amaral peixoto fluminense",
+  "type": "outro",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "24683945",
+  "slug": "casa-condominio-luar-de-iguaba-3-quartos-suite-parquetamariz-iguaba-grande",
+  "title": "Casa condomínio luar de iguaba 3 quartos suíte parquetamariz",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24736709",
+  "slug": "casa-3-quartos-moderna-amplo-terreno-balneario-sao-pedro",
+  "title": "Casa 3 quartos moderna amplo terreno balneário são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "24505887",
+  "slug": "casa-2-quartos-1-suite-em-condominio-araruama",
+  "title": "Casa 2 quartos 1 suíte em condomínio",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24751995",
+  "slug": "terreno-esquina-plano-limpo-centro-sao-pedro",
+  "title": "Terreno esquina plano limpo centro são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24678620",
+  "slug": "terreno-esquina-condominio-reviver-1-sao-pedro-da-aldeia",
+  "title": "Terreno esquina condomínio reviver 1",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "21447933",
+  "slug": "casa-2-quartos-espaco-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos espaço piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24628384",
+  "slug": "casa-3-quartos-suite-piscina-iguaba-grande",
+  "title": "Casa 3 quartos suíte piscina",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24632622",
+  "slug": "casa-2-quartos-suite-espaco-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos suíte espaço piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "20658846",
+  "slug": "area-centro-de-araruama",
+  "title": "Area centro de",
+  "type": "outro",
+  "city": "Araruama",
+  "bedrooms": null
+ },
+ {
+  "ref": "20897403",
+  "slug": "casa-duplex-4-quartos-160-metros-praia-iguaba-grande",
+  "title": "Casa duplex 4 quartos 160 metros praia",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 4
+ },
+ {
+  "ref": "24807112",
+  "slug": "casa-beira-mar-4-suites-piscina-marina-buzios",
+  "title": "Casa beira mar 4 suites piscina marina búzios",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24821308",
+  "slug": "apartamento-1-quarto-condominio-saint-pierre-du-village-boqueirao-sao-pedro",
+  "title": "Apartamento 1 quarto condomínio saint pierre du village boqueirao são pedro",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 1
+ },
+ {
+  "ref": "24825095",
+  "slug": "pousada-16-quartos-40-m-da-praia-geriba-buzios",
+  "title": "Pousada 16 quartos 40 m² da praia geriba búzios",
+  "type": "outro",
+  "city": null,
+  "bedrooms": 16
+ },
+ {
+  "ref": "24839795",
+  "slug": "lote-terreno-baixo-grande-sao-pedro",
+  "title": "Lote terreno baixo grande são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24844569",
+  "slug": "terreno-347m-proximo-a-escola-iguaba-grande",
+  "title": "Terreno 347m proximo a escola",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "24750874",
+  "slug": "casa-5-quartos-suites-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 5 quartos suites piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 5
+ },
+ {
+  "ref": "24536798",
+  "slug": "casa-duplex-10-quartos-8-suites-piscina-churrasqueira-porto-da-aldeia-sao-pedro-da-aldeia",
+  "title": "Casa duplex 10 quartos 8 suites piscina churrasqueira porto da aldeia",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 10
+ },
+ {
+  "ref": "24897953",
+  "slug": "casa-3-quartos-suite-piscina-churrasqueira",
+  "title": "Casa 3 quartos suíte piscina churrasqueira",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "24922168",
+  "slug": "casa-2-quartos-suite-churrasqueira-araruama",
+  "title": "Casa 2 quartos suíte churrasqueira",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24923281",
+  "slug": "casa-4-quartos-suite-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 4 quartos suíte piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 4
+ },
+ {
+  "ref": "23069408",
+  "slug": "apartamento-novo-2-quartos-suite-centro-iguaba-grande",
+  "title": "Apartamento novo 2 quartos suíte centro",
+  "type": "apartamento",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24911405",
+  "slug": "casa-residencial-duplex-alphaville-4-dormitorios-sendo-2-suites-ogiva-cabo-frio",
+  "title": "Casa residencial duplex alphaville 4 dormitorios sendo 2 suites ogiva",
+  "type": "casa",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "24684117",
+  "slug": "casa-linear-pe-na-areia-2-quartos-suite-area-gourmet-boqueirao-sao-pedro-da-aldeia",
+  "title": "Casa linear pe na areia 2 quartos suíte area gourmet boqueirao",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "21369873",
+  "slug": "casa-2-quartos-suite-em-iguaba-grande",
+  "title": "Casa 2 quartos suíte em",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "20312648",
+  "slug": "casa-3-quartos-suite-espaco-p-piscina-e-churrasqueira",
+  "title": "Casa 3 quartos suíte espaço p piscina e churrasqueira",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "24511549",
+  "slug": "apartamento-venda-locacao-2-quartos-centro-cabo-frio",
+  "title": "Apartamento venda locação 2 quartos centro",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23685356",
+  "slug": "triplex-4-quartos-suite-master-piscina-churrasqueira-150-metros-da-praia",
+  "title": "Triplex 4 quartos suíte master piscina churrasqueira 150 metros da praia",
+  "type": "outro",
+  "city": null,
+  "bedrooms": 4
+ },
+ {
+  "ref": "21706593",
+  "slug": "casa-2-quartos-churrasqueira-proximo-a-praia-iguaba-grande",
+  "title": "Casa 2 quartos churrasqueira proximo a praia",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "22595094",
+  "slug": "predio-4-apartamentos-quarto-sala-garagem-iguaba-grande",
+  "title": "Predio 4 apartamentos quarto sala garagem",
+  "type": "comercial",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "24225771",
+  "slug": "terreno-rodovia-amaral-peixoto-helicoptero-sao-pedro-da-aldeia",
+  "title": "Terreno rodovia amaral peixoto helicoptero",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25033057",
+  "slug": "terreno-plano-murado-bairro-sao-jose-sao-pedro-da-aldeia",
+  "title": "Terreno plano murado bairro são jose",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "20110692",
+  "slug": "terreno-654-m-plano-legalizado",
+  "title": "Terreno 654 m² plano legalizado",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25083642",
+  "slug": "lote-de-terreno-medindo-36066-iguaba-grande",
+  "title": "Lote de terreno medindo 36066",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "25104348",
+  "slug": "casa-contemporanea-exclusiva-no-condominio-viverde-1-3-suites-com-closet-pe-direito-duplo-gourmet-in",
+  "title": "Casa contemporanea exclusiva no condomínio viverde 1 3 suites com closet pe direito duplo gourmet in",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24303898",
+  "slug": "apartamento-3-quartos-suite-cond-piscina-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Apartamento 3 quartos suíte cond. piscina nova são pedro",
+  "type": "apartamento",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24287619",
+  "slug": "apartamento-3-quartos-suite-cond-piscina-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Apartamento 3 quartos suíte cond. piscina nova são pedro",
+  "type": "apartamento",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24300906",
+  "slug": "bloco-6-apartamentos-iguaba-grande",
+  "title": "Bloco 6 apartamentos",
+  "type": "outro",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "24874610",
+  "slug": "apartamento-1-locacao-2-quartos-edificio-san-pietro-nova-sao-pedro",
+  "title": "Apartamento 1 locação 2 quartos edificio san pietro nova são pedro",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "25033047",
+  "slug": "apartamento-1-quarto-parque-hotel-araruama",
+  "title": "Apartamento 1 quarto parque hotel",
+  "type": "apartamento",
+  "city": "Araruama",
+  "bedrooms": 1
+ },
+ {
+  "ref": "25174472",
+  "slug": "casa-3-quartos-piscina-hidromassagem-espaco-churrasqueira",
+  "title": "Casa 3 quartos piscina hidromassagem espaço churrasqueira",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "24827648",
+  "slug": "casa-3-quartos-condominio-viverde-2-lazer-completo-sao-pedro",
+  "title": "Casa 3 quartos condomínio viverde 2 lazer completo são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "22576154",
+  "slug": "casa-2-quartos-suite-salao-piscina-churrasqueira",
+  "title": "Casa 2 quartos suíte salao piscina churrasqueira",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "21369872",
+  "slug": "casa-2-quartos-suite-iguaba-grande",
+  "title": "Casa 2 quartos suíte",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "21245345",
+  "slug": "casa-3-quartos-piscina-churrasqueira-espaco-festa-200-m-orla-iguaba-grande",
+  "title": "Casa 3 quartos piscina churrasqueira espaço festa 200 m² orla",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25161956",
+  "slug": "lote-terreno-bem-pertinho-praia-do-popeye-iguaba-grande",
+  "title": "Lote terreno bem pertinho praia do popeye",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "23570879",
+  "slug": "casa-2-quartos-suite-espaco-para-piscina-e-churrasqueira",
+  "title": "Casa 2 quartos suíte espaço para piscina e churrasqueira",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "24827426",
+  "slug": "apartamento-terreo-2-quartos-frente-lagoa-balneario-sao-pedro-da-aldeia",
+  "title": "Apartamento terreo 2 quartos frente lagoa balneário",
+  "type": "apartamento",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24815435",
+  "slug": "terreno-491m-em-bairro-nobre-vista-lagoa-boqueirao-sao-pedro-da-aldeia",
+  "title": "Terreno 491m em bairro nobre vista lagoa boqueirao",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25003952",
+  "slug": "terreno-plano-condominio-reviver-1-sao-pedro-da-aldeia",
+  "title": "Terreno plano condomínio reviver 1",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25001785",
+  "slug": "casa-linear-2-quartos-garagem-balneario-das-conchas-sao-pedro",
+  "title": "Casa linear 2 quartos garagem balneário das conchas são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "24446357",
+  "slug": "apartamento-2-quartos-suite-garagem-fluminense-sao-pedro-da-aldeia",
+  "title": "Apartamento 2 quartos suíte garagem fluminense",
+  "type": "apartamento",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "20126379",
+  "slug": "casa-3-quartos-garagem-200m-lagoa-orla-iguaba-grande",
+  "title": "Casa 3 quartos garagem 200m lagoa orla",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "23321672",
+  "slug": "terreno-360-metros-condominio-blue-garden",
+  "title": "Terreno 360 metros condomínio blue garden",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24804671",
+  "slug": "apartamento-condominio-aquarius-2-quartos-porto-da-aldeia-sao-pedro-da-aldeia",
+  "title": "Apartamento condomínio aquarius 2 quartos porto da aldeia",
+  "type": "apartamento",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23195543",
+  "slug": "apto-terreo-2-quartos-garagem-centro-sao-pedro",
+  "title": "Apto terreo 2 quartos garagem centro são pedro",
+  "type": "outro",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "24750871",
+  "slug": "casa-duplex-5-quartos-1-suite-churrasqueira-porto-da-aldeia-sao-pedro-da-aldeia",
+  "title": "Casa duplex 5 quartos 1 suíte churrasqueira porto da aldeia",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 5
+ },
+ {
+  "ref": "24729128",
+  "slug": "terreno-frente-lagoa-2-mil-m-praia-sudoeste-sao-pedro-da-aldeia",
+  "title": "Terreno frente lagoa 2 mil m² praia sudoeste",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "24225814",
+  "slug": "casa-2-quartos-suite-garagem-campo-redondo-sao-pedro",
+  "title": "Casa 2 quartos suíte garagem campo redondo são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "24380293",
+  "slug": "casa-1-quarto-em-condominio-100-meros-da-laguna",
+  "title": "Casa 1 quarto em condomínio 100 meros da laguna",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 1
+ },
+ {
+  "ref": "24617266",
+  "slug": "terreno-180-m-plano-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Terreno 180 m² plano nova são pedro",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "23843441",
+  "slug": "apartamento-portinho-cabo-frio-2-quartos-1-suite",
+  "title": "Apartamento portinho cabo frio 2 quartos 1 suíte",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "24377207",
+  "slug": "galpao-lojas-beira-de-estrada-campo-redondo-sao-pedro",
+  "title": "Galpao lojas beira de estrada campo redondo são pedro",
+  "type": "comercial",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25511378",
+  "slug": "casa-03-quartos-suite-ampla-area-exterior-jardim-esperanca-cabo-frio",
+  "title": "Casa 03 quartos suíte ampla area exterior jardim esperanca",
+  "type": "casa",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "23720126",
+  "slug": "apartamento-3-quartos-suite-frente-mar-edificio-verdes-mares-praia-forte-cabo-frio",
+  "title": "Apartamento 3 quartos suíte frente mar edificio verdes mares praia forte",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25579601",
+  "slug": "casa-duplex-na-nova-sao-pedro",
+  "title": "Casa duplex na nova são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24796883",
+  "slug": "casa-3-quartos-area-gourmet-piscina-iguaba-grande",
+  "title": "Casa 3 quartos area gourmet piscina",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25578193",
+  "slug": "loja-e-casa-com-dois-quartos-no-campo-redondo",
+  "title": "Loja e casa com dois quartos no campo redondo",
+  "type": "comercial",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24139547",
+  "slug": "terreno-plano-limpo-360-m-nova-sao-pedro-sao-pedro",
+  "title": "Terreno plano limpo 360 m² nova são pedro são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24758814",
+  "slug": "lojao-de-280-mts-de-frente-a-rodovia-amaral-peixoto",
+  "title": "Lojao de 280 mts de frente a rodovia amaral peixoto",
+  "type": "outro",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24721703",
+  "slug": "galpao-70m-centro-de-sao-pedro-da-aldeia",
+  "title": "Galpao 70m centro de",
+  "type": "comercial",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25389585",
+  "slug": "casa-contemporanea-com-3-suites-area-gourmet-e-lazer-completo-no-condominio-viverde-1",
+  "title": "Casa contemporanea com 3 suites area gourmet e lazer completo no condomínio viverde 1",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24609037",
+  "slug": "casa-linear-vista-lagoa-4-quartos",
+  "title": "Casa linear vista lagoa 4 quartos",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 4
+ },
+ {
+  "ref": "23865355",
+  "slug": "sofisticada-casa-portinho-5-quartos-incluindo-suite-master-garagem-3-carros-cabo-frio",
+  "title": "Sofisticada casa portinho 5 quartos incluindo suíte master garagem 3 carros",
+  "type": "outro",
+  "city": "Cabo Frio",
+  "bedrooms": 5
+ },
+ {
+  "ref": "25651072",
+  "slug": "excelente-lote-no-residencial-lago-dos-cisnes-com-500m",
+  "title": "Excelente lote no residencial lago dos cisnes com 500m",
+  "type": "outro",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25651221",
+  "slug": "apartamento-2-quartos-em-condominio-completo-com-lazer-e-seguranca-24h",
+  "title": "Apartamento 2 quartos em condomínio completo com lazer e seguranca 24h",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "24522912",
+  "slug": "casa-4-quartos-condominio-ponta-grossa-frente-lagoa-sao-pedro",
+  "title": "Casa 4 quartos condomínio ponta grossa frente lagoa são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 4
+ },
+ {
+  "ref": "23700677",
+  "slug": "casa-3-quartos-condominio-lazer-completo-iguaba-grande",
+  "title": "Casa 3 quartos condomínio lazer completo",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24502022",
+  "slug": "5-kitnets-300-metros-rodovia-amaral-peixoto-araruama",
+  "title": "5 kitnets 300 metros rodovia amaral peixoto",
+  "type": "outro",
+  "city": "Araruama",
+  "bedrooms": null
+ },
+ {
+  "ref": "24671837",
+  "slug": "apartamento-2-quartos-suites-1-locacao-fluminense-sao-pedro-da-aldeia",
+  "title": "Apartamento 2 quartos suites 1 locação fluminense",
+  "type": "apartamento",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23562975",
+  "slug": "ponto-comercial-com-galpao-e-kitnet-de-frente-a-rodovia-iguaba-grande",
+  "title": "Ponto comercial com galpao e kitnet de frente a rodovia",
+  "type": "comercial",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "22684409",
+  "slug": "casa-4-quartos-suite-piscina-churrasqueira-condominio-iguaba-grande",
+  "title": "Casa 4 quartos suíte piscina churrasqueira condomínio",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 4
+ },
+ {
+  "ref": "23809593",
+  "slug": "casa-2-quartos-suite-novissima-iguaba-grande",
+  "title": "Casa 2 quartos suíte novissima",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25701257",
+  "slug": "casa-3-quartos-suite-terraco-iguaba-grande",
+  "title": "Casa 3 quartos suíte terraco",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25742535",
+  "slug": "apartamento-2-quartos-uma-suite-centro-de-sao-pedro",
+  "title": "Apartamento 2 quartos uma suíte centro de são pedro",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "24970634",
+  "slug": "apartamento-2-quartos-suite-closet-condominio-porto-da-aldeia-sao-pedro",
+  "title": "Apartamento 2 quartos suíte closet condomínio porto da aldeia são pedro",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "22743756",
+  "slug": "casa-2-quartos-a-150-metros-da-laguna",
+  "title": "Casa 2 quartos a 150 metros da laguna",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "23792667",
+  "slug": "cobertura-duplex-4-quartos-2-suites-braga-cabo-frio",
+  "title": "Cobertura duplex 4 quartos 2 suites braga",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 4
+ },
+ {
+  "ref": "25683403",
+  "slug": "casa-2-quartos-suite-condominio-cruzeiro-campo-redondo-sao-pedro",
+  "title": "Casa 2 quartos suíte condomínio cruzeiro campo redondo são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "25798880",
+  "slug": "casa-3-quartos-suite-master-hidromassagem-espaco-gourmet-churrasqueira-lazer-piscina-coqueiral-araru",
+  "title": "Casa 3 quartos suíte master hidromassagem espaço gourmet churrasqueira lazer piscina coqueiral araru",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "23627987",
+  "slug": "casa-3-quartos-sendo-1-suite-900-metros-quadrados-de-terreno-400-metros-da-lagoa-de-iguaba",
+  "title": "Casa 3 quartos sendo 1 suíte 900 metros quadrados de terreno 400 metros da lagoa de iguaba",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "25834392",
+  "slug": "terreno-no-condominio-cruzeiro-em-sao-pedro-da-aldeia",
+  "title": "Terreno no condomínio cruzeiro em",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25852355",
+  "slug": "casa-5-quartos-4-suites-condominio-sao-pedro-da-aldeia-centro",
+  "title": "Casa 5 quartos 4 suites condomínio são pedro da aldeia centro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 5
+ },
+ {
+  "ref": "25834367",
+  "slug": "casa-3-quartos-anexo-100-metros-da-rodovia-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos anexo 100 metros da rodovia",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25853719",
+  "slug": "casa-linear-em-condominio-sao-pedro-da-aldeia-regiao-dos-lagos",
+  "title": "Casa linear em condomínio são pedro da aldeia regiao dos lagos",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25537405",
+  "slug": "apartamento-1-quarto-com-lazer-completo-no-saint-pierre-du-village",
+  "title": "Apartamento 1 quarto com lazer completo no saint pierre du village",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 1
+ },
+ {
+  "ref": "25860579",
+  "slug": "apartamento-em-condominio-no-coracao-de-sao-pedro-da-aldeia-dois-quartos-uma-suite-infra-estrutura-c",
+  "title": "Apartamento em condomínio no coracao de são pedro da aldeia dois quartos uma suíte infra estrutura c",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25701340",
+  "slug": "lojao-na-beira-da-rodovia-no-centro-comercial-de-sao-pedro-da-aldeia",
+  "title": "Lojao na beira da rodovia no centro comercial de",
+  "type": "outro",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25878233",
+  "slug": "casa-3-quartos-1-suite-condominio-rua-do-fogo-sao-pedro-da-aldeia-finalizando-obra",
+  "title": "Casa 3 quartos 1 suíte condomínio rua do fogo são pedro da aldeia finalizando obra",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "25834398",
+  "slug": "casa-4-quartos-1-suite-balneario-sao-pedro-da-aldeia",
+  "title": "Casa 4 quartos 1 suíte balneário",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "25821416",
+  "slug": "casa-alto-padrao-no-condominio-blue-garden-tres-suites-com-closet-e-suite-master",
+  "title": "Casa alto padrao no condomínio blue garden tres suites com closet e suíte master",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25890454",
+  "slug": "apartamento-2-quartos-600-metros-praia-iguaba-grande",
+  "title": "Apartamento 2 quartos 600 metros praia",
+  "type": "apartamento",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25313613",
+  "slug": "casa-moderna-2-quartos-suite-amplo-quintal-iguaba-grande",
+  "title": "Casa moderna 2 quartos suíte amplo quintal",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25899154",
+  "slug": "loja-bairro-mossoro-sao-pedro-da-aldeia",
+  "title": "Loja bairro mossoro",
+  "type": "comercial",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "23792722",
+  "slug": "apartamento-2-quartos-suite-vaga-garagem-centro-sao-pedro",
+  "title": "Apartamento 2 quartos suíte vaga garagem centro são pedro",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "23944660",
+  "slug": "casa-2-quartos-suite-jardim-area-gourmet-garagem-churrasqueira-balneario-sao-pedro-da-aldeia",
+  "title": "Casa 2 quartos suíte jardim area gourmet garagem churrasqueira balneário",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24226674",
+  "slug": "casa-3-quartos-piscina-sauna-suite-hidro-poucos-metros-da-lagoa-balneario-sao-pedro",
+  "title": "Casa 3 quartos piscina sauna suíte hidro poucos metros da lagoa balneário são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "24280877",
+  "slug": "casa-linear-condominio-blue-garden-3-quartos-1-suite-sao-pedro-da-aldeia",
+  "title": "Casa linear condomínio blue garden 3 quartos 1 suíte",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24744992",
+  "slug": "casa-3-quartos-sendo-3-suites-jacuzzi-piscina-viverde-1-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos sendo 3 suites jacuzzi piscina viverde 1 nova são pedro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24789889",
+  "slug": "casa-linear-2-quartos-condominio-olga-diuana-campo-redondo-sao-pedro-da-aldeia",
+  "title": "Casa linear 2 quartos condomínio olga diuana campo redondo",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24829138",
+  "slug": "casa-esquina-4-quartos-centro-sao-pedro",
+  "title": "Casa esquina 4 quartos centro são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 4
+ },
+ {
+  "ref": "24999794",
+  "slug": "casa-duplex-4-quartos-2-suites-condominio-viverde-i-nova-sao-pedro",
+  "title": "Casa duplex 4 quartos 2 suites condomínio viverde i nova são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 4
+ },
+ {
+  "ref": "25515468",
+  "slug": "terreno-grande-no-jardim-morada-da-aldeia-sao-pedro-da-aldeia",
+  "title": "Terreno grande no jardim morada da aldeia",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25604174",
+  "slug": "conjunto-com-4-casa-proximo-ao-centro-de-sao-pedro-da-aldeia",
+  "title": "Conjunto com 4 casa proximo ao centro de",
+  "type": "outro",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25700493",
+  "slug": "apartamento-espacoso-100m-2-quartos-2-andar-balneario-sao-pedro-da-aldeia",
+  "title": "Apartamento espacoso 100m 2 quartos 2 andar balneário",
+  "type": "apartamento",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25748149",
+  "slug": "terreno-416m-no-porto-da-aldeia-sao-pedro-da-aldeia",
+  "title": "Terreno 416m no porto da aldeia",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25919253",
+  "slug": "casa-2-quartos-1-suite-piscina-balneario-das-conchas-sao-pedro-da-aldeia",
+  "title": "Casa 2 quartos 1 suíte piscina balneário das conchas",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25262513",
+  "slug": "apartamento-3-quartos-bairro-estacao",
+  "title": "Apartamento 3 quartos bairro estacao",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "25714055",
+  "slug": "casa-3-quartos-suite-area-gourmet-iguaba-grande",
+  "title": "Casa 3 quartos suíte area gourmet",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24971431",
+  "slug": "casa-4-quartos-suite-piscina-churrasqueira",
+  "title": "Casa 4 quartos suíte piscina churrasqueira",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 4
+ },
+ {
+  "ref": "25339410",
+  "slug": "duplex-a-3-minutos-da-praia-dos-ubas",
+  "title": "Duplex a 3 minutos da praia dos ubas",
+  "type": "outro",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25806342",
+  "slug": "casa-duplex-5-quartos-espaco-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa duplex 5 quartos espaço piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 5
+ },
+ {
+  "ref": "23768529",
+  "slug": "casa-linear-espaco-gourmet-espaco-piscina-recanto-do-sol-sao-pedro",
+  "title": "Casa linear espaço gourmet espaço piscina recanto do sol são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "19762060",
+  "slug": "casa-2-quartos-piscina-churrasqueira-varandao-amplo-quintal",
+  "title": "Casa 2 quartos piscina churrasqueira varandao amplo quintal",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "25965063",
+  "slug": "loja-aluguel-frente-rodovia-frente-hospital-sao-pedro-da-aldeia",
+  "title": "Loja aluguel frente rodovia frente hospital",
+  "type": "comercial",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25973714",
+  "slug": "terreno-920m-na-nova-sao-pedro",
+  "title": "Terreno 920m na nova são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24616913",
+  "slug": "casa-3-quartos-2-suites-closet-garagem-piscina-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos 2 suites closet garagem piscina nova são pedro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25558437",
+  "slug": "casa-2-quartos-suite-espaco-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos suíte espaço piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24753121",
+  "slug": "lote-terreno-rodovia-amaral-peixoto-iguaba-grande",
+  "title": "Lote terreno rodovia amaral peixoto",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "25648803",
+  "slug": "casa-4-quartos-sendo-3-suites-em-praia-linda-sao-pedro-da-aldeia",
+  "title": "Casa 4 quartos sendo 3 suites em praia linda",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "25423327",
+  "slug": "oportunidade-exclusiva-a-100m-da-praia-do-foguete-cabo-frio",
+  "title": "Oportunidade exclusiva a 100m da praia do foguete",
+  "type": "outro",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "25984636",
+  "slug": "galpao-360m-em-frente-a-rodovia-amaral-peixoto",
+  "title": "Galpao 360m em frente a rodovia amaral peixoto",
+  "type": "comercial",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25987316",
+  "slug": "casa-5-quartos-50-metros-lagoa-araruama",
+  "title": "Casa 5 quartos 50 metros lagoa",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 5
+ },
+ {
+  "ref": "26009062",
+  "slug": "galpao-360m-em-frente-da-rodovia-amaral-peixoto",
+  "title": "Galpao 360m em frente da rodovia amaral peixoto",
+  "type": "comercial",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25986354",
+  "slug": "duplex-alto-padrao-na-nova-sao-pedro-quarto-quartos-tres-suites-suite-master-hidro-e-piscina",
+  "title": "Duplex alto padrao na nova são pedro quarto quartos tres suites suíte master hidro e piscina",
+  "type": "outro",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26009018",
+  "slug": "salas-comerciais-para-locacao",
+  "title": "Salas comerciais para locação",
+  "type": "outro",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24782346",
+  "slug": "terreno-condominio-orla-azul-praia-linda-sao-pedro-da-aldeia",
+  "title": "Terreno condomínio orla azul praia linda",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "24411043",
+  "slug": "terreno-plano-murado-centro-sao-pedro-da-aldeia",
+  "title": "Terreno plano murado centro",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "24615639",
+  "slug": "terreno-frente-lagoa-ponta-da-areia-plano-limpo-sao-pedro",
+  "title": "Terreno frente lagoa ponta da areia plano limpo são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "23702742",
+  "slug": "cobertura-duplex-2-quartos-vila-nova-cabo-frio",
+  "title": "Cobertura duplex 2 quartos vila nova",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24245370",
+  "slug": "terreno-area-beira-lagoa-vista-ponta-da-areia-sao-pedro",
+  "title": "Terreno area beira lagoa vista ponta da areia são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24457598",
+  "slug": "apartamento-2-andar-vila-nova-cabo-frio",
+  "title": "Apartamento 2 andar vila nova",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "23675400",
+  "slug": "casa-3-quartos-suite-area-gourmet-piscina-iguaba-grande",
+  "title": "Casa 3 quartos suíte area gourmet piscina",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24461955",
+  "slug": "apartamento-3-quartos-frente-praia-do-forte-cabo-frio",
+  "title": "Apartamento 3 quartos frente praia do forte",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25033063",
+  "slug": "terreno-plano-condominio-viverde-1",
+  "title": "Terreno plano condomínio viverde 1",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26142704",
+  "slug": "casa-2-quartos-suite-arquitetura-moderna-rua-asfaltada-iguaba-grande",
+  "title": "Casa 2 quartos suíte arquitetura moderna rua asfaltada",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25007904",
+  "slug": "casa-linear-2-quartos-suite-centro-100-metros-lagoa-araruama",
+  "title": "Casa linear 2 quartos suíte centro 100 metros lagoa",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26147029",
+  "slug": "sitio-6000m-piscina-lago-churrasqueira-capela-iguaba-grande",
+  "title": "Sitio 6000m piscina lago churrasqueira capela",
+  "type": "sitio",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "25528531",
+  "slug": "casa-2-quartos-baleia-vista-praia-do-sudoeste-sao-pedro",
+  "title": "Casa 2 quartos baleia vista praia do sudoeste são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "25003440",
+  "slug": "casa-2-quartos-suite-espaco-para-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos suíte espaço para piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25579445",
+  "slug": "casa-2-quartos-linear-no-jardim-morada-da-aldeia",
+  "title": "Casa 2 quartos linear no jardim morada da aldeia",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "26205901",
+  "slug": "triplex-condominio-seguranca-24-h-3-quartos-1-suite-frente-praia-grande-arraial-do-cabo",
+  "title": "Triplex condomínio seguranca 24 h 3 quartos 1 suíte frente praia grande",
+  "type": "outro",
+  "city": "Arraial do Cabo",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25979701",
+  "slug": "terreno-no-riviera-club-resort-riviera-classic-resort-sao-pedro-da-aldeia-rj",
+  "title": "Terreno no riviera club resort riviera classic resort são pedro da aldeia rj",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "23627463",
+  "slug": "casa-2-quartos-suite-espaco-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos suíte espaço piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26212344",
+  "slug": "casa-1-quarto-garagem-100-metros-lagoa-iguaba-grande",
+  "title": "Casa 1 quarto garagem 100 metros lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 1
+ },
+ {
+  "ref": "26212345",
+  "slug": "casa-1-quarto-churrasqueira-garagem-100-metros-lagoa-iguaba-grande",
+  "title": "Casa 1 quarto churrasqueira garagem 100 metros lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 1
+ },
+ {
+  "ref": "26216201",
+  "slug": "cobertura-duplex-espacosa-no-centro-de-sao-pedro-da-aldeia-residencial-sagarane",
+  "title": "Cobertura duplex espacosa no centro de são pedro da aldeia residencial sagarane",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "23757425",
+  "slug": "apartamento-2-quartos-suite-centro-de-sao-pedro-da-aldeia",
+  "title": "Apartamento 2 quartos suíte centro de",
+  "type": "apartamento",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24980535",
+  "slug": "apartamento-2-quartos-apartamento-em-rua-pavimentada-pertinho-de-escolas-creche-farto-comercio-e-tra",
+  "title": "Apartamento 2 quartos apartamento em rua pavimentada pertinho de escolas creche farto comercio e tra",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "24936186",
+  "slug": "casa-2-quartos-suite-primeira-locacao-iguaba-grande",
+  "title": "Casa 2 quartos suíte primeira locação",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24936188",
+  "slug": "casa-2-quartos-suite-primeira-locacao-iguaba-grande",
+  "title": "Casa 2 quartos suíte primeira locação",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "21466231",
+  "slug": "casa-2-quartos-espaco-amplo-quintal-iguaba-grande",
+  "title": "Casa 2 quartos espaço amplo quintal",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26224876",
+  "slug": "apartamento-1-quarto-rua-asfaltada-iguaba-grande",
+  "title": "Apartamento 1 quarto rua asfaltada",
+  "type": "apartamento",
+  "city": "Iguaba Grande",
+  "bedrooms": 1
+ },
+ {
+  "ref": "25389561",
+  "slug": "loja-galpao-centro-sao-pedro-da-aldeia",
+  "title": "Loja galpao centro",
+  "type": "comercial",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26284598",
+  "slug": "galpao-para-locacao-jardim-morada-da-aldeia-sao-pedro-da-aldeiarj",
+  "title": "Galpao para locação jardim morada da aldeia são pedro da aldeiarj",
+  "type": "comercial",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25597664",
+  "slug": "terreno-amplo-de-742m-em-balneario-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Terreno amplo de 742m em balneário são pedro",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26163618",
+  "slug": "terreno-localizado-no-condominio-cruzeiro",
+  "title": "Terreno localizado no condomínio cruzeiro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26301967",
+  "slug": "terreno-360m-quadrados-300-metros-da-lagoa-araruama",
+  "title": "Terreno 360m quadrados 300 metros da lagoa",
+  "type": "terreno",
+  "city": "Araruama",
+  "bedrooms": null
+ },
+ {
+  "ref": "23486540",
+  "slug": "casa-alto-padrao-5-quartos-sendo-1-suite-master-condominio-blue-garden",
+  "title": "Casa alto padrao 5 quartos sendo 1 suíte master condomínio blue garden",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 5
+ },
+ {
+  "ref": "26036390",
+  "slug": "apartamento-condominio-portal-vila-dos-ventos-2-quartos",
+  "title": "Apartamento condomínio portal vila dos ventos 2 quartos",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "23996857",
+  "slug": "casa-condominio-solar-dos-cantarinos-3-quartos-suites-piscina-churrasqueira-espaco-gourmet-sao-pedro",
+  "title": "Casa condomínio solar dos cantarinos 3 quartos suites piscina churrasqueira espaço gourmet são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "26224880",
+  "slug": "lote-terreno-campo-redondo-sao-pedro",
+  "title": "Lote terreno campo redondo são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "21647664",
+  "slug": "casa-2-quartos-suite-espaco-para-piscina-e-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos suíte espaço para piscina e churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26245791",
+  "slug": "casa-3-quartos-2-suites-condominio-seguranca-24h-balneario-sao-pedro",
+  "title": "Casa 3 quartos 2 suites condomínio seguranca 24h balneário são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "24535484",
+  "slug": "casa-duplex-com-4-quartos-no-condominio-viverde-i-2-suites-e-lazer-completo-sao-pedro-da-aldeia",
+  "title": "Casa duplex com 4 quartos no condomínio viverde i 2 suites e lazer completo",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26331331",
+  "slug": "chacara-com-4800-m-casa-kitnet-sao-pedro-da-aldeia-bairro-retiro",
+  "title": "Chacara com 4800 m² casa kitnet são pedro da aldeia bairro retiro",
+  "type": "sitio",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24779779",
+  "slug": "casa-duplex-independente-venda-locacao-terraco-2-quartos-estacao-sao-pedro",
+  "title": "Casa duplex independente venda locação terraco 2 quartos estacao são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "25834385",
+  "slug": "casa-condominio-blue-garden-tes-suites-suite-master-hidro-area-gourmet-completa",
+  "title": "Casa condomínio blue garden tes suites suíte master hidro area gourmet completa",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26388361",
+  "slug": "terreno-no-riviera-club-resort-praia-linda-sao-pedro-da-aldeia",
+  "title": "Terreno no riviera club resort praia linda",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26151573",
+  "slug": "apartamento-em-frente-a-praca-da-cidadania-tres-quartos-uma-suite-dependencia-de-empregada-infra-est",
+  "title": "Apartamento em frente a praca da cidadania tres quartos uma suíte dependencia de empregada infra est",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26388476",
+  "slug": "casa-3-quartos-suite-hidromassagem-condominio-laguna-sao-pedro",
+  "title": "Casa 3 quartos suíte hidromassagem condomínio laguna são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "19527679",
+  "slug": "casa-2-quartos-suite-garagem-moderna-arquitetura",
+  "title": "Casa 2 quartos suíte garagem moderna arquitetura",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "24661585",
+  "slug": "casa-linear-4-quartos-frente-praia-da-baleia-sao-pedro-da-aldeia",
+  "title": "Casa linear 4 quartos frente praia da baleia",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26397837",
+  "slug": "terreno-sitio-2-casas-35000-m-retiro-saquarema",
+  "title": "Terreno sitio 2 casas 35000 m² retiro",
+  "type": "terreno",
+  "city": "Saquarema",
+  "bedrooms": null
+ },
+ {
+  "ref": "25017990",
+  "slug": "terreno-vista-lagoa-360-m-poco-findo-sao-pedro",
+  "title": "Terreno vista lagoa 360 m² poco findo são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24540131",
+  "slug": "area-vista-lagoa-praia-sudoeste-sao-pedro",
+  "title": "Area vista lagoa praia sudoeste são pedro",
+  "type": "outro",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25796350",
+  "slug": "casa-3-suites-praia-linda-sao-pedro-da-aldeia",
+  "title": "Casa 3 suites praia linda",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "22851941",
+  "slug": "casa-2-quartos-suite-iguaba-grande",
+  "title": "Casa 2 quartos suíte",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25402410",
+  "slug": "kitnet-no-balneario-das-conchas-sao-pedro-da-aldeia",
+  "title": "Kitnet no balneário das conchas",
+  "type": "apartamento",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26421848",
+  "slug": "casa-4-quartos-2-suites-arraial-do-cabo",
+  "title": "Casa 4 quartos 2 suites",
+  "type": "casa",
+  "city": "Arraial do Cabo",
+  "bedrooms": 4
+ },
+ {
+  "ref": "23975087",
+  "slug": "apartamento-cobertura-4-quartos-suites-closet-centro-sao-pedro",
+  "title": "Apartamento cobertura 4 quartos suites closet centro são pedro",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 4
+ },
+ {
+  "ref": "26426825",
+  "slug": "galpao-escritorios-salas-banheiros-cozinha-balneario-das-conchas-sao-pedro-da-aldeia",
+  "title": "Galpao escritorios salas banheiros cozinha balneário das conchas",
+  "type": "comercial",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26426645",
+  "slug": "galpao-frente-estrada-locacao-escritorios-banheiros-balneario-das-conchas-sao-pedro-da-aldeia",
+  "title": "Galpao frente estrada locação escritorios banheiros balneário das conchas",
+  "type": "comercial",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25683595",
+  "slug": "casa-linear-2-quartos-com-loja-em-praia-linda-ao-lado-da-rodovia",
+  "title": "Casa linear 2 quartos com loja em praia linda ao lado da rodovia",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "25546116",
+  "slug": "casa-2-quartos-suite-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos suíte churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26455427",
+  "slug": "terreno-300-m-frente-praca-proximo-lagoa-praia-linda-sao-pedro-da-aldeia",
+  "title": "Terreno 300 m² frente praca proximo lagoa praia linda",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26460132",
+  "slug": "terreno-384-m-proximo-lagoa-balneario-sao-pedro-da-aldeia",
+  "title": "Terreno 384 m² proximo lagoa balneário",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26466331",
+  "slug": "terreno-aclive-vista-lagoa-365-m-boqueirao-sao-pedro-da-aldeia",
+  "title": "Terreno aclive vista lagoa 365 m² boqueirao",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26439132",
+  "slug": "casa-3-quartos-garagem-linear-caminho-de-buzios-cabo-frio",
+  "title": "Casa 3 quartos garagem linear caminho de búzios",
+  "type": "casa",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26460374",
+  "slug": "terreno-430-m-proximo-lagoa-ponta-da-areia-sao-pedro-da-aldeia",
+  "title": "Terreno 430 m² proximo lagoa ponta da areia",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26460341",
+  "slug": "terreno-360-m-boa-localizacao-balneario-sao-pedro-da-aldeia",
+  "title": "Terreno 360 m² boa localizacao balneário",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26466899",
+  "slug": "terreno-382-m-legalizado-iguaba-grande",
+  "title": "Terreno 382 m² legalizado",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "26467010",
+  "slug": "terreno-condominio-residencial-boa-vista-green-bairro-boa-vista-sao-pedro-da-aldeia",
+  "title": "Terreno condomínio residencial boa vista green bairro boa vista",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26467008",
+  "slug": "terreno-no-condominio-residencial-boa-vista-green-bairro-boa-vista-sao-pedro-da-aldeia",
+  "title": "Terreno no condomínio residencial boa vista green bairro boa vista",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25033061",
+  "slug": "terreno-420-metros-cabo-frio",
+  "title": "Terreno 420 metros",
+  "type": "terreno",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "26480318",
+  "slug": "casa-3-quartos-1-locacao-condominio-viverde-1-nova-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos 1 locação condomínio viverde 1 nova",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24805439",
+  "slug": "casa-linear-1-quarto-suite-piscina-churrasqueira-praia-linda-sao-pedro-da-aldeia",
+  "title": "Casa linear 1 quarto suíte piscina churrasqueira praia linda",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 1
+ },
+ {
+  "ref": "24590443",
+  "slug": "casa-duplex-2-quartos-condominio-balneario-sudoeste-sao-pedro-da-aldeia",
+  "title": "Casa duplex 2 quartos condomínio balneário sudoeste",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26237132",
+  "slug": "casa-linear-3-quartos-suite-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa linear 3 quartos suíte piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25791071",
+  "slug": "casa-linear-5-quartos-suite-closet-piscina-churrasqueira-323-metros-da-lagoa-iguaba-grande",
+  "title": "Casa linear 5 quartos suíte closet piscina churrasqueira 323 metros da lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 5
+ },
+ {
+  "ref": "25727302",
+  "slug": "casa-3-quartos-suite-condominio-sonho-de-vida-araruama",
+  "title": "Casa 3 quartos suíte condomínio sonho de vida",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26381251",
+  "slug": "casa-3-quartos-bairro-campo-redondo-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos bairro campo redondo",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26494588",
+  "slug": "apartamento-1-quarto-vista-baia-de-guanabara",
+  "title": "Apartamento 1 quarto vista baia de guanabara",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 1
+ },
+ {
+  "ref": "24146317",
+  "slug": "casa-2-quartos-bairro-passagem-cabo-frio",
+  "title": "Casa 2 quartos bairro passagem",
+  "type": "casa",
+  "city": "Cabo Frio",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26502279",
+  "slug": "casa-4-quartos-praia-linda-lagoa-sao-pedro-da-aldeia",
+  "title": "Casa 4 quartos praia linda lagoa",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "21481535",
+  "slug": "casa-3-quartos-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 3 quartos piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "20703647",
+  "slug": "casa-3-quartos-em-iguaba-grande-3-min-centro",
+  "title": "Casa 3 quartos em iguaba grande 3 min centro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "25739059",
+  "slug": "predio-comercial-de-esquina-a-venda-no-centro-de-iguaba-grande-forte-presenca-comercial-e-alto-fluxo",
+  "title": "Predio comercial de esquina a venda no centro de iguaba grande forte presenca comercial e alto fluxo",
+  "type": "comercial",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24268260",
+  "slug": "apartamento-1-quarto-lagoa-porto-da-aldeia-sao-pedro",
+  "title": "Apartamento 1 quarto lagoa porto da aldeia são pedro",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 1
+ },
+ {
+  "ref": "23208413",
+  "slug": "terreno-condominio-vila-de-ancora-sao-pedro-proximo-orla-sao-pedro",
+  "title": "Terreno condomínio vila de ancora são pedro proximo orla são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24550443",
+  "slug": "terreno-plano-limpo-condominio-dolce-vita-da-aldeia-boqueirao-sao-pedro",
+  "title": "Terreno plano limpo condomínio dolce vita da aldeia boqueirao são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26517687",
+  "slug": "casa-1-locacao-2-quartos-suite-100-metros-lagoa-araruama",
+  "title": "Casa 1 locação 2 quartos suíte 100 metros lagoa",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23739193",
+  "slug": "lote-terreno-570m2-praia-linda-sao-pedro",
+  "title": "Lote terreno 570m2 praia linda são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26216084",
+  "slug": "casa-a-venda-a-poucos-metros-da-praia-do-pero-em-cabo-frio",
+  "title": "Casa a venda a poucos metros da praia do pero em",
+  "type": "casa",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "26411813",
+  "slug": "loja-comercial-galpao-para-locacao-em-sao-pedro-da-aldeia-130-m",
+  "title": "Loja comercial galpao para locação em são pedro da aldeia 130 m²",
+  "type": "comercial",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "19738140",
+  "slug": "apartamento-2-quartos-proximo-mercado-hospital",
+  "title": "Apartamento 2 quartos proximo mercado hospital",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "22740696",
+  "slug": "oportunidade-4-casas-de-2-quartos-investimento-aluguel",
+  "title": "Oportunidade 4 casas de 2 quartos investimento aluguel",
+  "type": "outro",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "22164882",
+  "slug": "casa-3-quartos-lazer-piscina-anexo",
+  "title": "Casa 3 quartos lazer piscina anexo",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "25212706",
+  "slug": "casa-duplex-condominio-6-quartos-suites-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa duplex condomínio 6 quartos suites piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 6
+ },
+ {
+  "ref": "26542337",
+  "slug": "area-1129180-m-rz3-campo-redondo-sao-pedro-da-aldeia",
+  "title": "Area 1129180 m² rz3 campo redondo",
+  "type": "outro",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26543011",
+  "slug": "terreno-frente-lagoa-252-m-viverde-2-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Terreno frente lagoa 252 m² viverde 2 nova são pedro",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26553997",
+  "slug": "casa-2-quartos-piscina-iguaba-grande",
+  "title": "Casa 2 quartos piscina",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26554009",
+  "slug": "terreno-proximo-praia-dos-ubas-iguaba-grande",
+  "title": "Terreno proximo praia dos ubas",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "26552921",
+  "slug": "casa-3-quartos-1-suite-piscina-area-gourmet-bairro-recanto-do-sol-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos 1 suíte piscina area gourmet bairro recanto do sol",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26573007",
+  "slug": "casa-3-quartos-piscina-churrasqueira-300-metros-lagoa-araruama",
+  "title": "Casa 3 quartos piscina churrasqueira 300 metros lagoa",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26573079",
+  "slug": "casa-3-quartos-suite-master-amplo-terreno-pontinha-araruama",
+  "title": "Casa 3 quartos suíte master amplo terreno pontinha",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26573090",
+  "slug": "casa-1-locacao-3-quartos-suite-100-metros-da-pista",
+  "title": "Casa 1 locação 3 quartos suíte 100 metros da pista",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "26573091",
+  "slug": "casa-2-quartos-suite-amplo-terreno-pontinha-araruama",
+  "title": "Casa 2 quartos suíte amplo terreno pontinha",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26176727",
+  "slug": "loja-vista-lagoa-sao-pedro-da-aldeia",
+  "title": "Loja vista lagoa",
+  "type": "comercial",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26440582",
+  "slug": "fazenda-52-alqueires-araruama",
+  "title": "Fazenda 52 alqueires",
+  "type": "sitio",
+  "city": "Araruama",
+  "bedrooms": null
+ },
+ {
+  "ref": "25239797",
+  "slug": "casa-2-quartos-suites-quintal-com-espaco-para-piscina-churrasqueira",
+  "title": "Casa 2 quartos suites quintal com espaço para piscina churrasqueira",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "26603698",
+  "slug": "terreno-415-metros-anexo-fundos-300-metros-lagoa-araruama",
+  "title": "Terreno 415 metros anexo fundos 300 metros lagoa",
+  "type": "terreno",
+  "city": "Araruama",
+  "bedrooms": null
+ },
+ {
+  "ref": "25008538",
+  "slug": "terreno-condominio-viverde-2",
+  "title": "Terreno condomínio viverde 2",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26009022",
+  "slug": "apartamento-a-venda-no-condominio-aldeia-das-asas-sao-pedro-da-aldeiarj",
+  "title": "Apartamento a venda no condomínio aldeia das asas são pedro da aldeiarj",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26364800",
+  "slug": "casa-3-quartos-nova-e-exclusiva-no-viverde-2-sao-pedro",
+  "title": "Casa 3 quartos nova e exclusiva no viverde 2 são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "26421055",
+  "slug": "apartamento-75m-com-2-suites-no-grand-maison-em-cabo-frio",
+  "title": "Apartamento 75m com 2 suites no grand maison em",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "26456796",
+  "slug": "casa-4-quartos-recando-das-dunas-cabo-frio",
+  "title": "Casa 4 quartos recando das dunas",
+  "type": "casa",
+  "city": "Cabo Frio",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26245787",
+  "slug": "casa-alto-padrao-3-quartos-suite-master-piscina-hidromassagem-sao-pedro",
+  "title": "Casa alto padrao 3 quartos suíte master piscina hidromassagem são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "22737548",
+  "slug": "4-casas-2-kitnets-iguabinha-araruama",
+  "title": "4 casas 2 kitnets iguabinha",
+  "type": "outro",
+  "city": "Araruama",
+  "bedrooms": null
+ },
+ {
+  "ref": "25357964",
+  "slug": "casa-duplex-2-quartos-condominio-piscina-churrasqueira-proximo-lagoa-iguaba-grande",
+  "title": "Casa duplex 2 quartos condomínio piscina churrasqueira proximo lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26576942",
+  "slug": "terreno-360m-condominio-reviver-2-sao-pedro-da-aldeia",
+  "title": "Terreno 360m condomínio reviver 2",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26614400",
+  "slug": "terreno-condominio-reviver-2-360-m-sao-mateus-sao-pedro-da-aldeia",
+  "title": "Terreno condomínio reviver 2 360 m² são mateus",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26614424",
+  "slug": "terreno-condominio-reviver-2-360-m-sao-mateus-sao-pedro-da-aldeia",
+  "title": "Terreno condomínio reviver 2 360 m² são mateus",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26221687",
+  "slug": "lote-plano-no-condominio-viverde-1-sao-pedro-da-aldeia",
+  "title": "Lote plano no condomínio viverde 1",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25300761",
+  "slug": "casa-2-quartos-iguaba-grande",
+  "title": "Casa 2 quartos",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24976638",
+  "slug": "casa-condominio-viverde-1-3-quartos-sendo-1-suite-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Casa condomínio viverde 1 3 quartos sendo 1 suíte nova são pedro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26624193",
+  "slug": "apartamento-duplex-mais-terraco-2-quartos-100-metros-da-lagoa-palmeiras-cabo-frio",
+  "title": "Apartamento duplex mais terraco 2 quartos 100 metros da lagoa palmeiras",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26623342",
+  "slug": "cobertura-duplex-3-suites-centro-cabo-frio",
+  "title": "Cobertura duplex 3 suites centro",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "26623661",
+  "slug": "cobertura-3-quartos-1-suite-parque-riviera-cabo-frio",
+  "title": "Cobertura 3 quartos 1 suíte parque riviera",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26284581",
+  "slug": "casa-4-suites-condominio-viverde-2-sao-pedro",
+  "title": "Casa 4 suites condomínio viverde 2 são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25803530",
+  "slug": "casa-3-quartos-1-suite-no-condominio-reviver-1-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos 1 suíte no condomínio reviver 1",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "22160702",
+  "slug": "casa-5-quartos-suite-piscina-churrasqueira",
+  "title": "Casa 5 quartos suíte piscina churrasqueira",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 5
+ },
+ {
+  "ref": "25324874",
+  "slug": "casa-2-suites-piscina-churrasqueira-condominio-sao-pedro-da-aldeia",
+  "title": "Casa 2 suites piscina churrasqueira condomínio",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25389357",
+  "slug": "casa-3-quartos-piscina-no-jardim-solares-em-iguaba-grande",
+  "title": "Casa 3 quartos piscina no jardim solares em",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24551241",
+  "slug": "terreno-225-metros-quadrados-em-iguaba-grande",
+  "title": "Terreno 225 metros quadrados em",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "26625761",
+  "slug": "terreno-366m-esquina-200-metros-pista-araruama",
+  "title": "Terreno 366m esquina 200 metros pista",
+  "type": "terreno",
+  "city": "Araruama",
+  "bedrooms": null
+ },
+ {
+  "ref": "26625704",
+  "slug": "apartamento-2-quartos-1-suite-no-san-pietro-nova-sao-pedro",
+  "title": "Apartamento 2 quartos 1 suíte no san pietro nova são pedro",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "26499282",
+  "slug": "casa-2-quartos-suites-piscina-churrasqueira-300-metros-praia-ubas-iguaba-grande",
+  "title": "Casa 2 quartos suites piscina churrasqueira 300 metros praia ubas",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "22674622",
+  "slug": "casa-2-quartos-suite-espaco-para-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos suíte espaço para piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26276957",
+  "slug": "casa-3-quartos-suite-varanda-piscina-amplo-jardim-100-metros-da-lagoa-balneario-das-conchas-sao-pedr",
+  "title": "Casa 3 quartos suíte varanda piscina amplo jardim 100 metros da lagoa balneário das conchas são pedr",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "25984456",
+  "slug": "casa-4-quartos-piscina-bairro-jardim-morada-da-aldeia-sao-pedro-da-aldeia",
+  "title": "Casa 4 quartos piscina bairro jardim morada da aldeia",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "21038313",
+  "slug": "casa-5-quartos-suites-piscina-churrasqueira-perto-da-lagoa-iguaba-grande",
+  "title": "Casa 5 quartos suites piscina churrasqueira perto da lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 5
+ },
+ {
+  "ref": "26517837",
+  "slug": "casa-2-quartos-suite-1-locacao-proximo-lagoa-iguaba-grande",
+  "title": "Casa 2 quartos suíte 1 locação proximo lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24639665",
+  "slug": "casa-duplex-4-quartos-2-suites-piscina-iguaba-grande",
+  "title": "Casa duplex 4 quartos 2 suites piscina",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26494739",
+  "slug": "casa-2-quartos-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "19763591",
+  "slug": "casa-duplex-7-quartos-4-suites-piscina-churrasqueira-jardins-garagem-iguaba-grande",
+  "title": "Casa duplex 7 quartos 4 suites piscina churrasqueira jardins garagem",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 7
+ },
+ {
+  "ref": "19661565",
+  "slug": "casa-4-quartos-condominio-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 4 quartos condomínio piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 4
+ },
+ {
+  "ref": "25213384",
+  "slug": "casa-3-quartos-espaco-para-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 3 quartos espaço para piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "19839487",
+  "slug": "casa-2-quartos-proximo-ao-asfalto-com-espaco-para-piscina-e-churrasqueira",
+  "title": "Casa 2 quartos proximo ao asfalto com espaço para piscina e churrasqueira",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "22136603",
+  "slug": "casa-2-quartos-perto-do-centro-iguaba-grande",
+  "title": "Casa 2 quartos perto do centro",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23501264",
+  "slug": "casa-duplex-3-quartos-suite-closet-churrasqueira-iguaba-grande",
+  "title": "Casa duplex 3 quartos suíte closet churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "19688766",
+  "slug": "casa-3-quartos-2-banheiros-piscina-area-gourmet-iguaba-grande",
+  "title": "Casa 3 quartos 2 banheiros piscina area gourmet",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "20287758",
+  "slug": "casa-4-quartos-suite-churrasqueira-espaco-para-piscina-iguaba-grande",
+  "title": "Casa 4 quartos suíte churrasqueira espaço para piscina",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 4
+ },
+ {
+  "ref": "19461624",
+  "slug": "casa-duplex-4-quartos-junto-lagoa-iguaba-grande",
+  "title": "Casa duplex 4 quartos junto lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 4
+ },
+ {
+  "ref": "24778203",
+  "slug": "terreno-786-metros-quadrados-iguaba-grande",
+  "title": "Terreno 786 metros quadrados",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "26249784",
+  "slug": "casa-com-2-residencias-independentes-area-gourmet-e-360-m-de-terreno-em-sao-pedro-da-aldeia",
+  "title": "Casa com 2 residencias independentes area gourmet e 360 m² de terreno em",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26535726",
+  "slug": "casa-4-quartos-piscina-churrasqueira-condominio-pe-na-areia-iguaba-grande",
+  "title": "Casa 4 quartos piscina churrasqueira condomínio pe na areia",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26634718",
+  "slug": "casa-3-quartos-suites-churrasqueira-piscina-pe-na-area-em-condominio-aldeia-99",
+  "title": "Casa 3 quartos suites churrasqueira piscina pe na area em condomínio aldeia 99",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "26635443",
+  "slug": "casa-linear-2-quartos-suite-em-condominio-com-placa-solar-iguaba-grande",
+  "title": "Casa linear 2 quartos suíte em condomínio com placa solar",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25780122",
+  "slug": "casa-2-quartos-piscina-churrasqueira-condominio-araruama",
+  "title": "Casa 2 quartos piscina churrasqueira condomínio",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25073665",
+  "slug": "casa-condominio-3-quartos-suites-espaco-gourmet-piscina-hidro-viverde-1-sao-pedro",
+  "title": "Casa condomínio 3 quartos suites espaço gourmet piscina hidro viverde 1 são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "26641312",
+  "slug": "casa-alto-padrao-4-quartos-viverde-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Casa alto padrao 4 quartos viverde nova são pedro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26421853",
+  "slug": "casa-2-quartos-suite-amplo-quintal-iguaba-grande",
+  "title": "Casa 2 quartos suíte amplo quintal",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25162440",
+  "slug": "casa-2-quartos-suite-espaco-para-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos suíte espaço para piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24011842",
+  "slug": "casa-2-quartos-suite-espaco-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos suíte espaço piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26327529",
+  "slug": "casa-2-quartos-suite-amplo-terreno-iguaba-grande",
+  "title": "Casa 2 quartos suíte amplo terreno",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26284830",
+  "slug": "casa-2-quartos-suite-primeira-locacao-iguaba-grande",
+  "title": "Casa 2 quartos suíte primeira locação",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24031595",
+  "slug": "casa-alto-padrao-2-quartos-suite-iguaba-grande",
+  "title": "Casa alto padrao 2 quartos suíte",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "21716788",
+  "slug": "casa-alto-padrao-3-quartos-suite-piscina-alto-pontinha-araruama",
+  "title": "Casa alto padrao 3 quartos suíte piscina alto pontinha",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25782649",
+  "slug": "casa-em-condominio-3-quartos-1-suite-piscina-no-viverde-ii-sao-pedro-da-aldeia",
+  "title": "Casa em condomínio 3 quartos 1 suíte piscina no viverde ii",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "21351265",
+  "slug": "casa-3-quartos-vista-para-montanha-iguaba-grande",
+  "title": "Casa 3 quartos vista para montanha",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25976458",
+  "slug": "casa-condominio-blue-garden-3-quartos-2-suites-piscina-sao-pedro-da-aldeia",
+  "title": "Casa condomínio blue garden 3 quartos 2 suites piscina",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26663792",
+  "slug": "casa-linear-3-quartos-suite-piscina-churrasqueira-academia-iguaba-grande",
+  "title": "Casa linear 3 quartos suíte piscina churrasqueira academia",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26284809",
+  "slug": "apartamento-2-quartos-cidade-nova-iguaba-grande",
+  "title": "Apartamento 2 quartos cidade nova",
+  "type": "apartamento",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26518143",
+  "slug": "casa-condominio-3-quartos-suite-piscina-churrasqueira-sao-miguel-iguaba-grande",
+  "title": "Casa condomínio 3 quartos suíte piscina churrasqueira são miguel",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26147204",
+  "slug": "casa-2-quartos-area-gourmet-piscina-churrasqueira-sopoto-iguaba-grande",
+  "title": "Casa 2 quartos area gourmet piscina churrasqueira sopoto",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23307429",
+  "slug": "casa-3-quartos-suite-amplo-quintal-edicula-araruama",
+  "title": "Casa 3 quartos suíte amplo quintal edicula",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26523081",
+  "slug": "casa-com-4-dormitorios-piscina-churrasqueira-iguabinha-araruama",
+  "title": "Casa com 4 dormitorios piscina churrasqueira iguabinha",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": null
+ },
+ {
+  "ref": "26185062",
+  "slug": "casa-4-suites-com-area-gourmet-e-4-vagas-no-caminho-de-buzios",
+  "title": "Casa 4 suites com area gourmet e 4 vagas no caminho de búzios",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26672114",
+  "slug": "quarto-cozinha-banheiro-garagem-canela-city-iguaba-grande",
+  "title": "Quarto cozinha banheiro garagem canela city",
+  "type": "outro",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "25974026",
+  "slug": "casa-duplex-3-quartos-piscina-churrasqueira-praia-seca-araruama",
+  "title": "Casa duplex 3 quartos piscina churrasqueira praia seca",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25806317",
+  "slug": "terreno-350-metros-orla-praia-iguaba-grande",
+  "title": "Terreno 350 metros orla praia",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "24511577",
+  "slug": "casa-3-quartos-suite-espaco-para-piscina-e-churrasqueira-iguaba-grande",
+  "title": "Casa 3 quartos suíte espaço para piscina e churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26650855",
+  "slug": "casa-2-quartos-suite-vista-lagoa-iguaba-grande",
+  "title": "Casa 2 quartos suíte vista lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26673772",
+  "slug": "casa-2-quartos-amplo-terreno-450m-araruama",
+  "title": "Casa 2 quartos amplo terreno 450m",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26673904",
+  "slug": "casa-espetacular-4-quartos-3-suites-piscina-area-gourmet-araruama",
+  "title": "Casa espetacular 4 quartos 3 suites piscina area gourmet",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26674156",
+  "slug": "casa-3-quartos-piscina-area-gourmet-araruama",
+  "title": "Casa 3 quartos piscina area gourmet",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26573059",
+  "slug": "casa-5-quartos-suite-piscina-churrasqueira-vista-lagoa-araruama",
+  "title": "Casa 5 quartos suíte piscina churrasqueira vista lagoa",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 5
+ },
+ {
+  "ref": "20719503",
+  "slug": "casa-duplex-3-suites-alto-padrao-em-iguaba-grande",
+  "title": "Casa duplex 3 suites alto padrao em",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "21379170",
+  "slug": "casa-3-quartos-espaco-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 3 quartos espaço piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "20919221",
+  "slug": "casa-duplex-4-quartos-churrasqueira-3-min-orla-praia-iguaba-grande",
+  "title": "Casa duplex 4 quartos churrasqueira 3 min orla praia",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 4
+ },
+ {
+  "ref": "22976699",
+  "slug": "casa-2-quartos-suite-1-locacao-espaco-para-piscina-churrasqueira",
+  "title": "Casa 2 quartos suíte 1 locação espaço para piscina churrasqueira",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "26680878",
+  "slug": "casa-esquina-2-quartos-piscina-canil-quinta-balneario-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Casa esquina 2 quartos piscina canil quinta balneário são pedro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26685860",
+  "slug": "terreno-516m-murado-sopoto-iguaba-grande",
+  "title": "Terreno 516m murado sopoto",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "23561419",
+  "slug": "casa-2-quartos-suite-amplo-quintal-iguaba-grande",
+  "title": "Casa 2 quartos suíte amplo quintal",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26687570",
+  "slug": "casa-2-quartos-suite-amplo-quintal-proximo-praca-joao-helio-araruama",
+  "title": "Casa 2 quartos suíte amplo quintal proximo praca joao helio",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26687569",
+  "slug": "casa-3-quartos-suite-churrasqueira-amplo-quintal-100-metros-da-rodovia-araruama",
+  "title": "Casa 3 quartos suíte churrasqueira amplo quintal 100 metros da rodovia",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26689883",
+  "slug": "apartamento-2-quartos-suite-garagem-vista-laguna-iguaba-grande",
+  "title": "Apartamento 2 quartos suíte garagem vista laguna",
+  "type": "apartamento",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26553193",
+  "slug": "casa-3-quartos-suite-proximo-lagoa-de-araruama",
+  "title": "Casa 3 quartos suíte proximo lagoa de",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 3
+ },
+ {
+  "ref": "23675392",
+  "slug": "casa-2-quartos-suite-condominio-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos suíte condomínio piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26467006",
+  "slug": "siti0-2-quartos-1016400-metros-de-area-bairro-cruz-sao-pedro-da-aldeia",
+  "title": "Siti0 2 quartos 1016400 metros de area bairro cruz",
+  "type": "outro",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25271881",
+  "slug": "casa-condominio-viverde-1-3-suites-piscina-espaco-gourmet-e-sauna",
+  "title": "Casa condomínio viverde 1 3 suites piscina espaço gourmet e sauna",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25180166",
+  "slug": "casa-terrea-alto-padrao-3-quartos-condominio-reviver-1-sao-pedro-da-aldeia",
+  "title": "Casa terrea alto padrao 3 quartos condomínio reviver 1",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24685045",
+  "slug": "casa-2-quartos-locacao-mini-condominio-poucos-passos-praia-dos-ubas-iguaba-grande",
+  "title": "Casa 2 quartos locação mini condomínio poucos passos praia dos ubas",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24813940",
+  "slug": "casa-condominio-vista-mar-6-suites-ferradurinha-buzios",
+  "title": "Casa condomínio vista mar 6 suites ferradurinha búzios",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26708900",
+  "slug": "apartamento-vista-3-quartos-braga-cabo-frio",
+  "title": "Apartamento vista 3 quartos braga",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26348470",
+  "slug": "casa-condominio-mobiliada-3-quartos-1-suite-praia-rasa-armacao-de-buzios",
+  "title": "Casa condomínio mobiliada 3 quartos 1 suíte praia rasa",
+  "type": "casa",
+  "city": "Armação de Búzios",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26185321",
+  "slug": "casa-em-condominio-a-venda-no-pero-em-cabo-frio",
+  "title": "Casa em condomínio a venda no pero em",
+  "type": "casa",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "26711073",
+  "slug": "apartamento-2-quartos-e-suite-mobiliado-no-portal-dos-ventos-sao-pedro-da-aldeia",
+  "title": "Apartamento 2 quartos e suíte mobiliado no portal dos ventos",
+  "type": "apartamento",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26693139",
+  "slug": "apartamento-2-quartos-condominio-portal-vila-dos-mares-nova-sao-pedro",
+  "title": "Apartamento 2 quartos condomínio portal vila dos mares nova são pedro",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "24735539",
+  "slug": "casa-com-piscina-edicula-e-espaco-gourmet-em-praia-linda-sao-pedro-da-aldeia",
+  "title": "Casa com piscina edicula e espaço gourmet em praia linda",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26551569",
+  "slug": "casa-duplex-com-piscina-no-condominio-cisne-branco-sao-pedro-da-aldeia",
+  "title": "Casa duplex com piscina no condomínio cisne branco",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26113257",
+  "slug": "casa-3-quartos-com-suite-proxima-a-praia-do-sudoeste-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos com suíte proxima a praia do sudoeste",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24277577",
+  "slug": "terreno-plano-esquina-porto-da-aldeia-sao-pedro",
+  "title": "Terreno plano esquina porto da aldeia são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26388459",
+  "slug": "casa-2-quartos-1-suite-copa-churrasqueira-anexo-2-quartos-frente-rodovia-jardim-arco-iris-sao-pedro",
+  "title": "Casa 2 quartos 1 suíte copa churrasqueira anexo 2 quartos frente rodovia jardim arco iris são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "26258254",
+  "slug": "casa-3-quartos-1-suite-closet-piscina-churrasqueira-condominio-chacara-da-aldeia-sao-pedro",
+  "title": "Casa 3 quartos 1 suíte closet piscina churrasqueira condomínio chacara da aldeia são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "24502205",
+  "slug": "casa-condominio-solar-dos-cantarinos-4-quartos-suite-3-vagas-garagem-sao-pedro-da-aldeia",
+  "title": "Casa condomínio solar dos cantarinos 4 quartos suíte 3 vagas garagem",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "25867722",
+  "slug": "casa-3-quartos-1-suite-closet-piscina-area-gourmet-condominio-viverde-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos 1 suíte closet piscina area gourmet condomínio viverde",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26693474",
+  "slug": "casa-2-quartos-1-suite-garagem-condominio-cisne-branco-sao-pedro-da-aldeia",
+  "title": "Casa 2 quartos 1 suíte garagem condomínio cisne branco",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25284273",
+  "slug": "casa-2-quartos-com-suite-e-espaco-gourmet-em-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Casa 2 quartos com suíte e espaço gourmet em nova são pedro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26717512",
+  "slug": "casa-2-quartos-quintal-garagem-2-salas-botafogo-sao-pedro-da-aldeia",
+  "title": "Casa 2 quartos quintal garagem 2 salas botafogo",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26610576",
+  "slug": "casa-2-quartos-condominio-solar-das-mangueiras-araruama",
+  "title": "Casa 2 quartos condomínio solar das mangueiras",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24549784",
+  "slug": "casa-condominio-torre-branca-frente-lagoa-5-quartos-sudoeste-sao-pedro",
+  "title": "Casa condomínio torre branca frente lagoa 5 quartos sudoeste são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 5
+ },
+ {
+  "ref": "26724937",
+  "slug": "apartamento-1-quarto-1-vaga-porto-da-aldeia-sao-pedro-da-aldeia",
+  "title": "Apartamento 1 quarto 1 vaga porto da aldeia",
+  "type": "apartamento",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 1
+ },
+ {
+  "ref": "26718846",
+  "slug": "terreno-129762-m-condominio-caravelas-nina-armacao-dos-buzios",
+  "title": "Terreno 129762 m² condomínio caravelas nina",
+  "type": "terreno",
+  "city": "Armação de Búzios",
+  "bedrooms": null
+ },
+ {
+  "ref": "26243020",
+  "slug": "apartamento-cobertura-4-quartos-suites-hidromassagem-espaco-gourmet-sauna-braga-cabo-frio",
+  "title": "Apartamento cobertura 4 quartos suites hidromassagem espaço gourmet sauna braga",
+  "type": "apartamento",
+  "city": "Cabo Frio",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26724847",
+  "slug": "casa-2-quartos-suite-1-locacao-iguaba-grande",
+  "title": "Casa 2 quartos suíte 1 locação",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25878267",
+  "slug": "casa-em-condominio-2-quartos-anexo-suite-iguaba-grande",
+  "title": "Casa em condomínio 2 quartos anexo suíte",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26733802",
+  "slug": "casa-linear-2-quartos-piscina-churrasqueira-1-vaga-balneario-sao-pedro-da-aldeia",
+  "title": "Casa linear 2 quartos piscina churrasqueira 1 vaga balneário",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26733730",
+  "slug": "casa-duplex-aluguel-2-suites-balneario-sao-pedro-da-aldeia",
+  "title": "Casa duplex aluguel 2 suites balneário",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "24854506",
+  "slug": "terreno-bem-pertinho-da-orla-da-praia-sao-pedro-da-aldeia",
+  "title": "Terreno bem pertinho da orla da praia",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26399393",
+  "slug": "apartamento-4-quartos-suite-elevador-vaga-garagem-tijuca",
+  "title": "Apartamento 4 quartos suíte elevador vaga garagem tijuca",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 4
+ },
+ {
+  "ref": "24908602",
+  "slug": "casa-2-quartos-suite-8-minutos-praia-iguaba-grande",
+  "title": "Casa 2 quartos suíte 8 minutos praia",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25082379",
+  "slug": "casa-contemporanea-no-blue-garden-pe-direito-alto-piscina-em-alvenaria-e-espaco-gourmet-completo",
+  "title": "Casa contemporanea no blue garden pe direito alto piscina em alvenaria e espaço gourmet completo",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26741614",
+  "slug": "casa-alto-padrao-condominio-frente-praia-orla-bardot-armacao-doa-buzios",
+  "title": "Casa alto padrao condomínio frente praia orla bardot armação doa búzios",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25480575",
+  "slug": "casa-com-2-quartos-1-suite-com-varanda-privativa-potencial-residencial-e-comercial-na-nova-sao-pedro",
+  "title": "Casa com 2 quartos 1 suíte com varanda privativa potencial residencial e comercial na nova são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "26573063",
+  "slug": "casa-2-suites-churrasqueira-amplo-terreno",
+  "title": "Casa 2 suites churrasqueira amplo terreno",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "20390423",
+  "slug": "casa-3-quartos-suite-em-condominio",
+  "title": "Casa 3 quartos suíte em condomínio",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "26687811",
+  "slug": "casa-duplex-5-quartos-suite-churrasqueira-440-metros-da-lagoa-iguaba-grande",
+  "title": "Casa duplex 5 quartos suíte churrasqueira 440 metros da lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 5
+ },
+ {
+  "ref": "26742371",
+  "slug": "kitnet-100-metros-da-lagoa-iguaba-grande",
+  "title": "Kitnet 100 metros da lagoa",
+  "type": "apartamento",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "25423319",
+  "slug": "casa-duplex-2-suites-bairro-jardim-excelcior-proxima-ao-shopping-park-lagos-cabo-frio",
+  "title": "Casa duplex 2 suites bairro jardim excelcior proxima ao shopping park lagos",
+  "type": "casa",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "26743670",
+  "slug": "casa-linear-3-quartos-centro-sao-pedro-da-aldeia",
+  "title": "Casa linear 3 quartos centro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "23910798",
+  "slug": "apartamento-3-quartos-praia-do-forte-cabo-frio-regiao-dos-lagos",
+  "title": "Apartamento 3 quartos praia do forte cabo frio regiao dos lagos",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "26743629",
+  "slug": "casa-duplex-5-quartos-vista-lagoa-balneario-sao-pedro-da-aldeia",
+  "title": "Casa duplex 5 quartos vista lagoa balneário",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 5
+ },
+ {
+  "ref": "26747786",
+  "slug": "casa-condominio-7-suites-2-casas-independentes-cinema-sala-musica-praia-linda-sao-pedro-da-aldeia",
+  "title": "Casa condomínio 7 suites 2 casas independentes cinema sala musica praia linda",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26743533",
+  "slug": "casa-duplex-4-quartos-piscina-balneario-sao-pedro-da-aldeia",
+  "title": "Casa duplex 4 quartos piscina balneário",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26725033",
+  "slug": "casa-4-quartos-1-suite-locacao-centro-sao-pedro-da-aldeia",
+  "title": "Casa 4 quartos 1 suíte locação centro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "23766492",
+  "slug": "casa-duplex-2-quartos-churrasqueira-6-vagas-praia-linda-sao-pedro-da-aldeia",
+  "title": "Casa duplex 2 quartos churrasqueira 6 vagas praia linda",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26446167",
+  "slug": "casa-8-dormitorios-4-suites-marina-privativa-poco-fundo-sao-pedro-da-aldeia",
+  "title": "Casa 8 dormitorios 4 suites marina privativa poco fundo",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "24930616",
+  "slug": "casa-linear-4-quartos-2-suites-piscina-4-vagas-centro-sao-pedro-da-aldeia",
+  "title": "Casa linear 4 quartos 2 suites piscina 4 vagas centro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "23195540",
+  "slug": "casa-3-quartos-suite-piscina-condominio-blue-garden-sao-pedro",
+  "title": "Casa 3 quartos suíte piscina condomínio blue garden são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "23231461",
+  "slug": "casa-3-quartos-suite-closet-espaco-gourmet-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos suíte closet espaço gourmet nova são pedro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "23201978",
+  "slug": "casa-duplex-2-suites-piscina-hidromassagem-area-gourmet-blue-garden-sao-pedro-da-aldeia",
+  "title": "Casa duplex 2 suites piscina hidromassagem area gourmet blue garden",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "23236462",
+  "slug": "casa-3-suites-suite-master-espaco-gourmet-viverde-2-sao-pedro-da-aldeia",
+  "title": "Casa 3 suites suíte master espaço gourmet viverde 2",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "24563188",
+  "slug": "casa-linear-2-quartos-suite-churrasqueira-jardim-morada-sao-pedro-da-aldeia",
+  "title": "Casa linear 2 quartos suíte churrasqueira jardim morada",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23323988",
+  "slug": "casa-3-quartos-suite-piscina-espaco-gourmet-churrasqueira-alto-padrao-campo-redondo-sao-pedro",
+  "title": "Casa 3 quartos suíte piscina espaço gourmet churrasqueira alto padrao campo redondo são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "23438083",
+  "slug": "casa-4-suites-piscina-mobiliada-energia-solar-blue-garden-sao-pedro-da-aldeia",
+  "title": "Casa 4 suites piscina mobiliada energia solar blue garden",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26405905",
+  "slug": "casa-duplex-4-quartos-vista-lagoa-piscina-area-gourmet-praia-linda-sao-pedro-da-aldeia",
+  "title": "Casa duplex 4 quartos vista lagoa piscina area gourmet praia linda",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "24033606",
+  "slug": "terreno-plano-condominio-solar-dos-cantarinos-2-sao-mateus-sao-pedro-da-aldeia",
+  "title": "Terreno plano condomínio solar dos cantarinos 2 são mateus",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "23930550",
+  "slug": "terreno-plano-condominio-solar-dos-cantarinos-2-360m-sao-mateus-sao-pedro-da-aldeia",
+  "title": "Terreno plano condomínio solar dos cantarinos 2 360m são mateus",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "24033546",
+  "slug": "terreno-plano-condominio-solar-dos-cantarinos-2-360m-sao-mateus-sao-pedro-da-aldeia",
+  "title": "Terreno plano condomínio solar dos cantarinos 2 360m são mateus",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26748278",
+  "slug": "casa-3-quartos-quintal-balneario-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos quintal balneário",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26748361",
+  "slug": "casa-2-quartos-quintal-balneario-das-conchas-sao-pedro-da-aldeia",
+  "title": "Casa 2 quartos quintal balneário das conchas",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26748583",
+  "slug": "casa-condominio-blue-garden-3-quartos-piscina-nova-sao-pedro-da-aldeia",
+  "title": "Casa condomínio blue garden 3 quartos piscina nova",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26748675",
+  "slug": "casa-1-locacao-3-quartos-recanto-do-sol-sao-pedro-da-aldeia",
+  "title": "Casa 1 locação 3 quartos recanto do sol",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26749015",
+  "slug": "casa-3-quartos-quintal-balneario-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos quintal balneário",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26749098",
+  "slug": "casa-3-quartos-condominio-viverde-1-nova-sao-pedro",
+  "title": "Casa 3 quartos condomínio viverde 1 nova são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "26749447",
+  "slug": "casa-3-quartos-balneario-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos balneário",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26748921",
+  "slug": "casa-condominio-olga-duana-3-quartos-beira-lagoa-campo-redondo-sao-pedro-da-aldeia",
+  "title": "Casa condomínio olga duana 3 quartos beira lagoa campo redondo",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "23449289",
+  "slug": "sobrado-3-quartos-1-suite-estacao-sao-pedro-da-aldeia",
+  "title": "Sobrado 3 quartos 1 suíte estacao",
+  "type": "outro",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "20778064",
+  "slug": "casa-3-quartos-suite-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 3 quartos suíte piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26674460",
+  "slug": "terreno-436m-plano-a-poucos-metros-praia-dos-ubas-iguaba-grande",
+  "title": "Terreno 436m plano a poucos metros praia dos ubas",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "26426623",
+  "slug": "casa-2-quartos-varanda-praia-linda-sao-pedro-da-aldeia",
+  "title": "Casa 2 quartos varanda praia linda",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26709268",
+  "slug": "apartamento-3-quartos-suite-varanda-gourmet-vista-total-lagoa-araruama",
+  "title": "Apartamento 3 quartos suíte varanda gourmet vista total lagoa",
+  "type": "apartamento",
+  "city": "Araruama",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25749551",
+  "slug": "casa-de-2-quartos-no-poco-fundo-sao-pedro-da-aldeia",
+  "title": "Casa de 2 quartos no poco fundo",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "20908388",
+  "slug": "casa-3-quartos-suite-alto-padrao-iguaba-grande",
+  "title": "Casa 3 quartos suíte alto padrao",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26716393",
+  "slug": "apartamento-2-quartos-vista-lagoa-iguaba-grande",
+  "title": "Apartamento 2 quartos vista lagoa",
+  "type": "apartamento",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25890530",
+  "slug": "casa-2-quartos-1-suite-garagem-e-jardim",
+  "title": "Casa 2 quartos 1 suíte garagem e jardim",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "26615068",
+  "slug": "apartamento-1-quarto-suite-para-locacao-iguabinha-araruama",
+  "title": "Apartamento 1 quarto suíte para locação iguabinha",
+  "type": "apartamento",
+  "city": "Araruama",
+  "bedrooms": 1
+ },
+ {
+  "ref": "20433359",
+  "slug": "casa-3-quartos-suite-anexo-200-metros-lagoa-iguaba",
+  "title": "Casa 3 quartos suíte anexo 200 metros lagoa iguaba",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "25585196",
+  "slug": "casa-3-suites-piscina-churrasqueira-centro-de-iguaba",
+  "title": "Casa 3 suites piscina churrasqueira centro de iguaba",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26467011",
+  "slug": "imovel-comercial-225-m-centro-sao-pedro-da-aldeia",
+  "title": "Imovel comercial 225 m² centro",
+  "type": "outro",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26792867",
+  "slug": "casa-frente-lagoa-5-quartos-3-suites-praia-linda-sao-pedro-da-aldeia",
+  "title": "Casa frente lagoa 5 quartos 3 suites praia linda",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 5
+ },
+ {
+  "ref": "26300564",
+  "slug": "casa-moderna-3-quartos-2-suites-espaco-para-piscina-e-area-gourmet-iguaba-grande",
+  "title": "Casa moderna 3 quartos 2 suites espaço para piscina e area gourmet",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26793041",
+  "slug": "lote-de-terreno-nova-sao-pedro",
+  "title": "Lote de terreno nova são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26791669",
+  "slug": "casa-condominio-5-quartos-piscina-beira-lagoa-praia-linda-sao-pedro-da-aldeia",
+  "title": "Casa condomínio 5 quartos piscina beira lagoa praia linda",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 5
+ },
+ {
+  "ref": "26797827",
+  "slug": "casa-4-quartos-duplex-area-gourmet-porto-da-aldeia-sao-pedro-da-aldeia",
+  "title": "Casa 4 quartos duplex area gourmet porto da aldeia",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26554016",
+  "slug": "casa-esquina-2-quartos-quintal-arvores-frutiferas-baixo-grande-sao-pedro-da-aldeia",
+  "title": "Casa esquina 2 quartos quintal arvores frutiferas baixo grande",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23732215",
+  "slug": "casa-quplex-7-quartos-5-suites-piscina-estacao-sao-pedro-da-aldeia",
+  "title": "Casa quplex 7 quartos 5 suites piscina estacao",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 7
+ },
+ {
+  "ref": "23799007",
+  "slug": "casa-3-quartos-1-suite-mcmv-recanto-do-sol-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos 1 suíte mcmv recanto do sol",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "23714913",
+  "slug": "casa-3-quartos-1-suite-piscina-area-gourmet-estacao-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos 1 suíte piscina area gourmet estacao",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26399459",
+  "slug": "casa-2-quartos-espaco-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos espaço piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23792719",
+  "slug": "casa-frente-lagoa-4-quartos-centro-sao-pedro-da-aldeia-potencial-comercial",
+  "title": "Casa frente lagoa 4 quartos centro são pedro da aldeia potencial comercial",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 4
+ },
+ {
+  "ref": "26774137",
+  "slug": "loja-comercial-centro-sao-pedro-da-aldeia-frente-rodovia-amaral-peixoto",
+  "title": "Loja comercial centro são pedro da aldeia frente rodovia amaral peixoto",
+  "type": "comercial",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "23503197",
+  "slug": "casa-5-quartos-2-suites-piscina-area-gourmet-balneario-das-conchas-sao-pedro-da-aldeia",
+  "title": "Casa 5 quartos 2 suites piscina area gourmet balneário das conchas",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 5
+ },
+ {
+  "ref": "26428452",
+  "slug": "casa-com-4-suites-piscina-espaco-gourmet-balneario-sao-pedro-da-aldeia",
+  "title": "Casa com 4 suites piscina espaço gourmet balneário",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "23481845",
+  "slug": "casa-3-suites-piscina-sauna-blue-garden-sao-pedro-da-aldeia",
+  "title": "Casa 3 suites piscina sauna blue garden",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "23452491",
+  "slug": "casa-4-suites-alto-padrao-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Casa 4 suites alto padrao nova são pedro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "25976399",
+  "slug": "apartamento-de-2-quartos-suite-portal-vila-dos-ventos-sao-pedro-da-aldeia",
+  "title": "Apartamento de 2 quartos suíte portal vila dos ventos",
+  "type": "apartamento",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25911730",
+  "slug": "casa-3-quartos-sendo-1-suite-condominio-viverde-ii-nova-sao-pedro",
+  "title": "Casa 3 quartos sendo 1 suíte condomínio viverde ii nova são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "23760752",
+  "slug": "casa-duplex-4-quartos-suite-nova-sao-pedro",
+  "title": "Casa duplex 4 quartos suíte nova são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 4
+ },
+ {
+  "ref": "26503360",
+  "slug": "terreno-vista-lagoa-iguaba-grande",
+  "title": "Terreno vista lagoa",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "26503362",
+  "slug": "terreno-vista-lagoa-iguaba-grande",
+  "title": "Terreno vista lagoa",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "26817658",
+  "slug": "casa-duplex-1-quarto-suite-vista-lagoa-iguaba-grande",
+  "title": "Casa duplex 1 quarto suíte vista lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 1
+ },
+ {
+  "ref": "26362161",
+  "slug": "casa-3-quartos-1-suite-condominio-cruzeiro-campo-redondo-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos 1 suíte condomínio cruzeiro campo redondo",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25977299",
+  "slug": "casa-3-quartos-contemporanea-sofisticacao-condominio-viverde-1-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos contemporanea sofisticacao condomínio viverde 1",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26466403",
+  "slug": "terreno-433-m-bem-localizado-ponta-da-areia-sao-pedro-da-aldeia",
+  "title": "Terreno 433 m² bem localizado ponta da areia",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26834170",
+  "slug": "excelente-oportunidade-de-investimento-em-iguaba-grande",
+  "title": "Excelente oportunidade de investimento em",
+  "type": "outro",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "24074661",
+  "slug": "apartamento-2-quartos-suite-garagem-residencial-lina-maria-centro-sao-pedro-da-aldeia",
+  "title": "Apartamento 2 quartos suíte garagem residencial lina maria centro",
+  "type": "apartamento",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26781067",
+  "slug": "casa-2-quartos-suite-100-metros-rodovia-vila-capri-araruama",
+  "title": "Casa 2 quartos suíte 100 metros rodovia vila capri",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23952485",
+  "slug": "casa-3-quartos-suite-terreno-600m-balneario-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos suíte terreno 600m balneário",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24839650",
+  "slug": "casa-3-quartos-suite-frente-orla-praia-balneario-sao-pedro",
+  "title": "Casa 3 quartos suíte frente orla praia balneário são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "23952892",
+  "slug": "casa-alto-padrao-4-quartos-2-suites-piscina-espaco-gourmet-nova-sao-pedro",
+  "title": "Casa alto padrao 4 quartos 2 suites piscina espaço gourmet nova são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 4
+ },
+ {
+  "ref": "26532424",
+  "slug": "casa-duplex-2-suites-varanda-quintal-amplo-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Casa duplex 2 suites varanda quintal amplo nova são pedro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26421650",
+  "slug": "terreno-360-m-condominio-fechado-lazer-completo-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Terreno 360 m² condomínio fechado lazer completo nova são pedro",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "24247459",
+  "slug": "terreno-462-m-condominio-blue-garden-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Terreno 462 m² condomínio blue garden nova são pedro",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26848870",
+  "slug": "casa-2-quartos-piscina-churrasqueira-suite-3-kitnets",
+  "title": "Casa 2 quartos piscina churrasqueira suíte 3 kitnets",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "26039368",
+  "slug": "terreno-na-ponta-da-areia-com-vista-para-a-lagoa-de-araruama-boqueirao-sao-pedro",
+  "title": "Terreno na ponta da areia com vista para a lagoa de araruama boqueirao são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "24543390",
+  "slug": "casa-duplex-porto-da-aldeia-sao-pedro-da-aldeia",
+  "title": "Casa duplex porto da aldeia",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26639892",
+  "slug": "casa-linear-3-quartos-suite-piscina-churrasqueira-araruama",
+  "title": "Casa linear 3 quartos suíte piscina churrasqueira",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26455685",
+  "slug": "casa-5-quartos-suite-piscina-churrasqueira-vista-lagoa-araruama",
+  "title": "Casa 5 quartos suíte piscina churrasqueira vista lagoa",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 5
+ },
+ {
+  "ref": "23696003",
+  "slug": "casa-2-quartos-suite-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 2 quartos suíte piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26862008",
+  "slug": "terreno-plano-gramado-condominio-portal-das-flores-balneario-sao-pedro",
+  "title": "Terreno plano gramado condomínio portal das flores balneário são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26863189",
+  "slug": "sala-comercial-elevador-28-m-edificio-central-centro-cabo-frio",
+  "title": "Sala comercial elevador 28 m² edificio central centro",
+  "type": "comercial",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "26863280",
+  "slug": "casa-duplex-3-quartos-suite-varanda-gourmet-portinho-cabo-frio",
+  "title": "Casa duplex 3 quartos suíte varanda gourmet portinho",
+  "type": "casa",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "23971398",
+  "slug": "casa-2-quartos-suite-piscina-area-gourmet-jardim-morada-sao-pedro-da-aldeia",
+  "title": "Casa 2 quartos suíte piscina area gourmet jardim morada",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23865471",
+  "slug": "apto-3-quartos-suite-praia-do-forte-cabo-frio",
+  "title": "Apto 3 quartos suíte praia do forte",
+  "type": "outro",
+  "city": "Cabo Frio",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24201816",
+  "slug": "casa-frente-lagoa-3-quartos-vista-panoramica-porto-da-aldeia-sao-pedro-da-aldeia",
+  "title": "Casa frente lagoa 3 quartos vista panoramica porto da aldeia",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26864722",
+  "slug": "terreno-frente-rodovia-amaral-peixoto-ao-lado-parque-dinossauros-iguaba-grande",
+  "title": "Terreno frente rodovia amaral peixoto ao lado parque dinossauros",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "24031247",
+  "slug": "casa-linear-4-quartos-3-suites-piscina-churrasqueira-porto-da-aldeia-sao-pedro-da-aldeia",
+  "title": "Casa linear 4 quartos 3 suites piscina churrasqueira porto da aldeia",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26864172",
+  "slug": "casa-3-quartos-suite-condominio-portal-das-flores-balneario-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos suíte condomínio portal das flores balneário",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26864017",
+  "slug": "terreno-condominio-portal-das-flores-balneario-sao-pedro-ii-sao-pedro-da-aldeia",
+  "title": "Terreno condomínio portal das flores balneário são pedro ii",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26625939",
+  "slug": "casa-2-quartos-suite-garagem-otima-oportunidade-balneario-das-conchas-sao-pedro-da-aldeia",
+  "title": "Casa 2 quartos suíte garagem otima oportunidade balneário das conchas",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24073092",
+  "slug": "casa-proximo-lagoa-3-quartos-suites-balneario-das-conchas-sao-pedro",
+  "title": "Casa proximo lagoa 3 quartos suites balneário das conchas são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "23855464",
+  "slug": "casa-2-quartos-condominio-10-metros-lagoa-iguaba-grande",
+  "title": "Casa 2 quartos condomínio 10 metros lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26870757",
+  "slug": "terreno-2800-m-200-metros-lagoa-iguaba-grande",
+  "title": "Terreno 2800 m² 200 metros lagoa",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "23750967",
+  "slug": "casa-duplex-3-quartos-suite-varanda-quintal-300-metros-lagoa-boqueirao-sao-pedro-da-aldeia",
+  "title": "Casa duplex 3 quartos suíte varanda quintal 300 metros lagoa boqueirao",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26869450",
+  "slug": "apartamento-3-quartos-suite-garagem-localizacao-privilegiada-balneario-das-conchas-sao-pedro",
+  "title": "Apartamento 3 quartos suíte garagem localizacao privilegiada balneário das conchas são pedro",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "24148956",
+  "slug": "casa-linear-6-quartos-4-suites-piscina-area-gourmet-jardim-4-vagas-jardim-arco-iris-sao-pedro-da-ald",
+  "title": "Casa linear 6 quartos 4 suites piscina area gourmet jardim 4 vagas jardim arco iris são pedro da ald",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 6
+ },
+ {
+  "ref": "23069496",
+  "slug": "apartamento-2-quartos-vista-para-lagoa-iguaba-grande",
+  "title": "Apartamento 2 quartos vista para lagoa",
+  "type": "apartamento",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26876941",
+  "slug": "terreno-283m-vista-lagoa-condominio-viverde-2-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Terreno 283m vista lagoa condomínio viverde 2 nova são pedro",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26877096",
+  "slug": "casa-duplex-piscina-area-gourmet-anexo-independente-3-suites-balneario-sao-pedro",
+  "title": "Casa duplex piscina area gourmet anexo independente 3 suites balneário são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26875924",
+  "slug": "casa-linear-2-quartos-1-suite-praia-linda-sao-pedro-da-aldeia",
+  "title": "Casa linear 2 quartos 1 suíte praia linda",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26484229",
+  "slug": "casa-5-quartos-4-suites-terreno-1548-m-cidade-nova-iguaba-grande",
+  "title": "Casa 5 quartos 4 suites terreno 1548 m² cidade nova",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 5
+ },
+ {
+  "ref": "21031261",
+  "slug": "casa-3-quartos-1-suite-2-kitnets-estacao-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos 1 suíte 2 kitnets estacao",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25287930",
+  "slug": "casa-alto-padrao-no-blue-garden-varanda-com-guarda-corpo-em-vidro-area-gourmet-integrada-e-piscina-c",
+  "title": "Casa alto padrao no blue garden varanda com guarda corpo em vidro area gourmet integrada e piscina c",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "25976457",
+  "slug": "casa-duplex-2-quartos-area-gourmet-condominio-solar-da-lagoa-sao-pedro-da-aldeia",
+  "title": "Casa duplex 2 quartos area gourmet condomínio solar da lagoa",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26064529",
+  "slug": "casa-em-construcao-jardim-morada-da-aldeia-sao-pedro-da-aldeia",
+  "title": "Casa em construcao jardim morada da aldeia",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26153157",
+  "slug": "casa-3-quartos-piscina-area-gourmet-sao-joao-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos piscina area gourmet são joao",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26187426",
+  "slug": "casa-de-2-quartos-a-poucos-metros-da-lagoa-em-praia-linda-sao-pedro-da-aldeia",
+  "title": "Casa de 2 quartos a poucos metros da lagoa em praia linda",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26233237",
+  "slug": "casa-3-quartos-1-suite-residencial-green-village-i",
+  "title": "Casa 3 quartos 1 suíte residencial green village i",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "26245934",
+  "slug": "lote-de-279108m2-com-vista-para-lagoa-do-sudoeste",
+  "title": "Lote de 279108m2 com vista para lagoa do sudoeste",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26258633",
+  "slug": "loja-comercial-duplex-campo-redondo-sao-pedro-da-aldeia",
+  "title": "Loja comercial duplex campo redondo",
+  "type": "comercial",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26277256",
+  "slug": "excelente-ponto-comercial-em-campo-redondo-sao-pedro-da-aldeia",
+  "title": "Excelente ponto comercial em campo redondo",
+  "type": "outro",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26311425",
+  "slug": "casa-duplex-alto-padrao-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Casa duplex alto padrao nova são pedro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26313952",
+  "slug": "casa-a-venda-3-quartos-condominio-viverde-2-nova-sao-pedro",
+  "title": "Casa a venda 3 quartos condomínio viverde 2 nova são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "26331162",
+  "slug": "casa-3-quartos-1-suite-area-gourmet-2-vagas-centro-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos 1 suíte area gourmet 2 vagas centro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26405814",
+  "slug": "casa-2-quartos-1-suite-area-gourmet-quintal-condominio-olga-diuana-zacharias-campo-redondo-sao-pedro",
+  "title": "Casa 2 quartos 1 suíte area gourmet quintal condomínio olga diuana zacharias campo redondo são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "26405882",
+  "slug": "casa-duplex-3-quartos-suite-area-gourmet-cisne-branco-sao-pedro-da-aldeia",
+  "title": "Casa duplex 3 quartos suíte area gourmet cisne branco",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26428440",
+  "slug": "apartamento-amplo-a-venda-no-braga",
+  "title": "Apartamento amplo a venda no braga",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26439134",
+  "slug": "terreno-plano-condominio-chacara-da-aldeia-morro-dos-milagres",
+  "title": "Terreno plano condomínio chacara da aldeia morro dos milagres",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26466738",
+  "slug": "casa-3-quartos-2-suites-bairro-porto-da-aldeia-sao-pedro-da-aldeia",
+  "title": "Casa 3 quartos 2 suites bairro porto da aldeia",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26519089",
+  "slug": "casa-duplex-4-quartos-3-suites-closet-espaco-gourmet-condominio-viverde-1-sao-pedro-da-aldeia",
+  "title": "Casa duplex 4 quartos 3 suites closet espaço gourmet condomínio viverde 1",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26535800",
+  "slug": "apartamento-3-quartos-em-localizacao-privilegiada-em-copacabana",
+  "title": "Apartamento 3 quartos em localizacao privilegiada em copacabana",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "26573237",
+  "slug": "lote-a-venda-no-condominio-viverde-2-sao-pedro-da-aldeia",
+  "title": "Lote a venda no condomínio viverde 2",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26591803",
+  "slug": "apartamento-terreo-2-quartos-churrasqueira-nova-sao-pedro",
+  "title": "Apartamento terreo 2 quartos churrasqueira nova são pedro",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "26726494",
+  "slug": "casa-2-quartos-sendo-1-suite-piscina-condominio-reviver-i-sao-pedro-da-aldeia",
+  "title": "Casa 2 quartos sendo 1 suíte piscina condomínio reviver i",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26844953",
+  "slug": "casa-2-quartos-olga-diuana-zacarias-campo-redondo-sao-pedro-da-aldeia",
+  "title": "Casa 2 quartos olga diuana zacarias campo redondo",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26613923",
+  "slug": "casa-independente-4-quartos-2-suites-area-gourmet-balneario-das-conchas-sao-pedro-da-aldeia",
+  "title": "Casa independente 4 quartos 2 suites area gourmet balneário das conchas",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26517994",
+  "slug": "casa-2-quartos-suite-50-metros-lagoa-de-araruama",
+  "title": "Casa 2 quartos suíte 50 metros lagoa de",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26886684",
+  "slug": "terreno-371m-rua-asfaltada-a-poucos-metros-da-lagoa-iguaba-grande",
+  "title": "Terreno 371m rua asfaltada a poucos metros da lagoa",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "26888301",
+  "slug": "casa-condominio-2quartos-2banheiros-churrasqueira-chuveirao-iguaba-grande",
+  "title": "Casa condomínio 2quartos 2banheiros churrasqueira chuveirao",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "26792813",
+  "slug": "casa-2-quartos-1-suite-jardim-solares-iguaba-grande",
+  "title": "Casa 2 quartos 1 suíte jardim solares",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26749992",
+  "slug": "apartamento-condominio-2-quartos-andorinhas-iguaba-grande",
+  "title": "Apartamento condomínio 2 quartos andorinhas",
+  "type": "apartamento",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "25924274",
+  "slug": "casa-2-quartos-suites-churrasqueira-canela-city-iguaba-grande",
+  "title": "Casa 2 quartos suites churrasqueira canela city",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26888359",
+  "slug": "casa-2-quartos-1-suite-ubas-iguaba-grande",
+  "title": "Casa 2 quartos 1 suíte ubas",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24706266",
+  "slug": "terreno-582-mt-condominio-frente-praia-ubas-iguaba-grande",
+  "title": "Terreno 582 mt condomínio frente praia ubas",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "26236469",
+  "slug": "casa-2-quartos-suite-quintal-2-vagas-residencial-green-village-i-sao-pedro-da-aldeia",
+  "title": "Casa 2 quartos suíte quintal 2 vagas residencial green village i",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26249862",
+  "slug": "loja-100-m-cozinha-banheiro-linear-estacao-sao-pedro-da-aldeia",
+  "title": "Loja 100 m² cozinha banheiro linear estacao",
+  "type": "comercial",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "26741470",
+  "slug": "casa-3-quartos-2-suites-capivara-iguaba-grande",
+  "title": "Casa 3 quartos 2 suites capivara",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26871238",
+  "slug": "casa-2-quartos-1suite-churrasqueira-quintal-amplo-vila-nova-iguaba-grande",
+  "title": "Casa 2 quartos 1suite churrasqueira quintal amplo vila nova",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26756365",
+  "slug": "casa-4-quartos-churrasqueira-chuveirao-sopoto-iguaba-grande",
+  "title": "Casa 4 quartos churrasqueira chuveirao sopoto",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 4
+ },
+ {
+  "ref": "22836090",
+  "slug": "casa-duplex-condominio-3-quartos-suite-churrasqueira-iguaba-grande",
+  "title": "Casa duplex condomínio 3 quartos suíte churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25899235",
+  "slug": "casa-3-quartos-suite-piscina-churrasqueira-iguaba-grande",
+  "title": "Casa 3 quartos suíte piscina churrasqueira",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "22158879",
+  "slug": "duplex-5-quartos-piscina-churrasqueira-proximo-lagoa-iguaba-grande",
+  "title": "Duplex 5 quartos piscina churrasqueira proximo lagoa",
+  "type": "outro",
+  "city": "Iguaba Grande",
+  "bedrooms": 5
+ },
+ {
+  "ref": "25748246",
+  "slug": "casa-alto-padrao-3-suites-piscina-area-gourmet-mobiliada-condominio-fechado-seguranca-24h",
+  "title": "Casa alto padrao 3 suites piscina area gourmet mobiliada condomínio fechado seguranca 24h",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26274682",
+  "slug": "casa-6-quartos-piscina-area-gourmet-3-minutos-da-laguna-iguaba-grande",
+  "title": "Casa 6 quartos piscina area gourmet 3 minutos da laguna",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 6
+ },
+ {
+  "ref": "20936224",
+  "slug": "casa-3-quartos-condominio-frente-praia-iguaba-grande",
+  "title": "Casa 3 quartos condomínio frente praia",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24862360",
+  "slug": "casa-duplex-3-quartos-suite-vista-lagoa-iguaba-grande",
+  "title": "Casa duplex 3 quartos suíte vista lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25940625",
+  "slug": "duplex-3-minutos-da-laguna-iguaba-grande",
+  "title": "Duplex 3 minutos da laguna",
+  "type": "outro",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "25136870",
+  "slug": "casa-duplex-3-quartos-piscina-churrasqueira-proximo-lagoa-iguaba-grande",
+  "title": "Casa duplex 3 quartos piscina churrasqueira proximo lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25919413",
+  "slug": "casa-duplex-condominio-4-quartos-suite-piscina-iguaba-grande",
+  "title": "Casa duplex condomínio 4 quartos suíte piscina",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 4
+ },
+ {
+  "ref": "25737788",
+  "slug": "casa-duplex-4-quartos-piscina-churrasqueira-iguabinha",
+  "title": "Casa duplex 4 quartos piscina churrasqueira iguabinha",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 4
+ },
+ {
+  "ref": "26888852",
+  "slug": "apartamento-2-quartos-pe-na-areia-centro-iguaba-grande",
+  "title": "Apartamento 2 quartos pe na areia centro",
+  "type": "apartamento",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26889131",
+  "slug": "terreno-300-m-plano-condominio-pinheiros-sao-pedro-da-aldeia",
+  "title": "Terreno 300 m² plano condomínio pinheiros",
+  "type": "terreno",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "24376963",
+  "slug": "casa-linear-4-quartos-2-suites-espaco-gourmet-garagem-porto-da-aldeia-sao-pedro-da-aldeia",
+  "title": "Casa linear 4 quartos 2 suites espaço gourmet garagem porto da aldeia",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26890355",
+  "slug": "terreno-180m-proximo-lagoa-iguaba-grande",
+  "title": "Terreno 180m proximo lagoa",
+  "type": "terreno",
+  "city": "Iguaba Grande",
+  "bedrooms": null
+ },
+ {
+  "ref": "26348242",
+  "slug": "casa-2-quartos-suite-piscina-churrasqueira-amplo-terreno-iguaba-grande",
+  "title": "Casa 2 quartos suíte piscina churrasqueira amplo terreno",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24985777",
+  "slug": "casa-alto-padrao-2-suites-piscina-e-area-gourmet-no-coracao-da-cidade",
+  "title": "Casa alto padrao 2 suites piscina e area gourmet no coracao da cidade",
+  "type": "casa",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26758726",
+  "slug": "casa-alto-padrao-4-quartos-3-suites-e-piscina-suite-master-com-closet-iguaba-grande",
+  "title": "Casa alto padrao 4 quartos 3 suites e piscina suíte master com closet",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26726389",
+  "slug": "casa-3-minutos-praia-ubas-3-quartos-area-gourmet-iguaba-grande",
+  "title": "Casa 3 minutos praia ubas 3 quartos area gourmet",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26716609",
+  "slug": "casa-moderna-3-quartos-suite-churrasqueira-e-espaco-para-piscina-araruama",
+  "title": "Casa moderna 3 quartos suíte churrasqueira e espaço para piscina",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26878041",
+  "slug": "terreno-frente-rodovia-wilson-mendes-alto-fluxo-comercial-porto-do-carro-cabo-frio",
+  "title": "Terreno frente rodovia wilson mendes alto fluxo comercial porto do carro",
+  "type": "terreno",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "26893434",
+  "slug": "casa-2-quartos-suite-rua-asfaltada-proximo-lagoa-iguaba-grande",
+  "title": "Casa 2 quartos suíte rua asfaltada proximo lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23486571",
+  "slug": "casa-3-quartos-suite-condominio-blue-garden-nova-sao-pedro",
+  "title": "Casa 3 quartos suíte condomínio blue garden nova são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "26894221",
+  "slug": "apartamento-1-quarto-sala-cozinha-banheiro-centro-de-araruama",
+  "title": "Apartamento 1 quarto sala cozinha banheiro centro de",
+  "type": "apartamento",
+  "city": "Araruama",
+  "bedrooms": 1
+ },
+ {
+  "ref": "24496514",
+  "slug": "casa-linear-3-quartos-suite-piscina-condominio-viverde-2-sao-pedro-da-aldeia",
+  "title": "Casa linear 3 quartos suíte piscina condomínio viverde 2",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "25033050",
+  "slug": "casa-duplex-moderno-2-quartos-suite-50-metros-praia-araruama",
+  "title": "Casa duplex moderno 2 quartos suíte 50 metros praia",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23320528",
+  "slug": "casa-triplex-5-quartos-suite-churrasqueira-salao-de-jogos-200-metros-da-lagoa-araruama",
+  "title": "Casa triplex 5 quartos suíte churrasqueira salao de jogos 200 metros da lagoa",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 5
+ },
+ {
+  "ref": "22675350",
+  "slug": "casa-duplex-moderno-2-quartos-suite-50-metros-praia-gaviao-araruama",
+  "title": "Casa duplex moderno 2 quartos suíte 50 metros praia gaviao",
+  "type": "casa",
+  "city": "Araruama",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23874072",
+  "slug": "casa-duplex-5-quartos-suite-piscina-churrasqueira-150-mt-praia-iguabinha",
+  "title": "Casa duplex 5 quartos suíte piscina churrasqueira 150 mt praia iguabinha",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 5
+ },
+ {
+  "ref": "26899881",
+  "slug": "casa-3-quartos-suite-piscina-churrasqueira-condominio-viverde-1-sao-pedro",
+  "title": "Casa 3 quartos suíte piscina churrasqueira condomínio viverde 1 são pedro",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "26142843",
+  "slug": "casa-2-quartos-piscina-jardim-arco-iris-sao-pedro-da-aldeia",
+  "title": "Casa 2 quartos piscina jardim arco iris",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "23292796",
+  "slug": "casa-linear-3-quartos-2-suites-piscina-churrasqueira-viverde-1-sao-pedro-da-aldeia",
+  "title": "Casa linear 3 quartos 2 suites piscina churrasqueira viverde 1",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26919532",
+  "slug": "apartamento-2-quartos-vista-para-lagoa",
+  "title": "Apartamento 2 quartos vista para lagoa",
+  "type": "apartamento",
+  "city": null,
+  "bedrooms": 2
+ },
+ {
+  "ref": "26919486",
+  "slug": "apartamento-cobertura-2-quartos-varanda-vista-lagoa-araruama",
+  "title": "Apartamento cobertura 2 quartos varanda vista lagoa",
+  "type": "apartamento",
+  "city": "Araruama",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24065576",
+  "slug": "casa-linear-3-quartos-1-suite-com-closet-e-energia-solar-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Casa linear 3 quartos 1 suíte com closet e energia solar nova são pedro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26801428",
+  "slug": "casa-3-quartos-piscina-churrasqueira-condominio-iguaba-grande",
+  "title": "Casa 3 quartos piscina churrasqueira condomínio",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "24446651",
+  "slug": "casa-linear-3-quartos-1-suite-com-closet-piscina-e-area-gourmet-nova-sao-pedro-sao-pedro-da-aldeia",
+  "title": "Casa linear 3 quartos 1 suíte com closet piscina e area gourmet nova são pedro",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26919433",
+  "slug": "apartamento-2-quartos-50-metros-lagoa-iguaba-grande",
+  "title": "Apartamento 2 quartos 50 metros lagoa",
+  "type": "apartamento",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24418206",
+  "slug": "casa-condominio-solar-dos-cantarinos-3-quartos-suite-espaco-gourmet-sao-pedro-da-aldeia-regiao-dos-l",
+  "title": "Casa condomínio solar dos cantarinos 3 quartos suíte espaço gourmet são pedro da aldeia regiao dos l",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 3
+ },
+ {
+  "ref": "26446166",
+  "slug": "casa-duplex-4-suites-piscina-espaco-gourmet-condominio-viderde-2-sao-pedro-da-aldeia",
+  "title": "Casa duplex 4 suites piscina espaço gourmet condomínio viderde 2",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": null
+ },
+ {
+  "ref": "20736896",
+  "slug": "casa-4-quartos-suite-piscina-churrasqueira-salao-jogos-iguaba-grande",
+  "title": "Casa 4 quartos suíte piscina churrasqueira salao jogos",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 4
+ },
+ {
+  "ref": "22675249",
+  "slug": "casa-2-quartos-suite-centro-iguaba-grande",
+  "title": "Casa 2 quartos suíte centro",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 2
+ },
+ {
+  "ref": "26936186",
+  "slug": "casa-3-quartos-churrasqueira-200-metros-lagoa-iguaba-grande",
+  "title": "Casa 3 quartos churrasqueira 200 metros lagoa",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26941874",
+  "slug": "terreno-29516-m-plano-limpo-condominio-club-riviera-do-bosque-sao-pedro",
+  "title": "Terreno 29516 m² plano limpo condomínio club riviera do bosque são pedro",
+  "type": "terreno",
+  "city": null,
+  "bedrooms": null
+ },
+ {
+  "ref": "26943709",
+  "slug": "casa-4-suites-piscina-sauna-churrasqueira-hidromassagem-condominio-alphaville-cabo-frio",
+  "title": "Casa 4 suites piscina sauna churrasqueira hidromassagem condomínio alphaville",
+  "type": "casa",
+  "city": "Cabo Frio",
+  "bedrooms": null
+ },
+ {
+  "ref": "26947356",
+  "slug": "casa-6-quartos-suite-closet-piscina-churrasqueira-amplo-terreno",
+  "title": "Casa 6 quartos suíte closet piscina churrasqueira amplo terreno",
+  "type": "casa",
+  "city": null,
+  "bedrooms": 6
+ },
+ {
+  "ref": "24826260",
+  "slug": "casa-linear-2-quartos-piscina-area-gourmet-sauna-condominio-olga-diuana-sao-pedro-da-aldeia",
+  "title": "Casa linear 2 quartos piscina area gourmet sauna condomínio olga diuana",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 2
+ },
+ {
+  "ref": "24970585",
+  "slug": "casa-linear-4-quartos-4-suites-condominio-olga-diuana-sao-pedro-da-aldeia",
+  "title": "Casa linear 4 quartos 4 suites condomínio olga diuana",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 4
+ },
+ {
+  "ref": "26858505",
+  "slug": "casa-duplex-3-quartos-2-suites-piscina-area-gourmet-balneario-das-conhas-sao-pedro-da-aldeia",
+  "title": "Casa duplex 3 quartos 2 suites piscina area gourmet balneário das conhas",
+  "type": "casa",
+  "city": "São Pedro da Aldeia",
+  "bedrooms": 3
+ },
+ {
+  "ref": "26841007",
+  "slug": "casa-1-quarto-com-excelente-terreno-para-piscina-e-area-gourmet-iguaba-grande",
+  "title": "Casa 1 quarto com excelente terreno para piscina e area gourmet",
+  "type": "casa",
+  "city": "Iguaba Grande",
+  "bedrooms": 1
+ }
+]

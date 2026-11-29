@@ -1,0 +1,36 @@
+{
+  "name": "@aig/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/index.ts",
+    "seed": "tsx --env-file=.env src/seed.ts",
+    "migrate-sqlite": "tsx --env-file=.env src/migrate-sqlite.ts",
+    "optimize-photos": "tsx --env-file=.env src/optimize-photos.ts",
+    "build": "tsc --noEmit",
+    "start": "tsx --env-file=.env src/index.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "@hono/zod-validator": "^0.4.2",
+    "bcryptjs": "^2.4.3",
+    "drizzle-orm": "^0.38.3",
+    "hono": "^4.6.16",
+    "nodemailer": "^10.6.1",
+    "pg": "^8.23.1",
+    "sharp": "^0.35.6",
+    "tsx": "^4.19.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.10.5",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "typescript": "^5.7.2"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^13.2.0"
+  }
+}

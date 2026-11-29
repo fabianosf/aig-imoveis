@@ -1,0 +1,120 @@
+import pg from 'pg'
+import { drizzle } from 'drizzle-orm/node-postgres'
+import { pgTable, serial, text, integer, doublePrecision, boolean, jsonb } from 'drizzle-orm/pg-core'
+
+export type Block = { id: string; type: string; [k: string]: unknown }
+
+export const users = pgTable('users', {
+  id: serial('id').primaryKey(),
+  email: text('email').notNull().unique(),
+  name: text('name').notNull(),
+  passwordHash: text('password_hash').notNull(),
+})
+
+export const properties = pgTable('properties', {
+  id: serial('id').primaryKey(),
+  ref: text('ref').notNull().unique(), // código público (id do Ego nos importados)
+  slug: text('slug').notNull(),
+  title: text('title').notNull(),
+  description: text('description').notNull().default(''),
+  purpose: text('purpose').notNull().default('venda'), // venda | aluguel
+  type: text('type').notNull().default('casa'),
+  city: text('city'),
+  neighborhood: text('neighborhood'),
+  price: doublePrecision('price'),
+  bedrooms: integer('bedrooms'),
+  suites: integer('suites'),
+  bathrooms: integer('bathrooms'),
+  parking: integer('parking'),
+  areaBuilt: doublePrecision('area_built'),
+  areaLand: doublePrecision('area_land'),
+  featured: boolean('featured').notNull().default(false),
+  launch: boolean('launch').notNull().default(false),
+  published: boolean('published').notNull().default(false),
+  photos: jsonb('photos').$type<string[]>().notNull().default([]),
+  features: jsonb('features').$type<string[]>().notNull().default([]),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull(),
+})
+
+export const pages = pgTable('pages', {
+  id: serial('id').primaryKey(),
+  slug: text('slug').notNull().unique(), // "home" = página inicial
+  title: text('title').notNull(),
+  seoTitle: text('seo_title').notNull().default(''),
+  seoDescription: text('seo_description').notNull().default(''),
+  blocks: jsonb('blocks').$type<Block[]>().notNull().default([]),
+  published: boolean('published').notNull().default(true),
+  menuGroup: text('menu_group'), // ex.: "Cidades Atendidas"; vazio = fora do menu
+  menuLabel: text('menu_label'),
+  sortOrder: integer('sort_order').notNull().default(100),
+  updatedAt: text('updated_at').notNull(),
+})
+
+export const leads = pgTable('leads', {
+  id: serial('id').primaryKey(),
+  type: text('type').notNull(), // contato | busco | captacao | recrutamento | newsletter | interesse
+  name: text('name').notNull().default(''),
+  email: text('email'),
+  phone: text('phone'),
+  message: text('message'),
+  data: jsonb('data').$type<Record<string, unknown>>().notNull().default({}),
+  propertyId: integer('property_id'),
+  status: text('status').notNull().default('novo'), // novo | em_atendimento | fechado | descartado
+  notes: text('notes').notNull().default(''),
+  createdAt: text('created_at').notNull(),
+})
+
+export const settings = pgTable('settings', {
+  key: text('key').primaryKey(),
+  value: jsonb('value').$type<Record<string, unknown>>().notNull(),
+})
+
+// Conexão: DATABASE_URL ou variáveis PG* (PGHOST, PGUSER, PGPASSWORD, PGDATABASE)
+export const pool = new pg.Pool(process.env.DATABASE_URL ? { connectionString: process.env.DATABASE_URL } : {})
+export const db = drizzle(pool)
+
+// Tabelas criadas na subida (sem ferramenta de migração, para ficar enxuto).
+await pool.query(`
+CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, email TEXT NOT NULL UNIQUE, name TEXT NOT NULL, password_hash TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS properties (
+  id SERIAL PRIMARY KEY, ref TEXT NOT NULL UNIQUE, slug TEXT NOT NULL, title TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '', purpose TEXT NOT NULL DEFAULT 'venda', type TEXT NOT NULL DEFAULT 'casa',
+  city TEXT, neighborhood TEXT, price DOUBLE PRECISION, bedrooms INTEGER, suites INTEGER, bathrooms INTEGER, parking INTEGER,
+  area_built DOUBLE PRECISION, area_land DOUBLE PRECISION, featured BOOLEAN NOT NULL DEFAULT FALSE, launch BOOLEAN NOT NULL DEFAULT FALSE,
+  published BOOLEAN NOT NULL DEFAULT FALSE, photos JSONB NOT NULL DEFAULT '[]', features JSONB NOT NULL DEFAULT '[]',
+  created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_prop_city ON properties(city);
+CREATE INDEX IF NOT EXISTS idx_prop_pub ON properties(published);
+CREATE TABLE IF NOT EXISTS pages (
+  id SERIAL PRIMARY KEY, slug TEXT NOT NULL UNIQUE, title TEXT NOT NULL,
+  seo_title TEXT NOT NULL DEFAULT '', seo_description TEXT NOT NULL DEFAULT '', blocks JSONB NOT NULL DEFAULT '[]',
+  published BOOLEAN NOT NULL DEFAULT TRUE, menu_group TEXT, menu_label TEXT, sort_order INTEGER NOT NULL DEFAULT 100,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS leads (
+  id SERIAL PRIMARY KEY, type TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', email TEXT, phone TEXT,
+  message TEXT, data JSONB NOT NULL DEFAULT '{}', property_id INTEGER, status TEXT NOT NULL DEFAULT 'novo',
+  notes TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
+`)
+
+export const now = () => new Date().toISOString()
+export const first = async <T>(q: PromiseLike<T[]>) => (await q)[0]
+
+export const DEFAULT_SITE = {
+  name: 'AIG Imóveis',
+  creci: 'CRECI RJ-8282/0',
+  phone: '(22) 2624-9904',
+  whatsapp: '5521996963337',
+  whatsappLabel: '(21) 99696-3337',
+  email: '',
+  address: 'R. Paulino Rodrigues de Souza, 2181 - Loja 07 - Centro, Iguaba Grande - RJ, 28960-000',
+  hours: '08:00h às 17:00h (segunda a sexta) e das 08:00h às 16:00h (sábados)',
+  mapsEmbedUrl: '',
+  instagram: '',
+  facebook: '',
+  footerText: 'Especialistas em compra e venda de imóveis na Região dos Lagos.',
+}
