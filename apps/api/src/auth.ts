@@ -45,8 +45,15 @@ export async function requireAuth(c: Context, next: Next) {
 // limitador simples de tentativas de login (em memória)
 const attempts = new Map<string, { n: number; reset: number }>()
 export function loginAllowed(key: string) {
-  const t = Date.now(), a = attempts.get(key)
+  const t = Date.now()
+  if (attempts.size >= 10000) {
+    for (const [identity, attempt] of attempts) if (attempt.reset <= t) attempts.delete(identity)
+    if (attempts.size >= 10000 && !attempts.has(key)) return false
+  }
+  const a = attempts.get(key)
   if (!a || a.reset < t) { attempts.set(key, { n: 0, reset: t + 15 * 60_000 }); return true }
   return a.n < 8
 }
 export const loginFailed = (key: string) => { const a = attempts.get(key); if (a) a.n++ }
+
+export const loginSucceeded = (key: string) => attempts.delete(key)

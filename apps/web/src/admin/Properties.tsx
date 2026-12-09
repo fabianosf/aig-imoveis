@@ -1,3 +1,4 @@
+import { PropertyPhoto } from '@/components/site/PropertyPhoto'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -10,27 +11,34 @@ import { PageTitle, Pager, UploadButton } from './shared'
 
 export function PropertiesList({ readOnly = false }: { readOnly?: boolean }) {
   const [q, setQ] = useState(''), [status, setStatus] = useState(''), [incomplete, setIncomplete] = useState(false), [page, setPage] = useState(1)
-  const { data } = useQuery({ queryKey: ['a-props', q, status, incomplete, page], queryFn: () => api<Paged<Property>>('/api/admin/properties' + qs({ q, status, incomplete: incomplete ? 1 : undefined, page })), placeholderData: (p) => p })
+  const [purpose, setPurpose] = useState(''), [availability, setAvailability] = useState(''), [type, setType] = useState('')
+  const { data, isError, isLoading } = useQuery({ queryKey: ['a-props', q, status, incomplete, page, purpose, availability, type], queryFn: () => api<Paged<Property>>('/api/admin/properties' + qs({ q, status, purpose, availability, type, incomplete: incomplete ? 1 : undefined, page })), placeholderData: (p) => p })
   return (
     <>
       <PageTitle action={!readOnly && <Link to="/admin/imoveis/novo" className={buttonVariants()}><Plus className="size-4" /> Novo imóvel</Link>}>Imóveis</PageTitle>
       <div className="mb-4 flex flex-wrap gap-3">
-        <Input className="w-64" placeholder="Buscar por título, código ou bairro" value={q} onChange={(e) => { setQ(e.target.value); setPage(1) }} />
+        <Input className="w-64" placeholder="Buscar título, código, cidade ou bairro" value={q} onChange={(e) => { setQ(e.target.value); setPage(1) }} />
         <Select className="w-44" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1) }}>
           <option value="">Todos</option><option value="publicado">Publicados</option><option value="rascunho">Rascunhos</option>
         </Select>
+        <Select className="w-40" aria-label="Negócio" value={purpose} onChange={e=>{setPurpose(e.target.value);setPage(1)}}><option value="">Venda e aluguel</option><option value="venda">Venda</option><option value="aluguel">Aluguel</option></Select>
+        <Select className="w-40" aria-label="Disponibilidade" value={availability} onChange={e=>{setAvailability(e.target.value);setPage(1)}}><option value="">Disponibilidade</option><option value="disponivel">Disponível</option><option value="reservado">Reservado</option><option value="vendido">Vendido</option></Select>
+        <Select className="w-40" aria-label="Tipo" value={type} onChange={e=>{setType(e.target.value);setPage(1)}}><option value="">Todos os tipos</option>{Object.entries(TYPE_LABEL).map(([k,v])=><option key={k} value={k}>{v}</option>)}</Select>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={incomplete} onChange={(e) => { setIncomplete(e.target.checked); setPage(1) }} /> Sem foto ou preço</label>
       </div>
+      {isError && <p role="alert" className="text-destructive">Falha ao carregar imóveis.</p>}
+      {isLoading && <p>Carregando imóveis…</p>}
+      {data && !data.items.length && <p className="py-6 text-muted-foreground">Nenhum imóvel encontrado.</p>}
       <Card className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="border-b bg-secondary text-left text-xs uppercase text-muted-foreground"><tr><th className="p-3">Imóvel</th><th className="p-3">Cidade</th><th className="p-3">Preço</th><th className="p-3">Fotos</th><th className="p-3">Status</th></tr></thead>
           <tbody>
             {data?.items.map((p) => (
               <tr key={p.id} className="border-b last:border-0 hover:bg-secondary/50">
-                <td className="p-3"><Link to={`/admin/imoveis/${p.id}`} className="font-semibold hover:text-primary">{p.title}</Link><div className="text-xs text-muted-foreground">cód. {p.ref} · {TYPE_LABEL[p.type] ?? p.type}</div></td>
+                <td className="p-3"><div className="flex items-center gap-3"><PropertyPhoto src={p.photos.find(url => !p.missingPhotos?.includes(url))} missingLabel={p.photos[0] ? 'Foto indisponível' : 'Sem foto'} alt="" loading="lazy" widthHint={480} className="h-20 w-28 shrink-0 rounded-md object-cover" /><div><Link to={`/admin/imoveis/${p.id}`} className="font-semibold hover:text-primary">{p.title}</Link><div className="text-xs text-muted-foreground">cód. {p.ref} · {TYPE_LABEL[p.type] ?? p.type}</div><div className="text-xs text-muted-foreground">{p.purpose} · {p.availability}</div></div></div></td>
                 <td className="p-3">{p.city ?? '—'}</td>
                 <td className="p-3">{p.price ? brl(p.price) : <span className="text-destructive">sem preço</span>}</td>
-                <td className="p-3">{p.photos.length || <span className="text-destructive">0</span>}</td>
+                <td className="p-3">{p.photos.filter(url => !p.missingPhotos?.includes(url)).length || <span className="text-destructive">0</span>}</td>
                 <td className="p-3">{p.published ? <Badge>Publicado</Badge> : <Badge className="bg-muted-foreground">Rascunho</Badge>}</td>
               </tr>
             ))}
@@ -66,7 +74,17 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
     onError: (e: Error) => setMsg(e.message),
   })
   const del = useMutation({ mutationFn: () => api(`/api/admin/properties/${id}`, { method: 'DELETE' }), onSuccess: () => { qc.invalidateQueries({ queryKey: ['a-props'] }); nav('/admin/imoveis') } })
-  const move = (i: number, d: number) => { const a = [...p.photos]; const j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; set('photos', a) }
+  const availablePhotos = p.photos.filter(url => !p.missingPhotos?.includes(url))
+  const missingCount = p.photos.length - availablePhotos.length
+  const move = (url: string, direction: number) => {
+    const position = availablePhotos.indexOf(url)
+    const target = availablePhotos[position + direction]
+    if (!target) return
+    const photos = [...p.photos]
+    const from = photos.indexOf(url), to = photos.indexOf(target)
+    ;[photos[from], photos[to]] = [photos[to], photos[from]]
+    set('photos', photos)
+  }
 
   if (readOnly) {
     if (isError) return <p role="alert" className="text-destructive">Não foi possível carregar o imóvel.</p>
@@ -105,14 +123,17 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
       </Card>
       <Card className="grid gap-4 p-5">
         <p className="font-bold">Fotos <span className="font-normal text-muted-foreground">(a primeira é a capa)</span></p>
+        {missingCount > 0 && <p role="status" className="text-sm text-muted-foreground">
+          {missingCount === 1 ? '1 foto antiga aguarda recuperação.' : `${missingCount} fotos antigas aguardam recuperação.`}
+        </p>}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {p.photos.map((u, i) => (
+          {availablePhotos.map(u => (
             <div key={u} className="overflow-hidden rounded-lg border">
-              <img src={u} alt="" className="aspect-[4/3] w-full object-cover" />
+              <PropertyPhoto src={u} missingLabel="Foto indisponível" alt="" widthHint={480} className="aspect-[4/3] w-full object-cover" />
               <div className="flex justify-between p-1">
-                <Button type="button" size="icon" variant="ghost" onClick={() => move(i, -1)}><ArrowLeft className="size-4" /></Button>
+                <Button type="button" size="icon" variant="ghost" onClick={() => move(u, -1)}><ArrowLeft className="size-4" /></Button>
                 <Button type="button" size="icon" variant="ghost" onClick={() => set('photos', p.photos.filter((x) => x !== u))}><Trash2 className="size-4 text-destructive" /></Button>
-                <Button type="button" size="icon" variant="ghost" onClick={() => move(i, 1)}><ArrowRight className="size-4" /></Button>
+                <Button type="button" size="icon" variant="ghost" onClick={() => move(u, 1)}><ArrowRight className="size-4" /></Button>
               </div>
             </div>
           ))}

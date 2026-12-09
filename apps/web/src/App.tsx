@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { MotionConfig } from 'motion/react'
 import { SiteLayout } from '@/components/site/Layout'
@@ -6,13 +7,13 @@ import Search from '@/pages/Search'
 import PropertyDetail from '@/pages/PropertyDetail'
 import Favorites from '@/pages/Favorites'
 import NotFound from '@/pages/NotFound'
-import AdminApp from '@/admin/AdminApp'
+const AdminApp = lazy(() => import('@/admin/AdminApp'))
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
     <Routes>
-      <Route path="/admin/*" element={<AdminApp />} />
+      <Route path="/admin/*" element={<Suspense fallback={<p className="p-6">Carregando painel…</p>}><AdminApp /></Suspense>} />
       <Route element={<SiteLayout />}>
         <Route index element={<DynamicPage slug="home" />} />
         {/* mesmas URLs do site antigo, para não perder o Google */}

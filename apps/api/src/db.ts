@@ -1,4 +1,7 @@
 import pg from 'pg'
+import { AsyncLocalStorage } from 'node:async_hooks'
+import { migrate } from './migrations.js'
+import { sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { pgTable, serial, text, integer, doublePrecision, boolean, jsonb } from 'drizzle-orm/pg-core'
 
@@ -114,6 +117,8 @@ export const tasks = pgTable('crm_tasks', {
   dueDate: text('due_date').notNull(),
   dueTime: text('due_time').notNull().default(''),
   kind: text('kind').notNull().default('tarefa'),
+  propertyId: integer('property_id').references(() => properties.id, { onDelete: 'set null' }),
+  location: text('location').notNull().default(''),
   done: boolean('done').notNull().default(false),
   createdAt: text('created_at').notNull(),
 })
@@ -136,68 +141,24 @@ export const settings = pgTable('settings', {
 
 // Conexão: DATABASE_URL ou variáveis PG* (PGHOST, PGUSER, PGPASSWORD, PGDATABASE)
 export const pool = new pg.Pool(process.env.DATABASE_URL ? { connectionString: process.env.DATABASE_URL } : {})
-export const db = drizzle(pool)
+await migrate(pool)
+const connection = drizzle(pool)
+type Transaction = Parameters<Parameters<typeof connection.transaction>[0]>[0]
+const transactionContext = new AsyncLocalStorage<Transaction>()
+export const db = new Proxy(connection, {
+  get(target, property) {
+    const active = transactionContext.getStore() ?? target
+    const value = Reflect.get(active, property)
+    return typeof value === 'function' ? value.bind(active) : value
+  },
+})
 
-// Tabelas criadas na subida (sem ferramenta de migração, para ficar enxuto).
-await pool.query(`
-CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, email TEXT NOT NULL UNIQUE, name TEXT NOT NULL, password_hash TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS properties (
-  id SERIAL PRIMARY KEY, ref TEXT NOT NULL UNIQUE, slug TEXT NOT NULL, title TEXT NOT NULL,
-  description TEXT NOT NULL DEFAULT '', purpose TEXT NOT NULL DEFAULT 'venda', type TEXT NOT NULL DEFAULT 'casa',
-  city TEXT, neighborhood TEXT, price DOUBLE PRECISION, bedrooms INTEGER, suites INTEGER, bathrooms INTEGER, parking INTEGER,
-  area_built DOUBLE PRECISION, area_land DOUBLE PRECISION, featured BOOLEAN NOT NULL DEFAULT FALSE, launch BOOLEAN NOT NULL DEFAULT FALSE,
-  published BOOLEAN NOT NULL DEFAULT FALSE, photos JSONB NOT NULL DEFAULT '[]', features JSONB NOT NULL DEFAULT '[]',
-  created_at TEXT NOT NULL, updated_at TEXT NOT NULL
-);
-CREATE INDEX IF NOT EXISTS idx_prop_city ON properties(city);
-CREATE INDEX IF NOT EXISTS idx_prop_pub ON properties(published);
-CREATE TABLE IF NOT EXISTS pages (
-  id SERIAL PRIMARY KEY, slug TEXT NOT NULL UNIQUE, title TEXT NOT NULL,
-  seo_title TEXT NOT NULL DEFAULT '', seo_description TEXT NOT NULL DEFAULT '', blocks JSONB NOT NULL DEFAULT '[]',
-  published BOOLEAN NOT NULL DEFAULT TRUE, menu_group TEXT, menu_label TEXT, sort_order INTEGER NOT NULL DEFAULT 100,
-  updated_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS leads (
-  id SERIAL PRIMARY KEY, type TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', email TEXT, phone TEXT,
-  message TEXT, data JSONB NOT NULL DEFAULT '{}', property_id INTEGER, status TEXT NOT NULL DEFAULT 'novo',
-  notes TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS crm_clients (
-  id SERIAL PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '',
-  lead_id INTEGER UNIQUE REFERENCES leads(id) ON DELETE SET NULL, created_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS crm_brokers (
-  id SERIAL PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '', creci TEXT NOT NULL DEFAULT ''
-);
-CREATE TABLE IF NOT EXISTS crm_owners (
-  id SERIAL PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT ''
-);
-CREATE TABLE IF NOT EXISTS crm_interactions (
-  id SERIAL PRIMARY KEY, client_id INTEGER NOT NULL REFERENCES crm_clients(id),
-  broker_id INTEGER REFERENCES crm_brokers(id), description TEXT NOT NULL, created_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS crm_tasks (
-  id SERIAL PRIMARY KEY, client_id INTEGER NOT NULL REFERENCES crm_clients(id),
-  broker_id INTEGER REFERENCES crm_brokers(id), title TEXT NOT NULL, due_date TEXT NOT NULL,
-  done BOOLEAN NOT NULL DEFAULT FALSE, created_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS crm_deals (
-  id SERIAL PRIMARY KEY, client_id INTEGER NOT NULL REFERENCES crm_clients(id),
-  broker_id INTEGER REFERENCES crm_brokers(id), property_id INTEGER REFERENCES properties(id) ON DELETE SET NULL,
-  title TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'aberta', notes TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
-ALTER TABLE users ADD COLUMN IF NOT EXISTS role TEXT NOT NULL DEFAULT 'admin';
-ALTER TABLE users ADD COLUMN IF NOT EXISTS active BOOLEAN NOT NULL DEFAULT TRUE;
-ALTER TABLE users ADD COLUMN IF NOT EXISTS session_version INTEGER NOT NULL DEFAULT 0;
-ALTER TABLE users ADD COLUMN IF NOT EXISTS must_change_password BOOLEAN NOT NULL DEFAULT TRUE;
-ALTER TABLE crm_brokers ADD COLUMN IF NOT EXISTS user_id INTEGER UNIQUE REFERENCES users(id);
-ALTER TABLE crm_clients ADD COLUMN IF NOT EXISTS broker_id INTEGER REFERENCES crm_brokers(id);
-ALTER TABLE properties ADD COLUMN IF NOT EXISTS availability TEXT NOT NULL DEFAULT 'disponivel';
-ALTER TABLE properties ADD COLUMN IF NOT EXISTS owner_id INTEGER REFERENCES crm_owners(id) ON DELETE SET NULL;
-ALTER TABLE crm_tasks ADD COLUMN IF NOT EXISTS due_time TEXT NOT NULL DEFAULT '';
-ALTER TABLE crm_tasks ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'tarefa';
-`)
+export function withAuditActor<T>(userId: number, work: () => Promise<T>) {
+  return connection.transaction(async tx => {
+    await tx.execute(sql`select set_config('aig.actor_id', ${String(userId)}, true)`)
+    return transactionContext.run(tx, work)
+  })
+}
 
 export const now = () => new Date().toISOString()
 export const first = async <T>(q: PromiseLike<T[]>) => (await q)[0]

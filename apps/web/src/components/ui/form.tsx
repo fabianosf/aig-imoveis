@@ -23,10 +23,13 @@ export const Label = ({ className, ...p }: React.LabelHTMLAttributes<HTMLLabelEl
 )
 
 export function Field({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
+  const id = React.useId()
+  const control = React.isValidElement<{ id?: string }>(children) ? children : null
+  const controlId = control?.props.id ?? id
   return (
     <div className={cn('grid gap-1.5', className)}>
-      <Label>{label}</Label>
-      {children}
+      <Label htmlFor={control ? controlId : undefined}>{label}</Label>
+      {control ? React.cloneElement(control, { id: controlId }) : children}
     </div>
   )
 }
