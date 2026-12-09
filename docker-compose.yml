@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: aig
       POSTGRES_USER: aig
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aig@2026}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env da raiz}
     ports:
       - "127.0.0.1:5434:5432" # 5434 no host para não colidir com outro Postgres local
     volumes:
@@ -30,7 +30,7 @@ services:
       DATABASE_URL: "" # a conexão vem das variáveis PG* (a senha tem @)
       PGHOST: db
       PGUSER: aig
-      PGPASSWORD: ${POSTGRES_PASSWORD:-aig@2026}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env da raiz}
       PGDATABASE: aig
       UPLOAD_DIR: /data/uploads
     ports:
@@ -46,7 +46,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      PGPASSWORD: ${POSTGRES_PASSWORD:-aig@2026}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env da raiz}
     entrypoint: ["/bin/sh", "-c", "while true; do /bin/sh /backup.sh || exit 1; sleep 86400; done"]
     volumes:
       - ./scripts/backup.sh:/backup.sh:ro

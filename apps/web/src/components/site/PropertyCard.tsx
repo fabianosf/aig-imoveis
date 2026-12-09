@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { Heart, Home } from 'lucide-react'
 import type { Property } from '@/lib/api'
-import { brl, cn, thumb, TYPE_LABEL } from '@/lib/utils'
+import { brl, cn, TYPE_LABEL } from '@/lib/utils'
 import { toggleFavorite, useFavorites } from '@/lib/favorites'
+import { PropertyPhoto } from './PropertyPhoto'
 import { Badge } from '@/components/ui/form'
 
 export const propertyUrl = (p: Pick<Property, 'slug' | 'ref'>) => `/detalhes-do-imovel/${p.slug}/${p.ref}`
@@ -38,9 +39,7 @@ export function PropertyCard({ p }: { p: Property }) {
   return (
     <Link to={propertyUrl(p)} className="group grid content-start gap-3">
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-secondary">
-        {p.photos[0]
-          ? <img src={thumb(p.photos[0], 800)} alt={p.title} loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-105" />
-          : <Placeholder className="size-full" />}
+        <PropertyPhoto src={p.photos[0]} widthHint={800} alt={p.title} loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-105" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent" />
         <div className="absolute left-3 top-3 flex gap-2">
           {p.availability !== 'disponivel' && <Badge>{p.availability === 'reservado' ? 'Reservado' : 'Vendido'}</Badge>}

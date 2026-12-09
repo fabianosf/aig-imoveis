@@ -1,23 +1,24 @@
 import { Hono } from 'hono'
-import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { zValidator } from '@hono/zod-validator'
 import { z } from 'zod'
 import bcrypt from 'bcryptjs'
 import { and, asc, desc, eq, inArray, ilike, or, gte, lte, ne, sql, type SQL } from 'drizzle-orm'
-import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, existsSync, readFileSync, writeFileSync, renameSync, rmSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
-import { extname, join, resolve } from 'node:path'
+import { dirname, extname, join, resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
-import { db, pool, first, now, users, properties, pages, leads, settings, owners } from './db.js'
-import { currentUser, endSession, loginAllowed, loginFailed, requireAuth, startSession } from './auth.js'
+import { fileURLToPath } from 'node:url'
+import { db, pool, first, now, users, properties, pages, leads, settings, owners, clients, deals, withAuditActor } from './db.js'
+import { currentUser, endSession, loginAllowed, loginFailed, loginSucceeded, requireAuth, startSession } from './auth.js'
 import { getSite, injectSeo } from './seo.js'
 import sharp from 'sharp'
 import { secureHeaders } from 'hono/secure-headers'
 import { notifyLead } from './mail.js'
-import { crm } from './crm.js'
+import { bodyLimit } from 'hono/body-limit'
+import { clientSchema, crm } from './crm.js'
 
-const app = new Hono()
+export const app = new Hono()
 app.use('*', secureHeaders({ xFrameOptions: 'SAMEORIGIN', referrerPolicy: 'strict-origin-when-cross-origin', crossOriginResourcePolicy: false, crossOriginOpenerPolicy: false, crossOriginEmbedderPolicy: false }))
 const SITE_URL = (process.env.SITE_URL ?? '').replace(/\/$/, '')
 const UPLOAD_DIR = resolve(process.env.UPLOAD_DIR ?? './uploads')
@@ -28,13 +29,33 @@ const slugify = (s: string) =>
 
 const RESERVED = ['admin', 'api', 'uploads', 'assets', 'busca-de-imoveis', 'venda', 'imoveis', 'favoritos', 'lancamentos', 'lancamentosaig', 'detalhes-do-imovel', 'comparar', 'sitemap.xml', 'robots.txt']
 
+app.use('/api/*', async (c, next) => {
+  if (c.req.path.startsWith('/api/admin') || c.req.path.startsWith('/api/auth')) c.header('Cache-Control', 'no-store')
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(c.req.method)) {
+    const origin = c.req.header('Origin')
+    const crossSite = c.req.header('Sec-Fetch-Site') === 'cross-site'
+    const trusted = new Set([SITE_URL, new URL(c.req.url).origin, process.env.DEV_WEB_ORIGIN])
+    if (crossSite || (origin && !trusted.has(origin) && c.req.header('Sec-Fetch-Site') !== 'same-origin')) {
+      return c.json({ error: 'Origem da solicitação recusada' }, 403)
+    }
+  }
+  await next()
+})
+app.use('/api/*', bodyLimit({
+  maxSize: 9 * 1024 * 1024,
+  onError: c => c.json({ error: 'Arquivo ou solicitação muito grande' }, 413),
+}))
+
 app.onError((err, c) => {
+  const code = (err.cause as { code?: string } | undefined)?.code ?? (err as { code?: string }).code
+  if (code === '23505') return c.json({ error: 'Já existe um registro com esses dados' }, 409)
+  if (code === '23503') return c.json({ error: 'O registro está em uso ou a referência informada não existe' }, 409)
   console.error(err)
   return c.json({ error: 'Erro interno' }, 500)
 })
 
 /* ---------------- uploads ---------------- */
-app.use('/uploads/*', async (c, next) => { await next(); c.header('Cache-Control', 'public, max-age=31536000, immutable') })
+app.use('/uploads/*', async (c, next) => { await next(); if (c.res.ok) c.header('Cache-Control', 'public, max-age=31536000, immutable') })
 // miniaturas sob demanda: /uploads/arquivo.jpg?w=480 (WebP em cache no disco)
 const THUMB_WIDTHS = new Set([480, 800, 1280])
 app.get('/uploads/*', async (c, next) => {
@@ -43,14 +64,26 @@ app.get('/uploads/*', async (c, next) => {
   if (!THUMB_WIDTHS.has(w) || !/^[\w-]+(\/[\w-]+)*\.(jpe?g|png|webp)$/i.test(rel)) return next()
   const src = join(UPLOAD_DIR, rel)
   if (!src.startsWith(UPLOAD_DIR) || !existsSync(src)) return next()
-  const cached = join(UPLOAD_DIR, '.thumbs', String(w), rel.replace(/\//g, '_') + '.webp')
-  if (!existsSync(cached)) {
-    mkdirSync(join(UPLOAD_DIR, '.thumbs', String(w)), { recursive: true })
-    writeFileSync(cached, await sharp(src).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 78 }).toBuffer())
+  const cached = join(UPLOAD_DIR, '.thumbs', String(w), rel + '.webp')
+  try {
+    if (existsSync(cached)) return c.body(await readFile(cached), 200, { 'Content-Type': 'image/webp' })
+    const thumbnail = await sharp(src).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 78 }).toBuffer()
+    mkdirSync(dirname(cached), { recursive: true })
+    const temp = cached + '.' + randomUUID()
+    try {
+      writeFileSync(temp, thumbnail, { flag: 'wx' })
+      renameSync(temp, cached)
+    } finally {
+      rmSync(temp, { force: true })
+    }
+    return c.body(new Uint8Array(thumbnail), 200, { 'Content-Type': 'image/webp' })
+  } catch {
+    return next()
   }
-  return c.body(await readFile(cached), 200, { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=31536000, immutable' })
 })
 app.use('/uploads/*', serveStatic({ root: UPLOAD_DIR, rewriteRequestPath: (p) => p.replace(/^\/uploads/, '') }))
+
+app.get('/uploads/*', c => c.text('Foto não encontrada', 404, { 'Cache-Control': 'no-store' }))
 
 /* ---------------- público ---------------- */
 app.get('/api/health', async (c) => { await pool.query('SELECT 1'); return c.json({ ok: true }) })
@@ -110,9 +143,18 @@ app.get('/api/properties', async (c) => {
   return c.json({ items: items.map(publicProperty), total, page, pages: Math.max(Math.ceil(total / pageSize), 1) })
 })
 
+function missingLegacyPhoto(url: string) {
+  const filename = url.match(/^\/uploads\/imoveis\/(\d+-\d+\.jpg)$/i)?.[1]
+  return Boolean(filename && !existsSync(join(UPLOAD_DIR, 'imoveis', filename)))
+}
+
 function publicProperty(p: typeof properties.$inferSelect) {
   const { ownerId: _ownerId, ...visible } = p
-  return visible
+  return { ...visible, photos: p.photos.filter(url => !missingLegacyPhoto(url)) }
+}
+
+function adminProperty(p: typeof properties.$inferSelect) {
+  return { ...p, missingPhotos: p.photos.filter(missingLegacyPhoto) }
 }
 
 app.get('/api/properties/:ref', async (c) => {
@@ -130,7 +172,7 @@ const leadSchema = z.object({
   email: z.string().trim().email().max(160).optional().or(z.literal('')),
   phone: z.string().trim().max(40).optional(),
   message: z.string().trim().max(4000).optional(),
-  data: z.record(z.string().max(300)).default({}),
+  data: z.record(z.string().max(80), z.string().max(300)).default({}),
   propertyId: z.number().int().optional(),
   website: z.string().optional(), // honeypot
 })
@@ -161,15 +203,17 @@ app.get('/sitemap.xml', async (c) => {
 app.get('/robots.txt', async (c) => c.text(`User-agent: *\nDisallow: /admin\nDisallow: /api\nSitemap: ${SITE_URL}/sitemap.xml\n`))
 
 /* ---------------- auth ---------------- */
-app.post('/api/auth/login', zValidator('json', z.object({ email: z.string().email(), password: z.string().min(1) })), async (c) => {
-  const key = c.req.header('x-forwarded-for')?.split(',')[0]?.trim() || 'local'
+app.post('/api/auth/login', zValidator('json', z.object({ email: z.string().trim().email().max(160), password: z.string().min(1).max(72) })), async (c) => {
+  const remote = process.env.TRUST_PROXY === '1' ? c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim() : undefined
+  const key = remote || c.req.valid('json').email.toLowerCase()
   if (!loginAllowed(key)) return c.json({ error: 'Muitas tentativas. Aguarde 15 minutos.' }, 429)
+  loginFailed(key)
   const { email, password } = c.req.valid('json')
   const u = (await first(db.select().from(users).where(eq(users.email, email.toLowerCase()))))
   if (!u?.active || !(await bcrypt.compare(password, u.passwordHash))) {
-    loginFailed(key)
     return c.json({ error: 'E-mail ou senha inválidos' }, 401)
   }
+  loginSucceeded(key)
   await startSession(c, u)
   return c.json({ id: u.id, email: u.email, name: u.name })
 })
@@ -179,7 +223,11 @@ app.post('/api/auth/password', requireAuth, zValidator('json', z.object({ curren
   const u = await first(db.select().from(users).where(eq(users.id, me.id)))
   if (!u || !(await bcrypt.compare(current, u.passwordHash))) return c.json({ error: 'Senha atual incorreta' }, 400)
   if (await bcrypt.compare(next, u.passwordHash)) return c.json({ error: 'A nova senha deve ser diferente da atual' }, 400)
-  const [updated] = await db.update(users).set({ passwordHash: await bcrypt.hash(next, 12), sessionVersion: u.sessionVersion + 1, mustChangePassword: false }).where(eq(users.id, u.id)).returning()
+  const passwordHash = await bcrypt.hash(next, 12)
+  const [updated] = await withAuditActor(u.id, () => db.update(users).set({
+    passwordHash, sessionVersion: u.sessionVersion + 1, mustChangePassword: false,
+  }).where(and(eq(users.id, u.id), eq(users.sessionVersion, u.sessionVersion))).returning())
+  if (!updated) return c.json({ error: 'A sessão mudou. Entre novamente para alterar sua senha.' }, 409)
   await startSession(c, updated)
   return c.json({ ok: true })
 })
@@ -191,7 +239,6 @@ app.get('/api/auth/me', async (c) => {
 
 /* ---------------- admin ---------------- */
 const admin = new Hono()
-admin.use('*', requireAuth)
 admin.use('*', async (c, next) => {
   const user = await currentUser(c)
   if (!user) return c.json({ error: 'Não autenticado' }, 401)
@@ -199,7 +246,8 @@ admin.use('*', async (c, next) => {
   const path = c.req.path
   const permitted = path.startsWith('/api/admin/crm/') || (c.req.method === 'GET' && (path === '/api/admin/properties' || /^\/api\/admin\/properties\/\d+$/.test(path)))
   if (user.role !== 'admin' && !permitted) return c.json({ error: 'Acesso restrito a administradores' }, 403)
-  await next()
+  if (['GET', 'HEAD', 'OPTIONS'].includes(c.req.method) || path === '/api/admin/crm/whatsapp/send') return next()
+  await withAuditActor(user.id, next)
 })
 admin.route('/crm', crm)
 
@@ -229,21 +277,68 @@ const propertySchema = z.object({
   featured: z.boolean().default(false), launch: z.boolean().default(false), published: z.boolean().default(false),
   availability: z.enum(['disponivel', 'reservado', 'vendido']).default('disponivel'),
   ownerId: z.number().int().positive().nullable().default(null),
-  photos: z.array(z.string().max(500)).max(60).default([]),
+  photos: z.array(z.string().max(500)).max(250).default([]),
   features: z.array(z.string().max(80)).max(40).default([]),
 })
 
-async function newRef() {
-  for (;;) {
-    const ref = String(Math.floor(Date.now() / 1000) + Math.floor(Math.random() * 1000))
-    if (!(await first(db.select({ id: properties.id }).from(properties).where(eq(properties.ref, ref))))) return ref
+const newRef = () => BigInt('0x' + randomUUID().replace(/-/g, '').slice(0, 15)).toString()
+
+const transferSchema = z.discriminatedUnion('resource', [
+  z.object({ resource: z.literal('contatos'), items: z.array(clientSchema).min(1).max(500) }),
+  z.object({ resource: z.literal('imoveis'), items: z.array(propertySchema.extend({
+    ref: z.string().trim().regex(/^[A-Za-z0-9_-]{1,100}$/).optional(),
+  })).min(1).max(500) }),
+])
+
+admin.get('/export/:resource', async c => {
+  const resource = c.req.param('resource')
+  const tables = { contatos: clients, imoveis: properties, leads, oportunidades: deals } as const
+  if (!Object.hasOwn(tables, resource)) return c.json({ error: 'Exportação não disponível' }, 404)
+  const table = tables[resource as keyof typeof tables]
+  const items = await db.select().from(table).orderBy(asc(table.id))
+  c.header('Content-Disposition', `attachment; filename="aig-${resource}.json"`)
+  return c.json({ resource, items })
+})
+
+admin.post('/import', zValidator('json', transferSchema, (result, c) => {
+  if (!result.success) {
+    const issue = result.error.issues[0]
+    return c.json({ error: `Arquivo inválido em ${issue.path.join('.') || 'raiz'}: ${issue.message}` }, 400)
   }
-}
+}), async c => {
+  const body = c.req.valid('json')
+  const stamp = now()
+  const count = await db.transaction(async tx => {
+    if (body.resource === 'imoveis') {
+      const values = body.items.map(item => ({
+        ...item, ref: item.ref ?? newRef(), slug: slugify(item.slug || item.title) || 'imovel',
+        published: false, createdAt: stamp, updatedAt: stamp,
+      }))
+      return (await tx.insert(properties).values(values).onConflictDoNothing({ target: properties.ref }).returning({ id: properties.id })).length
+    }
+    await tx.execute(sql`select pg_advisory_xact_lock(174594102)`)
+    const existing = await tx.select({ email: clients.email, phone: clients.phone }).from(clients)
+    const emails = new Set(existing.map(row => row.email.trim().toLowerCase()).filter(Boolean))
+    const phones = new Set(existing.map(row => row.phone.replace(/\D/g, '')).filter(Boolean))
+    const values = body.items.filter(item => {
+      const phone = item.phone.replace(/\D/g, '')
+      if ((item.email && emails.has(item.email)) || (phone && phones.has(phone))) return false
+      if (item.email) emails.add(item.email)
+      if (phone) phones.add(phone)
+      return true
+    }).map(item => ({ ...item, createdAt: stamp }))
+    return values.length ? (await tx.insert(clients).values(values).returning({ id: clients.id })).length : 0
+  })
+  return c.json({ imported: count, skipped: body.items.length - count }, 201)
+})
 
 admin.get('/properties', async (c) => {
   const q = c.req.query()
   const w: (SQL | undefined)[] = []
-  if (q.q) { const t = `%${q.q.trim()}%`; w.push(or(ilike(properties.title, t), ilike(properties.ref, t), ilike(properties.neighborhood, t))) }
+  if (q.q) { const t = `%${q.q.trim()}%`; w.push(or(ilike(properties.title, t), ilike(properties.ref, t), ilike(properties.neighborhood, t), ilike(properties.city, t))) }
+  if (q.purpose === 'venda' || q.purpose === 'aluguel') w.push(eq(properties.purpose, q.purpose))
+  if (q.availability === 'disponivel' || q.availability === 'reservado' || q.availability === 'vendido') w.push(eq(properties.availability, q.availability))
+  if (q.type) w.push(eq(properties.type, q.type))
   if (q.status === 'publicado') w.push(eq(properties.published, true))
   if (q.status === 'rascunho') w.push(eq(properties.published, false))
   if (q.incomplete === '1') w.push(or(sql`jsonb_array_length(${properties.photos}) = 0`, sql`${properties.price} IS NULL`))
@@ -251,16 +346,16 @@ admin.get('/properties', async (c) => {
   const page = Math.max(Number(q.page) || 1, 1), size = 20
   const total = (await first(db.select({ n: sql<number>`count(*)::int` }).from(properties).where(where)))!.n
   const items = (await db.select().from(properties).where(where).orderBy(desc(properties.updatedAt), desc(properties.id)).limit(size).offset((page - 1) * size))
-  return c.json({ items, total, page, pages: Math.max(Math.ceil(total / size), 1) })
+  return c.json({ items: items.map(adminProperty), total, page, pages: Math.max(Math.ceil(total / size), 1) })
 })
 admin.get('/properties/:id', async (c) => {
   const p = (await first(db.select().from(properties).where(eq(properties.id, Number(c.req.param('id'))))))
-  return p ? c.json(p) : c.json({ error: 'Não encontrado' }, 404)
+  return p ? c.json(adminProperty(p)) : c.json({ error: 'Não encontrado' }, 404)
 })
 admin.post('/properties', zValidator('json', propertySchema), async (c) => {
   const b = c.req.valid('json')
   if (b.ownerId && !await first(db.select({ id: owners.id }).from(owners).where(eq(owners.id, b.ownerId)))) return c.json({ error: 'Proprietário não encontrado' }, 400)
-  const row = (await first(db.insert(properties).values({ ...b, ref: await newRef(), slug: slugify(b.slug || b.title) || 'imovel', createdAt: now(), updatedAt: now() }).returning()))
+  const row = (await first(db.insert(properties).values({ ...b, ref: newRef(), slug: slugify(b.slug || b.title) || 'imovel', createdAt: now(), updatedAt: now() }).returning()))
   return c.json(row, 201)
 })
 admin.put('/properties/:id', zValidator('json', propertySchema), async (c) => {
@@ -316,9 +411,17 @@ admin.delete('/pages/:id', async (c) => {
   return c.json({ ok: true })
 })
 
+admin.post('/leads', zValidator('json', leadSchema), async c => {
+  const { website: _website, ...body } = c.req.valid('json')
+  if (!body.name || (!body.email && !body.phone)) return c.json({ error: 'Informe nome e e-mail ou telefone' }, 400)
+  const row = await first(db.insert(leads).values({ ...body, email: body.email || null, createdAt: now() }).returning())
+  return c.json(row, 201)
+})
+
 admin.get('/leads', async (c) => {
   const q = c.req.query()
   const w: (SQL | undefined)[] = []
+  if (q.q?.trim()) { const t = `%${q.q.trim()}%`; w.push(or(ilike(leads.name, t), ilike(leads.email, t), ilike(leads.phone, t))) }
   if (q.status) w.push(eq(leads.status, q.status))
   if (q.type) w.push(eq(leads.type, q.type))
   const where = w.length ? and(...w) : undefined
@@ -335,7 +438,7 @@ admin.patch('/leads/:id', zValidator('json', z.object({ status: z.enum(['novo', 
 admin.delete('/leads/:id', async (c) => { await db.delete(leads).where(eq(leads.id, Number(c.req.param('id')))); return c.json({ ok: true }) })
 
 admin.get('/settings', async (c) => c.json((await getSite())))
-admin.put('/settings', zValidator('json', z.record(z.string().max(1000))), async (c) => {
+admin.put('/settings', zValidator('json', z.record(z.string().max(80), z.string().max(1000))), async (c) => {
   const value = { ...(await getSite()), ...c.req.valid('json') }
   await db.insert(settings).values({ key: 'site', value }).onConflictDoUpdate({ target: settings.key, set: { value } })
   return c.json(value)
@@ -351,17 +454,27 @@ admin.post('/upload', async (c) => {
   if (f.size > 8 * 1024 * 1024) return c.json({ error: 'Máximo de 8 MB por imagem' }, 400)
   const name = `${randomUUID()}${ext}`
   // limita a 1600px de largura (fotos de celular costumam ter 4000px+)
-  const buf = await sharp(Buffer.from(await f.arrayBuffer())).rotate().resize({ width: 1600, withoutEnlargement: true }).toBuffer()
-  writeFileSync(join(UPLOAD_DIR, name), buf)
+  let buf: Buffer
+  try {
+    const image = sharp(Buffer.from(await f.arrayBuffer()), { limitInputPixels: 40_000_000 }).rotate().resize({ width: 1600, withoutEnlargement: true })
+    buf = await (ext === '.jpg' ? image.jpeg() : ext === '.png' ? image.png() : image.webp()).toBuffer()
+  } catch {
+    return c.json({ error: 'Imagem inválida ou acima do limite de dimensões' }, 400)
+  }
+  writeFileSync(join(UPLOAD_DIR, name), buf, { flag: 'wx' })
   return c.json({ url: `/uploads/${name}` })
 })
 app.route('/api/admin', admin)
 app.all('/api/*', (c) => c.json({ error: 'Rota não encontrada' }, 404))
 
 /* ---------------- front (produção) ---------------- */
-const DIST = resolve(process.cwd(), '../web/dist')
+const DIST = fileURLToPath(new URL('../../web/dist/', import.meta.url))
+let serveWebAssets: ReturnType<typeof serveStatic> | undefined
 app.use('*', async (c, next) => {
-  if (extname(c.req.path)) return serveStatic({ root: '../web/dist' })(c, next)
+  if (extname(c.req.path) && existsSync(DIST)) {
+    serveWebAssets ??= serveStatic({ root: DIST })
+    return serveWebAssets(c, next)
+  }
   await next()
 })
 app.get('*', async (c) => {
@@ -370,5 +483,3 @@ app.get('*', async (c) => {
   return c.html(await injectSeo(readFileSync(index, 'utf-8'), c.req.path))
 })
 
-const port = Number(process.env.PORT ?? 3000)
-serve({ fetch: app.fetch, port }, () => console.log(`API em http://localhost:${port}`))

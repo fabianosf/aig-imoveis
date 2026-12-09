@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, FileText, Home, Inbox, LayoutDashboard, LogOut, Settings, Users } from 'lucide-react'
+import { ArrowLeft, FileText, Home, Inbox, LayoutDashboard, LogOut, Settings, Users, CalendarDays, Target, ChartNoAxesCombined, Contact, MessageCircle, ClipboardList, Banknote, FolderLock, Shield, Upload, ListTodo, CalendarCheck, Percent, Menu } from 'lucide-react'
 import { api, type SiteSettings } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Card, Field, Input, Textarea } from '@/components/ui/form'
+import { AuditPage, CommissionsPage, DocumentsPage, FinancePage, TeamsPage, TransferPage, WhatsAppCloudPanel } from './Operations'
 import { PageTitle } from './shared'
 import { PropertiesList, PropertyForm } from './Properties'
 import { PageEditor, PagesList } from './Pages'
 import Leads from './Leads'
 import Crm from './Crm'
+import { CommercialOverview, WhatsAppDirectory } from './CommercialOverview'
 
 function Login({ onDone }: { onDone: () => void }) {
   const [email, setEmail] = useState(''), [password, setPassword] = useState(''), [err, setErr] = useState('')
@@ -39,11 +41,20 @@ function Dashboard() {
   )
   return (
     <>
-      <PageTitle>Painel</PageTitle>
+      <section className="relative isolate mb-6 overflow-hidden rounded-2xl bg-ink px-6 py-8 text-white sm:px-8">
+        <img src="/aig-fachada.webp" alt="" className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover object-center sm:w-3/4" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/95 to-ink/45" />
+        <h1 className="text-3xl font-extrabold">Dashboard</h1>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link to="/admin/leads" className="rounded-lg bg-white px-4 py-2 text-sm font-bold text-ink">Abrir leads</Link>
+          <Link to="/admin/crm/negociacoes" className="rounded-lg border border-white/50 bg-ink/50 px-4 py-2 text-sm font-semibold">Ver oportunidades</Link>
+        </div>
+      </section>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {card('Contatos novos', data?.leadsNovos)}{card('Imóveis publicados', data?.imoveisPublicados)}{card('Imóveis em rascunho', data?.imoveisRascunho)}
         {card('Publicados sem foto', data?.publicadosSemFoto, true)}{card('Publicados sem preço', data?.publicadosSemPreco, true)}{card('Total de contatos', data?.leadsTotal)}
       </div>
+      <CommercialOverview />
     </>
   )
 }
@@ -100,6 +111,7 @@ function SettingsPage() {
 export default function AdminApp() {
   const qc = useQueryClient()
   const nav = useNavigate()
+  const [menuOpen, setMenuOpen] = useState(false)
   const { data: me, isLoading } = useQuery({ queryKey: ['me'], queryFn: () => api<{ name: string; role: 'admin' | 'corretor'; brokerId: number | null; mustChangePassword: boolean }>('/api/auth/me'), retry: false })
   if (isLoading) return null
   if (!me) return <Login onDone={() => qc.invalidateQueries({ queryKey: ['me'] })} />
@@ -109,34 +121,77 @@ export default function AdminApp() {
   </div>
 
   const isAdmin = me.role === 'admin'
-  const links = [
-    ...(isAdmin ? [['/admin', 'Painel', LayoutDashboard] as const] : []),
-    ['/admin/imoveis', 'Imóveis', Home] as const,
-    ...(isAdmin ? [['/admin/paginas', 'Páginas', FileText] as const, ['/admin/contatos', 'Contatos', Inbox] as const] : []),
-    ['/admin/crm', 'CRM', Users] as const, ['/admin/configuracoes', 'Configurações', Settings] as const,
+  const sections = [
+    { title: 'Comercial', links: [
+      ['/admin', 'Dashboard', LayoutDashboard],
+      ['/admin/crm/negociacoes', 'Oportunidades', Target],
+      ['/admin/imoveis', 'Imóveis', Home],
+      ['/admin/crm/clientes', 'Contatos', Contact],
+      ...(isAdmin ? [['/admin/leads', 'Leads', Inbox] as const] : []),
+      ['/admin/whatsapp', 'WhatsApp', MessageCircle],
+    ] as const },
+    { title: 'Operação', links: [
+      ['/admin/crm/agenda', 'Agenda', CalendarDays],
+      ['/admin/crm/visitas', 'Visitas', CalendarCheck],
+      ['/admin/crm/tarefas', 'Tarefas', ListTodo],
+      ['/admin/crm/atendimentos', 'Atendimentos', ClipboardList],
+      ['/admin/documentos', 'Documentos', FolderLock],
+      ...(isAdmin ? [
+        ['/admin/crm/corretores', 'Corretores', Users] as const,
+        ['/admin/crm/proprietarios', 'Proprietários', Users] as const,
+        ['/admin/equipes', 'Equipes', Users] as const,
+        ['/admin/financeiro', 'Financeiro', Banknote] as const,
+        ['/admin/comissoes', 'Comissões', Percent] as const,
+      ] : []),
+    ] as const },
+    { title: 'Gestão', links: [
+      ['/admin/crm/relatorios', 'Relatórios', ChartNoAxesCombined],
+      ...(isAdmin ? [
+        ['/admin/dados', 'Importação e exportação', Upload] as const,
+        ['/admin/auditoria', 'Auditoria', Shield] as const,
+        ['/admin/paginas', 'Páginas do site', FileText] as const,
+      ] : []),
+      ['/admin/configuracoes', 'Configurações', Settings],
+    ] as const },
   ]
   return (
     <div className="min-h-screen bg-secondary md:flex">
-      <aside className="bg-ink p-4 text-white md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0">
-        <img src="/logo.png" alt="AIG Imóveis" className="mb-4 h-14" />
-        <nav className="flex gap-1 overflow-x-auto md:grid">
-          {links.map(([to, label, Icon]) => (
-            <NavLink key={to} to={to} end={to === '/admin'} className={({ isActive }) => cn('flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold hover:bg-ink-2', isActive && 'bg-primary hover:bg-primary')}><Icon className="size-4" />{label}</NavLink>
-          ))}
+      <aside className="bg-ink p-4 text-white md:sticky md:top-0 md:h-screen md:overflow-y-auto md:w-64 md:shrink-0">
+        <div className="flex items-center justify-between md:mb-5">
+          <Link to="/admin" onClick={() => setMenuOpen(false)}><img src="/logo.png" alt="AIG Imóveis" className="h-12" /></Link>
+          <button type="button" className="rounded p-2 text-white hover:bg-ink-2 md:hidden" aria-label="Menu do CRM" aria-expanded={menuOpen} aria-controls="crm-nav" onClick={() => setMenuOpen(!menuOpen)}><Menu /></button>
+        </div>
+        <nav id="crm-nav" className={cn('mt-4 gap-4 md:mt-0 md:grid', menuOpen ? 'grid' : 'hidden')} aria-label="Menu administrativo">
+          {sections.map(section => <div key={section.title} className="grid gap-1">
+            <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-white/60">{section.title}</p>
+            {section.links.map(([to, label, Icon]) => (
+              <NavLink key={to} to={to} end={to === '/admin'} onClick={() => setMenuOpen(false)} className={({ isActive }) => cn('flex items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold hover:bg-ink-2', isActive && 'bg-primary text-white hover:bg-primary')}><Icon className="size-4 shrink-0" />{label}</NavLink>
+            ))}
+          </div>)}
           <Link to="/" className="flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold hover:bg-ink-2"><ArrowLeft className="size-4" />Voltar ao site</Link>
           <button className="flex items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-semibold hover:bg-ink-2 cursor-pointer" onClick={async () => { await api('/api/auth/logout', { method: 'POST' }); qc.removeQueries(); nav('/admin') }}><LogOut className="size-4" />Sair</button>
         </nav>
       </aside>
       <main className="min-w-0 flex-1 p-4 md:p-8">
+        <header className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-white px-5 py-3"><span className="text-sm font-bold text-muted-foreground">AIG IMÓVEIS / CRM</span><span className="text-sm font-semibold">{me.name} · {isAdmin ? 'Administrador' : 'Corretor'}</span></header>
         <Routes>
-          <Route index element={isAdmin ? <Dashboard /> : <Navigate to="/admin/crm" replace />} />
+          <Route index element={isAdmin ? <Dashboard /> : <CommercialOverview />} />
           <Route path="imoveis" element={<PropertiesList readOnly={!isAdmin} />} />
           <Route path="imoveis/novo" element={isAdmin ? <PropertyForm /> : <Navigate to="/admin/imoveis" replace />} />
           <Route path="imoveis/:id" element={<PropertyForm readOnly={!isAdmin} />} />
           {isAdmin && <Route path="paginas" element={<PagesList />} />}
           {isAdmin && <Route path="paginas/:id" element={<PageEditor />} />}
-          {isAdmin && <Route path="contatos" element={<Leads />} />}
-          <Route path="crm" element={<Crm user={me} />} />
+          {isAdmin && <Route path="leads" element={<Leads />} />}
+          <Route path="contatos" element={<Navigate to={isAdmin ? "/admin/leads" : "/admin/crm/clientes"} replace />} />
+          <Route path="crm" element={<Navigate to="/admin/crm/clientes" replace />} />
+          <Route path="crm/:section" element={<Crm user={me} />} />
+          <Route path="whatsapp" element={<><PageTitle>WhatsApp</PageTitle>{isAdmin && <WhatsAppCloudPanel />}<WhatsAppDirectory /></>} />
+          <Route path="documentos" element={<DocumentsPage admin={isAdmin} />} />
+          {isAdmin && <Route path="equipes" element={<TeamsPage />} />}
+          {isAdmin && <Route path="financeiro" element={<FinancePage />} />}
+          {isAdmin && <Route path="comissoes" element={<CommissionsPage />} />}
+          {isAdmin && <Route path="auditoria" element={<AuditPage />} />}
+          {isAdmin && <Route path="dados" element={<TransferPage />} />}
           <Route path="configuracoes" element={isAdmin ? <SettingsPage /> : <PasswordCard />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Routes>

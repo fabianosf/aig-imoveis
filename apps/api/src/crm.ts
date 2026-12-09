@@ -3,11 +3,14 @@ import { zValidator } from '@hono/zod-validator'
 import { z } from 'zod'
 import bcrypt from 'bcryptjs'
 import { and, asc, desc, eq, ne, or, sql } from 'drizzle-orm'
+import { whatsappCloud } from './whatsapp-cloud.js'
+import { operations } from './operations.js'
 import { currentUser } from './auth.js'
 import { brokers, clients, db, deals, first, interactions, leads, now, owners, properties, tasks, users } from './db.js'
 
 type User = NonNullable<Awaited<ReturnType<typeof currentUser>>>
-export const crm = new Hono<{ Variables: { user: User } }>()
+export type CrmEnvironment = { Variables: { user: User } }
+export const crm = new Hono<CrmEnvironment>()
 crm.use('*', async (c, next) => {
   const user = await currentUser(c)
   if (!user) return c.json({ error: 'Não autenticado' }, 401)
@@ -22,7 +25,7 @@ const contact = {
   phone: z.string().trim().max(40),
 }
 const nullableId = z.number().int().positive().nullable()
-const clientSchema = z.object({ ...contact, brokerId: nullableId.default(null) })
+export const clientSchema = z.object({ ...contact, brokerId: nullableId.default(null) })
 const brokerSchema = z.object({ ...contact, creci: z.string().trim().max(80) })
 const ownerSchema = z.object({ ...contact, notes: z.string().trim().max(4000) })
 const relations = { clientId: z.number().int().positive(), brokerId: nullableId }
@@ -35,10 +38,13 @@ const taskSchema = z.object({
   ...relations, title: z.string().trim().min(1).max(200), dueDate: date, done: z.boolean(),
   dueTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).or(z.literal('')).default(''),
   kind: z.enum(['tarefa', 'visita']).default('tarefa'),
+  propertyRef: z.string().trim().max(100).optional(),
+  location: z.string().trim().max(240).default(''),
 })
+const dealStatus = z.enum(['aberta', 'visita', 'proposta', 'ganha', 'perdida'])
 const dealSchema = z.object({
   ...relations, title: z.string().trim().min(1).max(200), propertyRef: z.string().trim().max(100),
-  status: z.enum(['aberta', 'visita', 'proposta', 'ganha', 'perdida']), notes: z.string().trim().max(4000),
+  status: dealStatus, notes: z.string().trim().max(4000),
 })
 const password = z.string().min(12).refine((value) => Buffer.byteLength(value, 'utf8') <= 72, 'A senha deve ter no máximo 72 bytes')
 const accountSchema = z.object({ email: z.string().trim().toLowerCase().email().max(160), password })
@@ -193,15 +199,25 @@ crm.post('/interactions', zValidator('json', interactionSchema), async (c) => {
 
 crm.get('/tasks', async (c) => {
   const user = c.get('user')
-  const rows = await db.select({ task: tasks }).from(tasks).innerJoin(clients, eq(tasks.clientId, clients.id))
+  const rows = await db.select({ task: tasks, propertyRef: properties.ref }).from(tasks).innerJoin(clients, eq(tasks.clientId, clients.id)).leftJoin(properties, eq(tasks.propertyId, properties.id))
     .where(and(visibleClient(user), adminOnly(user) ? undefined : eq(tasks.brokerId, user.brokerId!)))
     .orderBy(asc(tasks.done), asc(tasks.dueDate), asc(tasks.dueTime), desc(tasks.id))
-  return c.json(rows.map((r) => r.task))
+  return c.json(rows.map(({ task, propertyRef }) => ({ ...task, propertyRef: propertyRef ?? '' })))
 })
+async function taskValues(body: z.infer<typeof taskSchema>) {
+  const { propertyRef, ...values } = body
+  if (propertyRef === undefined) return values
+  if (propertyRef === '') return { ...values, propertyId: null }
+  const property = await first(db.select({ id: properties.id }).from(properties).where(eq(properties.ref, propertyRef)))
+  return property ? { ...values, propertyId: property.id } : null
+}
+
 crm.post('/tasks', zValidator('json', taskSchema), async (c) => {
   const user = c.get('user'), body = c.req.valid('json')
   if (!await validRelations(user, body.clientId, body.brokerId)) return c.json({ error: 'Cliente ou corretor inválido' }, 400)
-  return c.json(await first(db.insert(tasks).values({ ...body, createdAt: now() }).returning()), 201)
+  const values = await taskValues(body)
+  if (!values) return c.json({ error: 'Código de imóvel não encontrado' }, 400)
+  return c.json(await first(db.insert(tasks).values({ ...values, createdAt: now() }).returning()), 201)
 })
 crm.put('/tasks/:id', zValidator('json', taskSchema), async (c) => {
   const user = c.get('user'), body = c.req.valid('json')
@@ -213,7 +229,9 @@ crm.put('/tasks/:id', zValidator('json', taskSchema), async (c) => {
   ))
   const old = await first(db.select().from(tasks).where(where))
   if (!old || (!adminOnly(user) && !await validRelations(user, old.clientId, old.brokerId))) return c.json({ error: 'Tarefa não encontrada' }, 404)
-  const row = await first(db.update(tasks).set(body).where(where).returning())
+  const values = await taskValues(body)
+  if (!values) return c.json({ error: 'Código de imóvel não encontrado' }, 400)
+  const row = await first(db.update(tasks).set(values).where(where).returning())
   return row ? c.json(row) : c.json({ error: 'Tarefa não encontrada' }, 404)
 })
 
@@ -251,6 +269,17 @@ crm.put('/deals/:id', zValidator('json', dealSchema), async (c) => {
   return row ? c.json(row) : c.json({ error: 'Negociação não encontrada' }, 404)
 })
 
+crm.patch('/deals/:id/stage', zValidator('json', z.object({ status: dealStatus })), async c => {
+  const user = c.get('user')
+  const scope = adminOnly(user) ? undefined : and(
+    eq(deals.brokerId, user.brokerId!),
+    sql`exists (select 1 from crm_clients where id = ${deals.clientId} and broker_id = ${user.brokerId})`,
+  )
+  const row = await first(db.update(deals).set(c.req.valid('json'))
+    .where(and(eq(deals.id, id(c.req.param('id'))), scope)).returning({ id: deals.id }))
+  return row ? c.json(row) : c.json({ error: 'Negociação não encontrada' }, 404)
+})
+
 crm.get('/reports', async (c) => {
   const user = c.get('user')
   const stages = await db.select({ status: deals.status, count: sql<number>`count(*)::int` }).from(deals)
@@ -265,3 +294,6 @@ crm.get('/reports', async (c) => {
     .from(deals).innerJoin(brokers, eq(deals.brokerId, brokers.id)).groupBy(brokers.id, deals.status).orderBy(asc(brokers.name))
   return c.json({ stages, leads: totalLeads?.count ?? 0, popular, byBroker })
 })
+
+crm.route('/', operations)
+crm.route('/whatsapp', whatsappCloud)

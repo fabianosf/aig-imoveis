@@ -4,8 +4,9 @@ import { useQuery } from '@tanstack/react-query'
 import { Bath, BedDouble, Car, ChevronLeft, ChevronRight, MessageCircle, Ruler } from 'lucide-react'
 import { api, type Property } from '@/lib/api'
 import { useSite, useTitle } from '@/lib/hooks'
-import { brl, cn, thumb, TYPE_LABEL } from '@/lib/utils'
-import { FavoriteButton, Placeholder, PropertyCard } from '@/components/site/PropertyCard'
+import { brl, cn, TYPE_LABEL } from '@/lib/utils'
+import { FavoriteButton, PropertyCard } from '@/components/site/PropertyCard'
+import { PropertyPhoto } from '@/components/site/PropertyPhoto'
 import { LeadForm } from '@/components/site/LeadForm'
 import { Card } from '@/components/ui/form'
 import { buttonVariants } from '@/components/ui/button'
@@ -21,6 +22,7 @@ export default function PropertyDetail() {
   if (isError || !p) return <NotFound />
 
   const photos = p.photos
+  const photoIndex = Math.min(i, Math.max(0, photos.length - 1))
   const go = (d: number) => setI((x) => (x + d + photos.length) % photos.length)
   const msg = `Olá! Tenho interesse no imóvel "${p.title}" (cód. ${p.ref}).`
   const stat = (Icon: typeof BedDouble, v: number | null, l: string) => v ? (
@@ -33,7 +35,7 @@ export default function PropertyDetail() {
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
         <div className="grid content-start gap-6">
           <div className="relative overflow-hidden rounded-xl bg-secondary">
-            {photos.length ? <img src={thumb(photos[i], 1280)} alt={`${p.title} - foto ${i + 1}`} className="aspect-[16/10] w-full object-cover" /> : <Placeholder className="aspect-[16/10] w-full" />}
+            <PropertyPhoto src={photos[photoIndex]} widthHint={1280} alt={`${p.title} - foto ${photoIndex + 1}`} className="aspect-[16/10] w-full object-cover" />
             {photos.length > 1 && (<>
               <button aria-label="Anterior" onClick={() => go(-1)} className="absolute left-3 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 cursor-pointer"><ChevronLeft /></button>
               <button aria-label="Próxima" onClick={() => go(1)} className="absolute right-3 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 cursor-pointer"><ChevronRight /></button>
@@ -42,7 +44,7 @@ export default function PropertyDetail() {
           </div>
           {photos.length > 1 && (
             <div className="flex gap-2 overflow-x-auto pb-1">
-              {photos.map((u, k) => <button key={u} onClick={() => setI(k)} className={`size-20 shrink-0 overflow-hidden rounded-lg border-2 cursor-pointer ${k === i ? 'border-primary' : 'border-transparent'}`}><img src={thumb(u, 480)} alt="" loading="lazy" className="size-full object-cover" /></button>)}
+              {photos.map((u, k) => <button key={u} onClick={() => setI(k)} className={`size-20 shrink-0 overflow-hidden rounded-lg border-2 cursor-pointer ${k === photoIndex ? 'border-primary' : 'border-transparent'}`}><PropertyPhoto src={u} widthHint={480} alt="" loading="lazy" className="size-full object-cover" /></button>)}
             </div>
           )}
           <div>

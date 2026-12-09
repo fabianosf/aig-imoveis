@@ -1,3 +1,4 @@
+import { resolve } from 'node:path'
 import bcrypt from 'bcryptjs'
 import { existsSync, readFileSync } from 'node:fs'
 import { eq } from 'drizzle-orm'
@@ -120,6 +121,9 @@ async function main() {
   const email = (process.env.ADMIN_EMAIL ?? '').toLowerCase()
   const pass = process.env.ADMIN_PASSWORD ?? ''
   if (email && pass && !(await first(db.select().from(users).where(eq(users.email, email))))) {
+    if (pass.length < 12 || Buffer.byteLength(pass) > 72 || /troque|change.me/i.test(pass)) {
+      throw new Error('Defina uma senha provisória única para ADMIN_PASSWORD, entre 12 caracteres e 72 bytes')
+    }
     await db.insert(users).values({ email, name: 'Administrador', passwordHash: await bcrypt.hash(pass, 12) })
     console.log('Admin criado:', email)
   }
@@ -132,7 +136,15 @@ async function main() {
     await db.insert(pages).values({ ...p, menuGroup: p.menuGroup ?? null, menuLabel: p.menuLabel ?? null, published: true, updatedAt: now() }); np++
   }
   // imóveis importados do sitemap do site antigo (sem preço/fotos: completar pelo painel)
-  const demo = process.env.SEED_DEMO === '1'
+  if (process.env.SEED_LEGACY_CATALOG !== '1') {
+    console.log(`Seed ok: ${np} páginas novas.`)
+    return
+  }
+  const uploadDir = resolve(process.env.UPLOAD_DIR ?? './uploads')
+  const photoExists = (url: string) => {
+    const path = url.match(/^\/uploads\/([\w/-]+\.(jpg|jpeg|png|webp))$/i)?.[1]
+    return Boolean(path && existsSync(resolve(uploadDir, path)))
+  }
   const list = JSON.parse(readFileSync(new URL('../seed/properties-slugs.json', import.meta.url), 'utf-8')) as { ref: string; slug: string; title: string; type: string; city: string | null; bedrooms: number | null }[]
   // preço, descrição, bairro e foto principal coletados do site antigo (script_aig/scrape_properties.py)
   type Scraped = { description?: string; price?: number | null; neighborhood?: string; city?: string; photo?: string }
@@ -142,16 +154,20 @@ async function main() {
   const galleryUrl = new URL('../seed/properties-gallery.json', import.meta.url)
   const gallery: Record<string, Gallery> = existsSync(galleryUrl) ? JSON.parse(readFileSync(galleryUrl, 'utf-8')) : {}
   let ni = 0, nu = 0
-  for (const [i, p] of list.entries()) {
+  for (const p of list) {
     const s = scraped[p.ref] ?? {}
     const g = gallery[p.ref] ?? {}
+    const photos = [...new Set([...(g.photos ?? []), s.photo ?? `/uploads/imoveis/${p.ref}.jpg`])].filter(photoExists)
     const existing = await first(db.select().from(properties).where(eq(properties.ref, p.ref)))
     if (existing) {
       // só completa campos vazios, nunca sobrescreve o que o dono editou no painel
       const patch: Partial<typeof existing> = {}
       // a galeria completa só substitui a lista se ainda for a foto única importada
-      if (g.photos && g.photos.length > 1 && existing.photos.length <= 1 && (!existing.photos[0] || existing.photos[0] === s.photo)) patch.photos = g.photos
-      else if (!existing.photos.length && s.photo) patch.photos = [s.photo]
+      const cover = existing.photos[0]
+      if (!cover || (cover.startsWith('/uploads/imoveis/') && !photoExists(cover))) {
+        const available = existing.photos.find(photoExists) ?? photos[0]
+        if (available) patch.photos = [...new Set([available, ...existing.photos, ...photos])]
+      } else if (photos.length > existing.photos.length && existing.photos.length <= 1 && (!existing.photos[0] || existing.photos[0] === s.photo)) patch.photos = photos
       for (const k of ['bedrooms', 'bathrooms', 'parking', 'areaBuilt', 'areaLand'] as const) if (existing[k] == null && g[k]) patch[k] = g[k]
       if (!existing.features.length && g.features?.length) patch.features = g.features
       if (existing.price == null && s.price) patch.price = s.price
@@ -161,13 +177,13 @@ async function main() {
       if (Object.keys(patch).length) { await db.update(properties).set({ ...patch, updatedAt: now() }).where(eq(properties.id, existing.id)); nu++ }
       continue
     }
-    const complete = !!(s.photo && s.price)
+    const complete = photos.length > 0 && Boolean(s.price)
     await db.insert(properties).values({
       ...p, city: p.city ?? s.city ?? null, neighborhood: s.neighborhood ?? null, price: s.price ?? null,
-      description: s.description ?? '', photos: g.photos?.length ? g.photos : s.photo ? [s.photo] : [], purpose: 'venda',
+      description: s.description ?? '', photos, purpose: 'venda',
       bedrooms: g.bedrooms ?? p.bedrooms, bathrooms: g.bathrooms ?? null, parking: g.parking ?? null, areaBuilt: g.areaBuilt ?? null, areaLand: g.areaLand ?? null, features: g.features ?? [],
-      featured: FEATURED_REFS.includes(p.ref), launch: demo ? i < 6 : LAUNCH_REFS.includes(p.ref),
-      published: demo || complete, createdAt: now(), updatedAt: now(),
+      featured: FEATURED_REFS.includes(p.ref), launch: LAUNCH_REFS.includes(p.ref),
+      published: complete, createdAt: now(), updatedAt: now(),
     }); ni++
   }
   console.log(`Seed ok: ${np} páginas novas, ${ni} imóveis novos, ${nu} imóveis completados.`)
