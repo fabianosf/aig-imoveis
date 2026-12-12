@@ -34,18 +34,18 @@ test -f apps/api/.env
 git diff --quiet
 git diff --cached --quiet
 
-mkdir -p backups
-chmod 700 backups
+mkdir -p "$HOME/aig-backups"
+chmod 700 "$HOME/aig-backups"
 umask 077
 
 STAMP=$(date +%Y%m%d-%H%M%S)
 
 docker compose exec -T db pg_dump -U aig -d aig -Fc \
-    > "backups/banco-$STAMP.dump"
+    > "${HOME}/aig-backups/banco-$STAMP.dump"
 
-test -s "backups/banco-$STAMP.dump"
+test -s "${HOME}/aig-backups/banco-$STAMP.dump"
 
-tar -czf "backups/fotos-$STAMP.tar.gz" apps/api/uploads
+tar -czf "${HOME}/aig-backups/fotos-$STAMP.tar.gz" apps/api/uploads
 
 echo "Backup concluido."
 REMOTE
