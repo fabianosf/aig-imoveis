@@ -8,3 +8,20 @@ script_aig/aig_mirror
 script_aig/aig_mirror.zip
 script_aig/venv
 *.log
+
+# Arquivos locais e privados
+.venv*
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+apps/api/uploads/
+apps/api/data/
+backups/
+*.zip
+*.dump
+*.log
