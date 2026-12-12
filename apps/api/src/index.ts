@@ -153,7 +153,11 @@ function publicProperty(p: typeof properties.$inferSelect) {
   return { ...visible, photos: p.photos.filter(url => !missingLegacyPhoto(url)) }
 }
 
-function adminProperty(p: typeof properties.$inferSelect) {
+function adminProperty(p: typeof properties.$inferSelect, fullAccess = true) {
+  if (!fullAccess) {
+    const { address, keyCode, internalNotes, ownerId, ...visible } = p
+    return { ...visible, missingPhotos: p.photos.filter(missingLegacyPhoto) }
+  }
   return { ...p, missingPhotos: p.photos.filter(missingLegacyPhoto) }
 }
 
@@ -337,6 +341,7 @@ admin.post('/import', zValidator('json', transferSchema, (result, c) => {
 })
 
 admin.get('/properties', async (c) => {
+  const user = await currentUser(c)
   const q = c.req.query()
   const w: (SQL | undefined)[] = []
   if (q.q) { const t = `%${q.q.trim()}%`; w.push(or(ilike(properties.title, t), ilike(properties.ref, t), ilike(properties.neighborhood, t), ilike(properties.city, t))) }
@@ -351,11 +356,11 @@ admin.get('/properties', async (c) => {
   const page = Math.max(Number(q.page) || 1, 1), size = 20
   const total = (await first(db.select({ n: sql<number>`count(*)::int` }).from(properties).where(where)))!.n
   const items = (await db.select().from(properties).where(where).orderBy(desc(properties.updatedAt), desc(properties.id)).limit(size).offset((page - 1) * size))
-  return c.json({ items: items.map(adminProperty), total, page, pages: Math.max(Math.ceil(total / size), 1) })
+  return c.json({ items: items.map(p => adminProperty(p, (user?.role === 'admin'))), total, page, pages: Math.max(Math.ceil(total / size), 1) })
 })
 admin.get('/properties/:id', async (c) => {
   const p = (await first(db.select().from(properties).where(eq(properties.id, Number(c.req.param('id'))))))
-  return p ? c.json(adminProperty(p)) : c.json({ error: 'Não encontrado' }, 404)
+  return p ? c.json(adminProperty(p, (await currentUser(c))?.role === 'admin')) : c.json({ error: 'Não encontrado' }, 404)
 })
 admin.post('/properties', zValidator('json', propertySchema.extend({ ref: z.string().trim().regex(/^[A-Za-z0-9_-]{1,100}$/).optional() })), async (c) => {
   const b = c.req.valid('json')
