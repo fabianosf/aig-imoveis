@@ -472,6 +472,27 @@ admin.post('/upload', async (c) => {
   writeFileSync(join(UPLOAD_DIR, name), buf, { flag: 'wx' })
   return c.json({ url: `/uploads/${name}` })
 })
+admin.get('/properties/:id/contracts', async c => {
+  const result = await pool.query('SELECT id, filename, created_at FROM property_contracts WHERE property_id = $1 ORDER BY id DESC', [c.req.param('id')])
+  return c.json(result.rows)
+})
+admin.post('/properties/:id/contracts', async c => {
+  const f = (await c.req.parseBody())['file']
+  if (!(f instanceof File) || f.size > 8 * 1024 * 1024 || f.type !== 'application/pdf') return c.json({ error: 'Envie um PDF de até 8 MB' }, 400)
+  const content = Buffer.from(await f.arrayBuffer())
+  if (content.subarray(0, 5).toString() !== '%PDF-') return c.json({ error: 'PDF inválido' }, 400)
+  const result = await pool.query('INSERT INTO property_contracts(property_id, filename, content) VALUES ($1,$2,$3) RETURNING id', [c.req.param('id'), f.name.slice(0, 200), content])
+  return c.json(result.rows[0], 201)
+})
+admin.get('/properties/:id/contracts/:contractId', async c => {
+  const result = await pool.query('SELECT content FROM property_contracts WHERE property_id=$1 AND id=$2', [c.req.param('id'), c.req.param('contractId')])
+  if (!result.rows[0]) return c.json({ error: 'Contrato não encontrado' }, 404)
+  return c.body(new Uint8Array(result.rows[0].content), 200, { 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="contrato.pdf"', 'X-Content-Type-Options': 'nosniff' })
+})
+admin.delete('/properties/:id/contracts/:contractId', async c => {
+  await pool.query('DELETE FROM property_contracts WHERE property_id=$1 AND id=$2', [c.req.param('id'), c.req.param('contractId')])
+  return c.json({ ok: true })
+})
 app.route('/api/admin', admin)
 app.all('/api/*', (c) => c.json({ error: 'Rota não encontrada' }, 404))
 
