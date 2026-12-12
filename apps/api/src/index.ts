@@ -9,7 +9,7 @@ import { readFile } from 'node:fs/promises'
 import { dirname, extname, join, resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { db, pool, first, now, users, properties, pages, leads, settings, owners, clients, deals, withAuditActor } from './db.js'
+import { db, pool, first, now, users, properties, pages, leads, settings, owners, clients, deals, brokers, withAuditActor } from './db.js'
 import { currentUser, endSession, loginAllowed, loginFailed, loginSucceeded, requireAuth, startSession } from './auth.js'
 import { getSite, injectSeo } from './seo.js'
 import sharp from 'sharp'
@@ -149,7 +149,7 @@ function missingLegacyPhoto(url: string) {
 }
 
 function publicProperty(p: typeof properties.$inferSelect) {
-  const { ownerId: _ownerId, ...visible } = p
+  const { ownerId: _ownerId, brokerId: _brokerId, address: _address, keyCode: _keyCode, internalNotes: _internalNotes, ...visible } = p
   return { ...visible, photos: p.photos.filter(url => !missingLegacyPhoto(url)) }
 }
 
@@ -277,6 +277,10 @@ const propertySchema = z.object({
   featured: z.boolean().default(false), launch: z.boolean().default(false), published: z.boolean().default(false),
   availability: z.enum(['disponivel', 'reservado', 'vendido']).default('disponivel'),
   ownerId: z.number().int().positive().nullable().default(null),
+  brokerId: z.number().int().positive().nullable().optional(),
+  address: z.string().trim().max(500).nullable().optional(),
+  keyCode: z.string().trim().max(100).nullable().optional(),
+  internalNotes: z.string().max(10000).nullable().optional(),
   photos: z.array(z.string().max(500)).max(250).default([]),
   features: z.array(z.string().max(80)).max(40).default([]),
 })
@@ -339,6 +343,7 @@ admin.get('/properties', async (c) => {
   if (q.purpose === 'venda' || q.purpose === 'aluguel') w.push(eq(properties.purpose, q.purpose))
   if (q.availability === 'disponivel' || q.availability === 'reservado' || q.availability === 'vendido') w.push(eq(properties.availability, q.availability))
   if (q.type) w.push(eq(properties.type, q.type))
+  if (q.brokerId && /^\d+$/.test(q.brokerId) && Number(q.brokerId) <= 2147483647) w.push(eq(properties.brokerId, Number(q.brokerId)))
   if (q.status === 'publicado') w.push(eq(properties.published, true))
   if (q.status === 'rascunho') w.push(eq(properties.published, false))
   if (q.incomplete === '1') w.push(or(sql`jsonb_array_length(${properties.photos}) = 0`, sql`${properties.price} IS NULL`))
@@ -354,12 +359,14 @@ admin.get('/properties/:id', async (c) => {
 })
 admin.post('/properties', zValidator('json', propertySchema), async (c) => {
   const b = c.req.valid('json')
+  if (b.brokerId && !await first(db.select({ id: brokers.id }).from(brokers).where(eq(brokers.id, b.brokerId)))) return c.json({ error: 'Corretor não encontrado' }, 400)
   if (b.ownerId && !await first(db.select({ id: owners.id }).from(owners).where(eq(owners.id, b.ownerId)))) return c.json({ error: 'Proprietário não encontrado' }, 400)
   const row = (await first(db.insert(properties).values({ ...b, ref: newRef(), slug: slugify(b.slug || b.title) || 'imovel', createdAt: now(), updatedAt: now() }).returning()))
   return c.json(row, 201)
 })
 admin.put('/properties/:id', zValidator('json', propertySchema), async (c) => {
   const b = c.req.valid('json'), id = Number(c.req.param('id'))
+  if (b.brokerId && !await first(db.select({ id: brokers.id }).from(brokers).where(eq(brokers.id, b.brokerId)))) return c.json({ error: 'Corretor não encontrado' }, 400)
   if (b.ownerId && !await first(db.select({ id: owners.id }).from(owners).where(eq(owners.id, b.ownerId)))) return c.json({ error: 'Proprietário não encontrado' }, 400)
   const cur = (await first(db.select().from(properties).where(eq(properties.id, id))))
   if (!cur) return c.json({ error: 'Não encontrado' }, 404)
