@@ -12,7 +12,9 @@ import { PageTitle, Pager, UploadButton } from './shared'
 export function PropertiesList({ readOnly = false }: { readOnly?: boolean }) {
   const [q, setQ] = useState(''), [status, setStatus] = useState(''), [incomplete, setIncomplete] = useState(false), [page, setPage] = useState(1)
   const [purpose, setPurpose] = useState(''), [availability, setAvailability] = useState(''), [type, setType] = useState('')
-  const { data, isError, isLoading } = useQuery({ queryKey: ['a-props', q, status, incomplete, page, purpose, availability, type], queryFn: () => api<Paged<Property>>('/api/admin/properties' + qs({ q, status, purpose, availability, type, incomplete: incomplete ? 1 : undefined, page })), placeholderData: (p) => p })
+  const [brokerId, setBrokerId] = useState('')
+  const { data: brokers } = useQuery({ queryKey: ['crm', 'brokers'], queryFn: () => api<{ id: number; name: string }[]>('/api/admin/crm/brokers') })
+  const { data, isError, isLoading } = useQuery({ queryKey: ['a-props', q, status, incomplete, page, purpose, availability, type, brokerId], queryFn: () => api<Paged<Property>>('/api/admin/properties' + qs({ q, status, purpose, availability, type, brokerId, incomplete: incomplete ? 1 : undefined, page })), placeholderData: (p) => p })
   return (
     <>
       <PageTitle action={!readOnly && <Link to="/admin/imoveis/novo" className={buttonVariants()}><Plus className="size-4" /> Novo imóvel</Link>}>Imóveis</PageTitle>
@@ -24,6 +26,7 @@ export function PropertiesList({ readOnly = false }: { readOnly?: boolean }) {
         <Select className="w-40" aria-label="Negócio" value={purpose} onChange={e=>{setPurpose(e.target.value);setPage(1)}}><option value="">Venda e aluguel</option><option value="venda">Venda</option><option value="aluguel">Aluguel</option></Select>
         <Select className="w-40" aria-label="Disponibilidade" value={availability} onChange={e=>{setAvailability(e.target.value);setPage(1)}}><option value="">Disponibilidade</option><option value="disponivel">Disponível</option><option value="reservado">Reservado</option><option value="vendido">Vendido</option></Select>
         <Select className="w-40" aria-label="Tipo" value={type} onChange={e=>{setType(e.target.value);setPage(1)}}><option value="">Todos os tipos</option>{Object.entries(TYPE_LABEL).map(([k,v])=><option key={k} value={k}>{v}</option>)}</Select>
+        <Select className="w-48" aria-label="Corretor" value={brokerId} onChange={e=>{setBrokerId(e.target.value);setPage(1)}}><option value="">Todos os corretores</option>{brokers?.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</Select>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={incomplete} onChange={(e) => { setIncomplete(e.target.checked); setPage(1) }} /> Sem foto ou preço</label>
       </div>
       {isError && <p role="alert" className="text-destructive">Falha ao carregar imóveis.</p>}
@@ -59,6 +62,7 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
   const nav = useNavigate(), qc = useQueryClient()
   const { data, isError } = useQuery({ queryKey: ['a-prop', id], enabled: !isNew, queryFn: () => api<Property>(`/api/admin/properties/${id}`) })
   const { data: owners, isError: ownersError } = useQuery({ queryKey: ['crm', 'owners'], enabled: !readOnly, queryFn: () => api<{ id: number; name: string }[]>('/api/admin/crm/owners') })
+  const { data: brokers, isError: brokersError } = useQuery({ queryKey: ['crm', 'brokers'], enabled: !readOnly, queryFn: () => api<{ id: number; name: string }[]>('/api/admin/crm/brokers') })
   const [p, setP] = useState<Property>(empty)
   const [msg, setMsg] = useState('')
   useEffect(() => { if (data) setP(data) }, [data])
@@ -111,6 +115,10 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
         <Field label="Cidade"><Input list="cidades" value={p.city ?? ''} onChange={(e) => set('city', e.target.value)} /></Field>
         <datalist id="cidades">{['Iguaba Grande', 'São Pedro da Aldeia', 'Araruama', 'Armação de Búzios', 'Cabo Frio', 'Arraial do Cabo', 'Saquarema'].map((c) => <option key={c} value={c} />)}</datalist>
         <Field label="Bairro"><Input value={p.neighborhood ?? ''} onChange={(e) => set('neighborhood', e.target.value)} /></Field>
+        <Field label="Corretor responsável"><Select disabled={brokersError} value={p.brokerId ?? ''} onChange={e=>set('brokerId',e.target.value ? Number(e.target.value) : null)}><option value="">Não informado</option>{brokers?.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</Select></Field>
+        <Field label="Endereço completo (interno)"><Input maxLength={500} value={p.address ?? ''} onChange={e=>set('address',e.target.value)} /></Field>
+        <Field label="Código da chave (interno)"><Input maxLength={100} value={p.keyCode ?? ''} onChange={e=>set('keyCode',e.target.value)} /></Field>
+        <Field label="Notas internas" className="sm:col-span-2"><Textarea rows={4} maxLength={10000} value={p.internalNotes ?? ''} onChange={e=>set('internalNotes',e.target.value)} /></Field>
         <Field label="Preço (R$)"><Input {...num('price')} step="0.01" /></Field>
         <Field label="Quartos"><Input {...num('bedrooms')} /></Field>
         <Field label="Suítes"><Input {...num('suites')} /></Field>
