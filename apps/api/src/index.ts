@@ -357,11 +357,12 @@ admin.get('/properties/:id', async (c) => {
   const p = (await first(db.select().from(properties).where(eq(properties.id, Number(c.req.param('id'))))))
   return p ? c.json(adminProperty(p)) : c.json({ error: 'Não encontrado' }, 404)
 })
-admin.post('/properties', zValidator('json', propertySchema), async (c) => {
+admin.post('/properties', zValidator('json', propertySchema.extend({ ref: z.string().trim().regex(/^[A-Za-z0-9_-]{1,100}$/).optional() })), async (c) => {
   const b = c.req.valid('json')
   if (b.brokerId && !await first(db.select({ id: brokers.id }).from(brokers).where(eq(brokers.id, b.brokerId)))) return c.json({ error: 'Corretor não encontrado' }, 400)
   if (b.ownerId && !await first(db.select({ id: owners.id }).from(owners).where(eq(owners.id, b.ownerId)))) return c.json({ error: 'Proprietário não encontrado' }, 400)
-  const row = (await first(db.insert(properties).values({ ...b, ref: newRef(), slug: slugify(b.slug || b.title) || 'imovel', createdAt: now(), updatedAt: now() }).returning()))
+  const row = (await first(db.insert(properties).values({ ...b, ref: b.ref || newRef(), slug: slugify(b.slug || b.title) || 'imovel', createdAt: now(), updatedAt: now() }).onConflictDoNothing({ target: properties.ref }).returning()))
+  if (!row) return c.json({ error: 'Código de imóvel já cadastrado' }, 409)
   return c.json(row, 201)
 })
 admin.put('/properties/:id', zValidator('json', propertySchema), async (c) => {
