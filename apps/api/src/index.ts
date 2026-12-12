@@ -474,6 +474,21 @@ admin.post('/upload', async (c) => {
   } catch {
     return c.json({ error: 'Imagem inválida ou acima do limite de dimensões' }, 400)
   }
+  if (body['watermark'] === '1') {
+    const logoPath = fileURLToPath(new URL('../../web/public/logo.png', import.meta.url))
+    const builtLogo = fileURLToPath(new URL('../../web/dist/logo.png', import.meta.url))
+    const logo = existsSync(logoPath) ? logoPath : builtLogo
+    const meta = await sharp(buf).metadata()
+    const width = meta.width!, height = meta.height!
+    const margin = Math.max(1, Math.floor(Math.min(width, height) * 0.025))
+    const overlay = await sharp(logo).resize({ width: Math.max(1, Math.floor(width * 0.24)), height: Math.max(1, Math.floor(height * 0.24)), fit: 'inside' }).png().toBuffer()
+    const om = await sharp(overlay).metadata()
+    const branded = await sharp(buf).composite([{ input: overlay, left: Math.max(0, width - om.width! - margin), top: Math.max(0, height - om.height! - margin) }]).jpeg({ quality: 90 }).toBuffer()
+    const brandedName = name + '.logo.jpg'
+    writeFileSync(join(UPLOAD_DIR, name), buf, { flag: 'wx' })
+    writeFileSync(join(UPLOAD_DIR, brandedName), branded, { flag: 'wx' })
+    return c.json({ url: `/uploads/${brandedName}`, originalUrl: `/uploads/${name}` })
+  }
   writeFileSync(join(UPLOAD_DIR, name), buf, { flag: 'wx' })
   return c.json({ url: `/uploads/${name}` })
 })
