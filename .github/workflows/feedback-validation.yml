@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [feature/feedback-aig]
+    branches: [main, feature/feedback-aig]
 permissions:
   contents: read
 jobs:
