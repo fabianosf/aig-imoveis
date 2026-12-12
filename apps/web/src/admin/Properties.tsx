@@ -56,6 +56,24 @@ export function PropertiesList({ readOnly = false }: { readOnly?: boolean }) {
 
 const empty = { title: '', slug: '', description: '', purpose: 'venda', type: 'casa', city: '', neighborhood: '', price: null, bedrooms: null, suites: null, bathrooms: null, parking: null, areaBuilt: null, areaLand: null, featured: false, launch: false, published: false, availability: 'disponivel', ownerId: null, photos: [], features: [] } as unknown as Property
 
+function Contracts({ id }: { id: string }) {
+  const qc = useQueryClient()
+  const [error, setError] = useState('')
+  const key = ['property-contracts', id]
+  const url = '/api/admin/properties/' + id + '/contracts'
+  const { data, isError } = useQuery({ queryKey: key, queryFn: () => api<{ id: number; filename: string }[]>(url) })
+  const upload = useMutation({ mutationFn: async (file: File) => {
+    const body = new FormData(); body.append('file', file)
+    return api(url, { method: 'POST', body })
+  }, onSuccess: () => { setError(''); qc.invalidateQueries({ queryKey: key }) }, onError: (e: Error) => setError(e.message) })
+  const remove = useMutation({ mutationFn: (contractId: number) => api(url + '/' + contractId, { method: 'DELETE' }), onSuccess: () => qc.invalidateQueries({ queryKey: key }), onError: (e: Error) => setError(e.message) })
+  return <Card className="grid gap-3 p-5"><h2 className="font-bold">Contratos privados (PDF)</h2>
+    <input type="file" accept="application/pdf" disabled={upload.isPending} onChange={e => { const file = e.target.files?.[0]; if (file) upload.mutate(file); e.target.value = '' }} />
+    {isError && <p>Falha ao carregar contratos.</p>}{error && <p role="alert">{error}</p>}
+    {data?.map(c => <div key={c.id} className="flex flex-wrap items-center gap-3"><a className="break-all underline" href={url + '/' + c.id}>{c.filename}</a><Button type="button" variant="outline" disabled={remove.isPending} onClick={() => confirm('Excluir contrato?') && remove.mutate(c.id)}>Excluir</Button></div>)}
+  </Card>
+}
+
 export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
   const { id } = useParams()
   const isNew = id === 'novo'
@@ -149,6 +167,8 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
         </div>
         <UploadButton multiple label="Enviar fotos" onUploaded={(urls) => set('photos', [...p.photos, ...urls])} />
       </Card>
+      {!isNew && id && <Contracts id={id} />}
+      {isNew && <p className="text-sm">Salve o imóvel antes de anexar contratos.</p>}
       <Card className="flex flex-wrap gap-6 p-5">
         {([['published', 'Publicado no site'], ['featured', 'Destaque'], ['launch', 'Lançamento']] as const).map(([k, l]) => (
           <label key={k} className="flex items-center gap-2 font-semibold"><input type="checkbox" className="size-4 accent-primary" checked={p[k]} onChange={(e) => set(k, e.target.checked)} />{l}</label>
