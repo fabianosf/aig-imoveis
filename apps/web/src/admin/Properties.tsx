@@ -72,7 +72,7 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
   const save = useMutation({
     mutationFn: () => {
       const { id: _i, ref: _r, createdAt: _c, updatedAt: _u, ...body } = p
-      return isNew ? api<Property>('/api/admin/properties', { method: 'POST', json: body }) : api<Property>(`/api/admin/properties/${id}`, { method: 'PUT', json: body })
+      return isNew ? api<Property>('/api/admin/properties', { method: 'POST', json: { ...body, ref: p.ref?.trim() || undefined } }) : api<Property>(`/api/admin/properties/${id}`, { method: 'PUT', json: body })
     },
     onSuccess: (r) => { qc.invalidateQueries({ queryKey: ['a-props'] }); qc.invalidateQueries({ queryKey: ['a-stats'] }); if (isNew) nav(`/admin/imoveis/${r.id}`); else setMsg('Salvo!') },
     onError: (e: Error) => setMsg(e.message),
@@ -107,6 +107,7 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
     <form onSubmit={(e) => { e.preventDefault(); setMsg(''); save.mutate() }} className="grid max-w-4xl gap-6">
       <PageTitle action={!isNew && <a className="text-sm font-bold text-primary" target="_blank" rel="noreferrer" href={`/detalhes-do-imovel/${p.slug}/${p.ref}`}>Ver no site ↗</a>}>{isNew ? 'Novo imóvel' : 'Editar imóvel'}</PageTitle>
       <Card className="grid gap-4 p-5 sm:grid-cols-2">
+        <Field label="Código do imóvel (referência)"><Input readOnly={!isNew} maxLength={100} pattern="[A-Za-z0-9_-]+" placeholder="Automático se vazio" value={p.ref ?? ''} onChange={e=>set('ref',e.target.value)} /></Field>
         <Field label="Título *" className="sm:col-span-2"><Input required minLength={3} value={p.title} onChange={(e) => set('title', e.target.value)} /></Field>
         <Field label="Negócio"><Select value={p.purpose} onChange={(e) => set('purpose', e.target.value as any)}><option value="venda">Venda</option><option value="aluguel">Aluguel</option></Select></Field>
         <Field label="Disponibilidade"><Select value={p.availability} onChange={(e) => set('availability', e.target.value as Property['availability'])}><option value="disponivel">Disponível</option><option value="reservado">Reservado</option><option value="vendido">Vendido</option></Select></Field>
