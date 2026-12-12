@@ -29,7 +29,7 @@ test('atualiza banco legado e opera o CRM pela API completa', async () => {
   try {
     await migrate(pool)
     const migrations = await pool.query('SELECT name FROM aig_migrations ORDER BY name')
-    assert.equal(migrations.rowCount, 4)
+    assert.equal(migrations.rowCount, 6)
     const passwordHash = await bcrypt.hash(password, 4)
     const [admin, agent] = await db.insert(users).values([
       { name: 'Admin', email: 'release-admin@example.test', passwordHash, mustChangePassword: false },
@@ -64,6 +64,23 @@ test('atualiza banco legado e opera o CRM pela API completa', async () => {
     const home = await response<{ title: string }>('/api/pages/home', 200)
     assert.equal(home.title, 'Site público legado')
     await response('/api/properties/LEGADO', 200)
+    const created = await response<{id:number;ref:string}>('/api/admin/properties', 201, 'POST', { title: 'Casa teste feedback', ref: 'AIG-TESTE', published: true, brokerId: broker.id, address: 'Endereço privado', keyCode: 'CHAVE-TESTE', internalNotes: 'Nota privada' })
+    assert.equal(created.ref, 'AIG-TESTE')
+    await response('/api/admin/properties', 409, 'POST', { title: 'Duplicado', ref: 'AIG-TESTE' })
+    const publicData = await response<Record<string,unknown>>('/api/properties/AIG-TESTE', 200)
+    for (const key of ['address','keyCode','internalNotes','brokerId']) assert.equal(key in publicData, false)
+    const filtered = await response<{items:{id:number}[]}>('/api/admin/properties?brokerId=' + broker.id, 200)
+    assert.ok(filtered.items.some(p => p.id === created.id))
+    const contracts = '/api/admin/properties/' + created.id + '/contracts'
+    const pdf = new FormData()
+    pdf.append('file', new Blob(['%PDF-1.4\n%%EOF'], {type:'application/pdf'}), 'teste.pdf')
+    await response(contracts, 201, 'POST', pdf)
+    await response(contracts, 403, 'GET', undefined, brokerCookie)
+    const files = await response<{id:number}[]>(contracts, 200)
+    assert.equal(files.length, 1)
+    assert.equal((await request(contracts + '/' + files[0].id)).status, 200)
+    await response(contracts + '/' + files[0].id, 200, 'DELETE')
+    await response('/api/admin/properties/' + created.id, 200, 'DELETE')
     await response('/api/leads', 200, 'POST', { type: 'contato', name: 'Lead público', email: 'public@example.test' }, '')
     await response('/api/admin/leads', 201, 'POST', { type: 'contato', name: 'Lead manual', phone: '21987654321' })
 

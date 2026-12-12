@@ -9,7 +9,7 @@ import { readFile } from 'node:fs/promises'
 import { dirname, extname, join, resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { db, pool, first, now, users, properties, pages, leads, settings, owners, clients, deals, withAuditActor } from './db.js'
+import { db, pool, first, now, users, properties, pages, leads, settings, owners, clients, deals, brokers, withAuditActor } from './db.js'
 import { currentUser, endSession, loginAllowed, loginFailed, loginSucceeded, requireAuth, startSession } from './auth.js'
 import { getSite, injectSeo } from './seo.js'
 import sharp from 'sharp'
@@ -149,11 +149,15 @@ function missingLegacyPhoto(url: string) {
 }
 
 function publicProperty(p: typeof properties.$inferSelect) {
-  const { ownerId: _ownerId, ...visible } = p
+  const { ownerId: _ownerId, brokerId: _brokerId, address: _address, keyCode: _keyCode, internalNotes: _internalNotes, ...visible } = p
   return { ...visible, photos: p.photos.filter(url => !missingLegacyPhoto(url)) }
 }
 
-function adminProperty(p: typeof properties.$inferSelect) {
+function adminProperty(p: typeof properties.$inferSelect, fullAccess = true) {
+  if (!fullAccess) {
+    const { address, keyCode, internalNotes, ownerId, ...visible } = p
+    return { ...visible, missingPhotos: p.photos.filter(missingLegacyPhoto) }
+  }
   return { ...p, missingPhotos: p.photos.filter(missingLegacyPhoto) }
 }
 
@@ -277,6 +281,10 @@ const propertySchema = z.object({
   featured: z.boolean().default(false), launch: z.boolean().default(false), published: z.boolean().default(false),
   availability: z.enum(['disponivel', 'reservado', 'vendido']).default('disponivel'),
   ownerId: z.number().int().positive().nullable().default(null),
+  brokerId: z.number().int().positive().nullable().optional(),
+  address: z.string().trim().max(500).nullable().optional(),
+  keyCode: z.string().trim().max(100).nullable().optional(),
+  internalNotes: z.string().max(10000).nullable().optional(),
   photos: z.array(z.string().max(500)).max(250).default([]),
   features: z.array(z.string().max(80)).max(40).default([]),
 })
@@ -333,12 +341,14 @@ admin.post('/import', zValidator('json', transferSchema, (result, c) => {
 })
 
 admin.get('/properties', async (c) => {
+  const user = await currentUser(c)
   const q = c.req.query()
   const w: (SQL | undefined)[] = []
   if (q.q) { const t = `%${q.q.trim()}%`; w.push(or(ilike(properties.title, t), ilike(properties.ref, t), ilike(properties.neighborhood, t), ilike(properties.city, t))) }
   if (q.purpose === 'venda' || q.purpose === 'aluguel') w.push(eq(properties.purpose, q.purpose))
   if (q.availability === 'disponivel' || q.availability === 'reservado' || q.availability === 'vendido') w.push(eq(properties.availability, q.availability))
   if (q.type) w.push(eq(properties.type, q.type))
+  if (q.brokerId && /^\d+$/.test(q.brokerId) && Number(q.brokerId) <= 2147483647) w.push(eq(properties.brokerId, Number(q.brokerId)))
   if (q.status === 'publicado') w.push(eq(properties.published, true))
   if (q.status === 'rascunho') w.push(eq(properties.published, false))
   if (q.incomplete === '1') w.push(or(sql`jsonb_array_length(${properties.photos}) = 0`, sql`${properties.price} IS NULL`))
@@ -346,20 +356,23 @@ admin.get('/properties', async (c) => {
   const page = Math.max(Number(q.page) || 1, 1), size = 20
   const total = (await first(db.select({ n: sql<number>`count(*)::int` }).from(properties).where(where)))!.n
   const items = (await db.select().from(properties).where(where).orderBy(desc(properties.updatedAt), desc(properties.id)).limit(size).offset((page - 1) * size))
-  return c.json({ items: items.map(adminProperty), total, page, pages: Math.max(Math.ceil(total / size), 1) })
+  return c.json({ items: items.map(p => adminProperty(p, (user?.role === 'admin'))), total, page, pages: Math.max(Math.ceil(total / size), 1) })
 })
 admin.get('/properties/:id', async (c) => {
   const p = (await first(db.select().from(properties).where(eq(properties.id, Number(c.req.param('id'))))))
-  return p ? c.json(adminProperty(p)) : c.json({ error: 'Não encontrado' }, 404)
+  return p ? c.json(adminProperty(p, (await currentUser(c))?.role === 'admin')) : c.json({ error: 'Não encontrado' }, 404)
 })
-admin.post('/properties', zValidator('json', propertySchema), async (c) => {
+admin.post('/properties', zValidator('json', propertySchema.extend({ ref: z.string().trim().regex(/^[A-Za-z0-9_-]{1,100}$/).optional() })), async (c) => {
   const b = c.req.valid('json')
+  if (b.brokerId && !await first(db.select({ id: brokers.id }).from(brokers).where(eq(brokers.id, b.brokerId)))) return c.json({ error: 'Corretor não encontrado' }, 400)
   if (b.ownerId && !await first(db.select({ id: owners.id }).from(owners).where(eq(owners.id, b.ownerId)))) return c.json({ error: 'Proprietário não encontrado' }, 400)
-  const row = (await first(db.insert(properties).values({ ...b, ref: newRef(), slug: slugify(b.slug || b.title) || 'imovel', createdAt: now(), updatedAt: now() }).returning()))
+  const row = (await first(db.insert(properties).values({ ...b, ref: b.ref || newRef(), slug: slugify(b.slug || b.title) || 'imovel', createdAt: now(), updatedAt: now() }).onConflictDoNothing({ target: properties.ref }).returning()))
+  if (!row) return c.json({ error: 'Código de imóvel já cadastrado' }, 409)
   return c.json(row, 201)
 })
 admin.put('/properties/:id', zValidator('json', propertySchema), async (c) => {
   const b = c.req.valid('json'), id = Number(c.req.param('id'))
+  if (b.brokerId && !await first(db.select({ id: brokers.id }).from(brokers).where(eq(brokers.id, b.brokerId)))) return c.json({ error: 'Corretor não encontrado' }, 400)
   if (b.ownerId && !await first(db.select({ id: owners.id }).from(owners).where(eq(owners.id, b.ownerId)))) return c.json({ error: 'Proprietário não encontrado' }, 400)
   const cur = (await first(db.select().from(properties).where(eq(properties.id, id))))
   if (!cur) return c.json({ error: 'Não encontrado' }, 404)
@@ -461,8 +474,44 @@ admin.post('/upload', async (c) => {
   } catch {
     return c.json({ error: 'Imagem inválida ou acima do limite de dimensões' }, 400)
   }
+  if (body['watermark'] === '1') {
+    const logoPath = fileURLToPath(new URL('../../web/public/logo.png', import.meta.url))
+    const builtLogo = fileURLToPath(new URL('../../web/dist/logo.png', import.meta.url))
+    const logo = existsSync(logoPath) ? logoPath : builtLogo
+    const meta = await sharp(buf).metadata()
+    const width = meta.width!, height = meta.height!
+    const margin = Math.max(1, Math.floor(Math.min(width, height) * 0.025))
+    const overlay = await sharp(logo).resize({ width: Math.max(1, Math.floor(width * 0.24)), height: Math.max(1, Math.floor(height * 0.24)), fit: 'inside' }).png().toBuffer()
+    const om = await sharp(overlay).metadata()
+    const branded = await sharp(buf).composite([{ input: overlay, left: Math.max(0, width - om.width! - margin), top: Math.max(0, height - om.height! - margin) }]).jpeg({ quality: 90 }).toBuffer()
+    const brandedName = name + '.logo.jpg'
+    writeFileSync(join(UPLOAD_DIR, name), buf, { flag: 'wx' })
+    writeFileSync(join(UPLOAD_DIR, brandedName), branded, { flag: 'wx' })
+    return c.json({ url: `/uploads/${brandedName}`, originalUrl: `/uploads/${name}` })
+  }
   writeFileSync(join(UPLOAD_DIR, name), buf, { flag: 'wx' })
   return c.json({ url: `/uploads/${name}` })
+})
+admin.get('/properties/:id/contracts', async c => {
+  const result = await pool.query('SELECT id, filename, created_at FROM property_contracts WHERE property_id = $1 ORDER BY id DESC', [c.req.param('id')])
+  return c.json(result.rows)
+})
+admin.post('/properties/:id/contracts', async c => {
+  const f = (await c.req.parseBody())['file']
+  if (!(f instanceof File) || f.size > 8 * 1024 * 1024 || f.type !== 'application/pdf') return c.json({ error: 'Envie um PDF de até 8 MB' }, 400)
+  const content = Buffer.from(await f.arrayBuffer())
+  if (content.subarray(0, 5).toString() !== '%PDF-') return c.json({ error: 'PDF inválido' }, 400)
+  const result = await pool.query('INSERT INTO property_contracts(property_id, filename, content) VALUES ($1,$2,$3) RETURNING id', [c.req.param('id'), f.name.slice(0, 200), content])
+  return c.json(result.rows[0], 201)
+})
+admin.get('/properties/:id/contracts/:contractId', async c => {
+  const result = await pool.query('SELECT content FROM property_contracts WHERE property_id=$1 AND id=$2', [c.req.param('id'), c.req.param('contractId')])
+  if (!result.rows[0]) return c.json({ error: 'Contrato não encontrado' }, 404)
+  return c.body(new Uint8Array(result.rows[0].content), 200, { 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="contrato.pdf"', 'X-Content-Type-Options': 'nosniff' })
+})
+admin.delete('/properties/:id/contracts/:contractId', async c => {
+  await pool.query('DELETE FROM property_contracts WHERE property_id=$1 AND id=$2', [c.req.param('id'), c.req.param('contractId')])
+  return c.json({ ok: true })
 })
 app.route('/api/admin', admin)
 app.all('/api/*', (c) => c.json({ error: 'Rota não encontrada' }, 404))

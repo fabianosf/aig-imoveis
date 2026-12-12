@@ -2,16 +2,17 @@ import { useRef, useState } from 'react'
 import { ImagePlus, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
-export async function uploadImage(file: File): Promise<string> {
+export async function uploadImage(file: File, watermark = false): Promise<string> {
   const fd = new FormData()
   fd.append('file', file)
+  if (watermark) fd.append('watermark', '1')
   const res = await fetch('/api/admin/upload', { method: 'POST', body: fd })
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(data.error ?? 'Falha no upload')
   return data.url
 }
 
-export function UploadButton({ onUploaded, multiple = false, label = 'Enviar imagem' }: { onUploaded: (urls: string[]) => void; multiple?: boolean; label?: string }) {
+export function UploadButton({ onUploaded, multiple = false, label = 'Enviar imagem', watermark = false }: { onUploaded: (urls: string[]) => void; multiple?: boolean; label?: string; watermark?: boolean }) {
   const ref = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -22,7 +23,7 @@ export function UploadButton({ onUploaded, multiple = false, label = 'Enviar ima
           const files = [...(e.target.files ?? [])]
           if (!files.length) return
           setBusy(true); setErr('')
-          try { onUploaded(await Promise.all(files.map(uploadImage))) } catch (x) { setErr((x as Error).message) }
+          try { onUploaded(await Promise.all(files.map(file => uploadImage(file, watermark)))) } catch (x) { setErr((x as Error).message) }
           setBusy(false); e.target.value = ''
         }} />
       <Button type="button" variant="outline" disabled={busy} onClick={() => ref.current?.click()}>

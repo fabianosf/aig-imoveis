@@ -12,7 +12,9 @@ import { PageTitle, Pager, UploadButton } from './shared'
 export function PropertiesList({ readOnly = false }: { readOnly?: boolean }) {
   const [q, setQ] = useState(''), [status, setStatus] = useState(''), [incomplete, setIncomplete] = useState(false), [page, setPage] = useState(1)
   const [purpose, setPurpose] = useState(''), [availability, setAvailability] = useState(''), [type, setType] = useState('')
-  const { data, isError, isLoading } = useQuery({ queryKey: ['a-props', q, status, incomplete, page, purpose, availability, type], queryFn: () => api<Paged<Property>>('/api/admin/properties' + qs({ q, status, purpose, availability, type, incomplete: incomplete ? 1 : undefined, page })), placeholderData: (p) => p })
+  const [brokerId, setBrokerId] = useState('')
+  const { data: brokers } = useQuery({ queryKey: ['crm', 'brokers'], queryFn: () => api<{ id: number; name: string }[]>('/api/admin/crm/brokers') })
+  const { data, isError, isLoading } = useQuery({ queryKey: ['a-props', q, status, incomplete, page, purpose, availability, type, brokerId], queryFn: () => api<Paged<Property>>('/api/admin/properties' + qs({ q, status, purpose, availability, type, brokerId, incomplete: incomplete ? 1 : undefined, page })), placeholderData: (p) => p })
   return (
     <>
       <PageTitle action={!readOnly && <Link to="/admin/imoveis/novo" className={buttonVariants()}><Plus className="size-4" /> Novo imóvel</Link>}>Imóveis</PageTitle>
@@ -24,6 +26,7 @@ export function PropertiesList({ readOnly = false }: { readOnly?: boolean }) {
         <Select className="w-40" aria-label="Negócio" value={purpose} onChange={e=>{setPurpose(e.target.value);setPage(1)}}><option value="">Venda e aluguel</option><option value="venda">Venda</option><option value="aluguel">Aluguel</option></Select>
         <Select className="w-40" aria-label="Disponibilidade" value={availability} onChange={e=>{setAvailability(e.target.value);setPage(1)}}><option value="">Disponibilidade</option><option value="disponivel">Disponível</option><option value="reservado">Reservado</option><option value="vendido">Vendido</option></Select>
         <Select className="w-40" aria-label="Tipo" value={type} onChange={e=>{setType(e.target.value);setPage(1)}}><option value="">Todos os tipos</option>{Object.entries(TYPE_LABEL).map(([k,v])=><option key={k} value={k}>{v}</option>)}</Select>
+        <Select className="w-48" aria-label="Corretor" value={brokerId} onChange={e=>{setBrokerId(e.target.value);setPage(1)}}><option value="">Todos os corretores</option>{brokers?.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</Select>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={incomplete} onChange={(e) => { setIncomplete(e.target.checked); setPage(1) }} /> Sem foto ou preço</label>
       </div>
       {isError && <p role="alert" className="text-destructive">Falha ao carregar imóveis.</p>}
@@ -53,14 +56,66 @@ export function PropertiesList({ readOnly = false }: { readOnly?: boolean }) {
 
 const empty = { title: '', slug: '', description: '', purpose: 'venda', type: 'casa', city: '', neighborhood: '', price: null, bedrooms: null, suites: null, bathrooms: null, parking: null, areaBuilt: null, areaLand: null, featured: false, launch: false, published: false, availability: 'disponivel', ownerId: null, photos: [], features: [] } as unknown as Property
 
+async function downloadPropertyPhoto(url: string, branded: boolean) {
+  const generated = /^\/uploads\/[a-f0-9-]+\.(jpg|png|webp)\.logo\.jpg$/.test(url)
+  const source = generated && !branded ? url.slice(0, -9) : url
+  const response = await fetch(source)
+  if (!response.ok) throw new Error('Foto indisponível')
+  let blob = await response.blob()
+  if (branded && !generated) {
+    const image = await createImageBitmap(blob)
+    const logoResponse = await fetch('/logo.png')
+    if (!logoResponse.ok) throw new Error('Logo indisponível')
+    const logo = await createImageBitmap(await logoResponse.blob())
+    const canvas = document.createElement('canvas')
+    canvas.width = image.width; canvas.height = image.height
+    const ctx = canvas.getContext('2d')
+    if (!ctx) throw new Error('Não foi possível processar a foto')
+    ctx.drawImage(image, 0, 0)
+    const width = Math.min(image.width * 0.24, image.height * 0.24 * logo.width / logo.height)
+    const height = width * logo.height / logo.width
+    const margin = Math.max(4, image.width * 0.025)
+    ctx.globalAlpha = 0.85
+    ctx.drawImage(logo, image.width - width - margin, image.height - height - margin, width, height)
+    image.close(); logo.close()
+    blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('Falha ao gerar imagem')), 'image/jpeg', 0.92))
+  }
+  const link = document.createElement('a')
+  const objectUrl = URL.createObjectURL(blob)
+  link.href = objectUrl
+  link.download = branded ? 'imovel-com-logo.jpg' : (source.split('/').pop()?.split('?')[0] || 'imovel.jpg')
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+}
+
+function Contracts({ id }: { id: string }) {
+  const qc = useQueryClient()
+  const [error, setError] = useState('')
+  const key = ['property-contracts', id]
+  const url = '/api/admin/properties/' + id + '/contracts'
+  const { data, isError } = useQuery({ queryKey: key, queryFn: () => api<{ id: number; filename: string }[]>(url) })
+  const upload = useMutation({ mutationFn: async (file: File) => {
+    const body = new FormData(); body.append('file', file)
+    return api(url, { method: 'POST', body })
+  }, onSuccess: () => { setError(''); qc.invalidateQueries({ queryKey: key }) }, onError: (e: Error) => setError(e.message) })
+  const remove = useMutation({ mutationFn: (contractId: number) => api(url + '/' + contractId, { method: 'DELETE' }), onSuccess: () => qc.invalidateQueries({ queryKey: key }), onError: (e: Error) => setError(e.message) })
+  return <Card className="grid gap-3 p-5"><h2 className="font-bold">Contratos privados (PDF)</h2>
+    <input type="file" accept="application/pdf" disabled={upload.isPending} onChange={e => { const file = e.target.files?.[0]; if (file) upload.mutate(file); e.target.value = '' }} />
+    {isError && <p>Falha ao carregar contratos.</p>}{error && <p role="alert">{error}</p>}
+    {data?.map(c => <div key={c.id} className="flex flex-wrap items-center gap-3"><a className="break-all underline" href={url + '/' + c.id}>{c.filename}</a><Button type="button" variant="outline" disabled={remove.isPending} onClick={() => confirm('Excluir contrato?') && remove.mutate(c.id)}>Excluir</Button></div>)}
+  </Card>
+}
+
 export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
   const { id } = useParams()
   const isNew = id === 'novo'
   const nav = useNavigate(), qc = useQueryClient()
   const { data, isError } = useQuery({ queryKey: ['a-prop', id], enabled: !isNew, queryFn: () => api<Property>(`/api/admin/properties/${id}`) })
   const { data: owners, isError: ownersError } = useQuery({ queryKey: ['crm', 'owners'], enabled: !readOnly, queryFn: () => api<{ id: number; name: string }[]>('/api/admin/crm/owners') })
+  const { data: brokers, isError: brokersError } = useQuery({ queryKey: ['crm', 'brokers'], enabled: !readOnly, queryFn: () => api<{ id: number; name: string }[]>('/api/admin/crm/brokers') })
   const [p, setP] = useState<Property>(empty)
   const [msg, setMsg] = useState('')
+  const [watermark, setWatermark] = useState(true)
   useEffect(() => { if (data) setP(data) }, [data])
   const set = <K extends keyof Property>(k: K, v: Property[K]) => setP((s) => ({ ...s, [k]: v }))
   const num = (k: keyof Property) => ({ type: 'number', min: 0, value: (p[k] as number | null) ?? '', onChange: (e: any) => set(k, (e.target.value === '' ? null : Number(e.target.value)) as never) })
@@ -68,7 +123,7 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
   const save = useMutation({
     mutationFn: () => {
       const { id: _i, ref: _r, createdAt: _c, updatedAt: _u, ...body } = p
-      return isNew ? api<Property>('/api/admin/properties', { method: 'POST', json: body }) : api<Property>(`/api/admin/properties/${id}`, { method: 'PUT', json: body })
+      return isNew ? api<Property>('/api/admin/properties', { method: 'POST', json: { ...body, ref: p.ref?.trim() || undefined } }) : api<Property>(`/api/admin/properties/${id}`, { method: 'PUT', json: body })
     },
     onSuccess: (r) => { qc.invalidateQueries({ queryKey: ['a-props'] }); qc.invalidateQueries({ queryKey: ['a-stats'] }); if (isNew) nav(`/admin/imoveis/${r.id}`); else setMsg('Salvo!') },
     onError: (e: Error) => setMsg(e.message),
@@ -103,6 +158,7 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
     <form onSubmit={(e) => { e.preventDefault(); setMsg(''); save.mutate() }} className="grid max-w-4xl gap-6">
       <PageTitle action={!isNew && <a className="text-sm font-bold text-primary" target="_blank" rel="noreferrer" href={`/detalhes-do-imovel/${p.slug}/${p.ref}`}>Ver no site ↗</a>}>{isNew ? 'Novo imóvel' : 'Editar imóvel'}</PageTitle>
       <Card className="grid gap-4 p-5 sm:grid-cols-2">
+        <Field label="Código do imóvel (referência)"><Input readOnly={!isNew} maxLength={100} pattern="[A-Za-z0-9_-]+" placeholder="Automático se vazio" value={p.ref ?? ''} onChange={e=>set('ref',e.target.value)} /></Field>
         <Field label="Título *" className="sm:col-span-2"><Input required minLength={3} value={p.title} onChange={(e) => set('title', e.target.value)} /></Field>
         <Field label="Negócio"><Select value={p.purpose} onChange={(e) => set('purpose', e.target.value as any)}><option value="venda">Venda</option><option value="aluguel">Aluguel</option></Select></Field>
         <Field label="Disponibilidade"><Select value={p.availability} onChange={(e) => set('availability', e.target.value as Property['availability'])}><option value="disponivel">Disponível</option><option value="reservado">Reservado</option><option value="vendido">Vendido</option></Select></Field>
@@ -111,6 +167,10 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
         <Field label="Cidade"><Input list="cidades" value={p.city ?? ''} onChange={(e) => set('city', e.target.value)} /></Field>
         <datalist id="cidades">{['Iguaba Grande', 'São Pedro da Aldeia', 'Araruama', 'Armação de Búzios', 'Cabo Frio', 'Arraial do Cabo', 'Saquarema'].map((c) => <option key={c} value={c} />)}</datalist>
         <Field label="Bairro"><Input value={p.neighborhood ?? ''} onChange={(e) => set('neighborhood', e.target.value)} /></Field>
+        <Field label="Corretor responsável"><Select disabled={brokersError} value={p.brokerId ?? ''} onChange={e=>set('brokerId',e.target.value ? Number(e.target.value) : null)}><option value="">Não informado</option>{brokers?.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</Select></Field>
+        <Field label="Endereço completo (interno)"><Input maxLength={500} value={p.address ?? ''} onChange={e=>set('address',e.target.value)} /></Field>
+        <Field label="Código da chave (interno)"><Input maxLength={100} value={p.keyCode ?? ''} onChange={e=>set('keyCode',e.target.value)} /></Field>
+        <Field label="Notas internas" className="sm:col-span-2"><Textarea rows={4} maxLength={10000} value={p.internalNotes ?? ''} onChange={e=>set('internalNotes',e.target.value)} /></Field>
         <Field label="Preço (R$)"><Input {...num('price')} step="0.01" /></Field>
         <Field label="Quartos"><Input {...num('bedrooms')} /></Field>
         <Field label="Suítes"><Input {...num('suites')} /></Field>
@@ -130,6 +190,7 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
           {availablePhotos.map(u => (
             <div key={u} className="overflow-hidden rounded-lg border">
               <PropertyPhoto src={u} missingLabel="Foto indisponível" alt="" widthHint={480} className="aspect-[4/3] w-full object-cover" />
+              <div className="flex flex-wrap gap-1 p-1"><Button type="button" variant="outline" onClick={() => downloadPropertyPhoto(u, false).catch(e => setMsg(e.message))}>Sem logo*</Button><Button type="button" variant="outline" onClick={() => downloadPropertyPhoto(u, true).catch(e => setMsg(e.message))}>Com logo</Button></div>
               <div className="flex justify-between p-1">
                 <Button type="button" size="icon" variant="ghost" onClick={() => move(u, -1)}><ArrowLeft className="size-4" /></Button>
                 <Button type="button" size="icon" variant="ghost" onClick={() => set('photos', p.photos.filter((x) => x !== u))}><Trash2 className="size-4 text-destructive" /></Button>
@@ -138,8 +199,12 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
             </div>
           ))}
         </div>
-        <UploadButton multiple label="Enviar fotos" onUploaded={(urls) => set('photos', [...p.photos, ...urls])} />
+        <p className="text-xs text-muted-foreground">* Sem logo baixa o arquivo cadastrado, sem adicionar marca. Marcas já presentes na foto não são removidas.</p>
+        <label className="flex items-center gap-2"><input type="checkbox" checked={watermark} onChange={e=>setWatermark(e.target.checked)} /> Aplicar logo nas novas fotos</label>
+        <UploadButton multiple watermark={watermark} label="Enviar fotos" onUploaded={(urls) => set('photos', [...p.photos, ...urls])} />
       </Card>
+      {!isNew && id && <Contracts id={id} />}
+      {isNew && <p className="text-sm">Salve o imóvel antes de anexar contratos.</p>}
       <Card className="flex flex-wrap gap-6 p-5">
         {([['published', 'Publicado no site'], ['featured', 'Destaque'], ['launch', 'Lançamento']] as const).map(([k, l]) => (
           <label key={k} className="flex items-center gap-2 font-semibold"><input type="checkbox" className="size-4 accent-primary" checked={p[k]} onChange={(e) => set(k, e.target.checked)} />{l}</label>
