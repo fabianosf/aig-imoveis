@@ -57,10 +57,12 @@ export function PropertiesList({ readOnly = false }: { readOnly?: boolean }) {
 const empty = { title: '', slug: '', description: '', purpose: 'venda', type: 'casa', city: '', neighborhood: '', price: null, bedrooms: null, suites: null, bathrooms: null, parking: null, areaBuilt: null, areaLand: null, featured: false, launch: false, published: false, availability: 'disponivel', ownerId: null, photos: [], features: [] } as unknown as Property
 
 async function downloadPropertyPhoto(url: string, branded: boolean) {
-  const response = await fetch(url)
+  const generated = /^\/uploads\/[a-f0-9-]+\.(jpg|png|webp)\.logo\.jpg$/.test(url)
+  const source = generated && !branded ? url.slice(0, -9) : url
+  const response = await fetch(source)
   if (!response.ok) throw new Error('Foto indisponível')
   let blob = await response.blob()
-  if (branded) {
+  if (branded && !generated) {
     const image = await createImageBitmap(blob)
     const logoResponse = await fetch('/logo.png')
     if (!logoResponse.ok) throw new Error('Logo indisponível')
@@ -81,7 +83,7 @@ async function downloadPropertyPhoto(url: string, branded: boolean) {
   const link = document.createElement('a')
   const objectUrl = URL.createObjectURL(blob)
   link.href = objectUrl
-  link.download = branded ? 'imovel-com-logo.jpg' : (url.split('/').pop()?.split('?')[0] || 'imovel.jpg')
+  link.download = branded ? 'imovel-com-logo.jpg' : (source.split('/').pop()?.split('?')[0] || 'imovel.jpg')
   link.click()
   setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
 }
@@ -113,6 +115,7 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
   const { data: brokers, isError: brokersError } = useQuery({ queryKey: ['crm', 'brokers'], enabled: !readOnly, queryFn: () => api<{ id: number; name: string }[]>('/api/admin/crm/brokers') })
   const [p, setP] = useState<Property>(empty)
   const [msg, setMsg] = useState('')
+  const [watermark, setWatermark] = useState(true)
   useEffect(() => { if (data) setP(data) }, [data])
   const set = <K extends keyof Property>(k: K, v: Property[K]) => setP((s) => ({ ...s, [k]: v }))
   const num = (k: keyof Property) => ({ type: 'number', min: 0, value: (p[k] as number | null) ?? '', onChange: (e: any) => set(k, (e.target.value === '' ? null : Number(e.target.value)) as never) })
@@ -197,7 +200,8 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
           ))}
         </div>
         <p className="text-xs text-muted-foreground">* Sem logo baixa o arquivo cadastrado, sem adicionar marca. Marcas já presentes na foto não são removidas.</p>
-        <UploadButton multiple label="Enviar fotos" onUploaded={(urls) => set('photos', [...p.photos, ...urls])} />
+        <label className="flex items-center gap-2"><input type="checkbox" checked={watermark} onChange={e=>setWatermark(e.target.checked)} /> Aplicar logo nas novas fotos</label>
+        <UploadButton multiple watermark={watermark} label="Enviar fotos" onUploaded={(urls) => set('photos', [...p.photos, ...urls])} />
       </Card>
       {!isNew && id && <Contracts id={id} />}
       {isNew && <p className="text-sm">Salve o imóvel antes de anexar contratos.</p>}
