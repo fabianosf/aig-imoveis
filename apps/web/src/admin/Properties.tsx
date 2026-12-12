@@ -56,6 +56,36 @@ export function PropertiesList({ readOnly = false }: { readOnly?: boolean }) {
 
 const empty = { title: '', slug: '', description: '', purpose: 'venda', type: 'casa', city: '', neighborhood: '', price: null, bedrooms: null, suites: null, bathrooms: null, parking: null, areaBuilt: null, areaLand: null, featured: false, launch: false, published: false, availability: 'disponivel', ownerId: null, photos: [], features: [] } as unknown as Property
 
+async function downloadPropertyPhoto(url: string, branded: boolean) {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error('Foto indisponível')
+  let blob = await response.blob()
+  if (branded) {
+    const image = await createImageBitmap(blob)
+    const logoResponse = await fetch('/logo.png')
+    if (!logoResponse.ok) throw new Error('Logo indisponível')
+    const logo = await createImageBitmap(await logoResponse.blob())
+    const canvas = document.createElement('canvas')
+    canvas.width = image.width; canvas.height = image.height
+    const ctx = canvas.getContext('2d')
+    if (!ctx) throw new Error('Não foi possível processar a foto')
+    ctx.drawImage(image, 0, 0)
+    const width = Math.min(image.width * 0.24, image.height * 0.24 * logo.width / logo.height)
+    const height = width * logo.height / logo.width
+    const margin = Math.max(4, image.width * 0.025)
+    ctx.globalAlpha = 0.85
+    ctx.drawImage(logo, image.width - width - margin, image.height - height - margin, width, height)
+    image.close(); logo.close()
+    blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('Falha ao gerar imagem')), 'image/jpeg', 0.92))
+  }
+  const link = document.createElement('a')
+  const objectUrl = URL.createObjectURL(blob)
+  link.href = objectUrl
+  link.download = branded ? 'imovel-com-logo.jpg' : (url.split('/').pop()?.split('?')[0] || 'imovel.jpg')
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+}
+
 function Contracts({ id }: { id: string }) {
   const qc = useQueryClient()
   const [error, setError] = useState('')
@@ -157,6 +187,7 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
           {availablePhotos.map(u => (
             <div key={u} className="overflow-hidden rounded-lg border">
               <PropertyPhoto src={u} missingLabel="Foto indisponível" alt="" widthHint={480} className="aspect-[4/3] w-full object-cover" />
+              <div className="flex flex-wrap gap-1 p-1"><Button type="button" variant="outline" onClick={() => downloadPropertyPhoto(u, false).catch(e => setMsg(e.message))}>Sem logo*</Button><Button type="button" variant="outline" onClick={() => downloadPropertyPhoto(u, true).catch(e => setMsg(e.message))}>Com logo</Button></div>
               <div className="flex justify-between p-1">
                 <Button type="button" size="icon" variant="ghost" onClick={() => move(u, -1)}><ArrowLeft className="size-4" /></Button>
                 <Button type="button" size="icon" variant="ghost" onClick={() => set('photos', p.photos.filter((x) => x !== u))}><Trash2 className="size-4 text-destructive" /></Button>
@@ -165,6 +196,7 @@ export function PropertyForm({ readOnly = false }: { readOnly?: boolean }) {
             </div>
           ))}
         </div>
+        <p className="text-xs text-muted-foreground">* Sem logo baixa o arquivo cadastrado, sem adicionar marca. Marcas já presentes na foto não são removidas.</p>
         <UploadButton multiple label="Enviar fotos" onUploaded={(urls) => set('photos', [...p.photos, ...urls])} />
       </Card>
       {!isNew && id && <Contracts id={id} />}
